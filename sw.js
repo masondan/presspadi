@@ -1,0 +1,121 @@
+// VoteKit NG — Service Worker
+// Cache-first strategy for full offline operation (zero signal required).
+
+const CACHE_VERSION = 'votekit-ng-v5';
+const CACHE_NAME = CACHE_VERSION;
+
+const APP_SHELL = [
+  './',
+  './index.html',
+  './data.js',
+  './electoral-act.js',
+  './docs/ElectoralAct2026.pdf',
+  './manifest.json',
+];
+
+const FONT_FILES = [
+  './fonts/CormorantGaramond-Italic-VariableFont_wght.ttf',
+  './fonts/CormorantGaramond-VariableFont_wght.ttf',
+  './fonts/Inter-Italic-VariableFont_opsz,wght.ttf',
+  './fonts/Inter-VariableFont_opsz,wght.ttf',
+  './fonts/LibreBaskerville-Italic-VariableFont_wght.ttf',
+  './fonts/LibreBaskerville-VariableFont_wght.ttf',
+  './fonts/Montserrat-Italic-VariableFont_wght.ttf',
+  './fonts/Montserrat-VariableFont_wght.ttf',
+  './fonts/Newsreader-Italic-VariableFont_opsz,wght.ttf',
+  './fonts/Newsreader-VariableFont_opsz,wght.ttf',
+  './fonts/Oswald-VariableFont_wght.ttf',
+  './fonts/PlayfairDisplay-Italic-VariableFont_wght.ttf',
+  './fonts/PlayfairDisplay-VariableFont_wght.ttf',
+  './fonts/SpaceGrotesk-VariableFont_wght.ttf',
+  './fonts/Syne-VariableFont_wght.ttf',
+];
+
+const ICON_FILES = [
+  './icons/icon-app.svg',
+  './icons/icon-archive-fill.svg',
+  './icons/icon-archive.svg',
+  './icons/icon-chart.svg',
+  './icons/icon-close.svg',
+  './icons/icon-collapse.svg',
+  './icons/icon-copy.svg',
+  './icons/icon-dispatch.svg',
+  './icons/icon-download.svg',
+  './icons/icon-ec8a.svg',
+  './icons/icon-emergency.svg',
+  './icons/icon-expand.svg',
+  './icons/icon-law.svg',
+  './icons/icon-more-tools.svg',
+  './icons/icon-prompts.svg',
+  './icons/icon-quote.svg',
+  './icons/icon-reset.svg',
+  './icons/icon-search.svg',
+  './icons/icon-share.svg',
+  './icons/icon-smartphone.svg',
+  './icons/icon-trash.svg',
+  './icons/icon-whatsapp.svg',
+];
+
+const PRECACHE_URLS = [...APP_SHELL, ...FONT_FILES, ...ICON_FILES];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => {
+      return Promise.all(
+        PRECACHE_URLS.map((url) =>
+          cache.add(url).catch((err) => {
+            console.warn('[sw] Failed to precache:', url, err);
+          })
+        )
+      );
+    }).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) => {
+      return Promise.all(
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      );
+    }).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+
+  if (request.method !== 'GET') return;
+
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      if (cached) return cached;
+
+      return fetch(request)
+        .then((response) => {
+          if (
+            !response ||
+            response.status !== 200 ||
+            response.type === 'opaque'
+          ) {
+            return response;
+          }
+
+          const responseClone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(request, responseClone);
+          });
+
+          return response;
+        })
+        .catch(() => {
+          if (request.mode === 'navigate') {
+            return caches.match('./index.html');
+          }
+          return undefined;
+        });
+    })
+  );
+});

@@ -1,0 +1,26 @@
+{
+  "name": "VoteKit NG · 2027 Election Toolkit",
+  "short_name": "VoteKit NG",
+  "description": "Offline-ready field toolkit for journalists covering Nigeria's 2027 General Elections.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0B3D2E",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icons/icon-app.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-app.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
