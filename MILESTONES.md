@@ -11,7 +11,7 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
 | Milestone | Status | Description |
 |---|---|---|
 | **Milestone 1: Foundation & Core Shell** | Completed | App shell, PWA manifest, service worker caching, local fonts, civic theme |
-| **Milestone 2: Field Tools (Drawers 1, 2, 5, 6, 7, 8)** | Completed | Pocket Law, EC8A Check, Field Dispatch, Contacts, Prompts, Tools & Links |
+| **Milestone 2: Field Tools (Drawers 1, 2, 5, 6, 7, 8)** | Completed | Pocket Law, EC8A Check, Field Dispatch, Contacts, Verify, Links |
 | **Milestone 3: Canvas Graphic Engines (Drawers 3 & 4)** | Completed | Snap Chart and QuoteCard Express Canvas generators with export pipelines |
 | **Milestone 4: Offline Verification, Accessibility & Deployment** | In Progress | Full offline audit, Tailwind CDN independence, mobile device testing, deploy |
 
@@ -53,12 +53,12 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
   - Pre-loaded Nigerian emergency contacts (112, 767, NUJ Secretariat).
   - 6-point field safety checklist.
   - 1-tap editor check-in action with location and timestamp payload.
-- [x] **Drawer 7: Prompts** ([`index.html:1478`](index.html:1478))
+- [x] **Drawer 7: Verify** ([`index.html:1477`](index.html:1477))
   - Dynamic input form generation from prompt templates in [`data.js`](data.js).
   - Merged prompt copying with toast notification feedback.
   - Local processing privacy reassurance badge.
-  - Content update: 3 prompts only (Verification Check, Fact-Check Story, Social Topic Search for Meta AI). Supports `textarea` fields and `defaultValue` pre-fill; blank `material` falls back to an attach-media notice; raw `{{key}}` tokens are never copied. Cache bumped to `presspadi-v14`. Pending user check on device.
-- [x] **Drawer 8: Tools & Links** ([`index.html:1527`](index.html:1527))
+  - 3 prompts (Verification Check, Fact-Check Story, Social Topic Search for Meta AI) formatted into three individual collapsible dropdowns with chevron indicators. Cache bumped to `presspadi-v23`. Ready for user check on device.
+- [x] **Drawer 8: Links** ([`index.html:1527`](index.html:1527))
   - Curated links for INEC portals, fact-checking desks, and transcription tools.
   - Practical mobile audio recording to NotebookLM workflow advice card.
 

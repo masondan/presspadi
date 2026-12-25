@@ -50,7 +50,7 @@ const VK_DATA = {
   // POCKET LAW — Electoral Act 2026 quick reference
   // ---------------------------------------------------------------------
   law: {
-    disclaimer: "Quick reference only — verify against the official Electoral Act 2026 PDF before publishing.",
+    disclaimer: "For reference only. Check official sources.",
     pdfUrl: "./docs/ElectoralAct2026.pdf",
     sections: [
       {
@@ -157,7 +157,7 @@ const VK_DATA = {
   },
 
 // ---------------------------------------------------------------------
-  // PROMPTS — AI prompt templates (merged with editable input slots)
+  // VERIFY — Verification prompt templates (merged with editable input slots)
   // ---------------------------------------------------------------------
   prompts: [
     {
@@ -239,11 +239,19 @@ const VK_DATA = {
       {
         group: "Transcribe & Research",
         items: [
-          { label: "Gemini Notebook", url: "https://notebook.google.com/" }
+          { label: "Gemini Notebook", url: "https://notebook.google.com/", logo: "logos/logo-notebook.png", wide: true }
         ]
-      },
+      }
+    ]
+  },
+
+  // ---------------------------------------------------------------------
+  // VERIFY LINKS — fact-check tools shown below the prompts in the Verify drawer
+  // ---------------------------------------------------------------------
+  verifyLinks: {
+    groups: [
       {
-        group: "Fact Check & Verify",
+        group: "TOOLS",
         items: [
           { label: "SynthID", url: "https://synthid.com/" },
           { label: "Meta Identify", url: "https://www.meta.com/actions/ai-content-check/" },

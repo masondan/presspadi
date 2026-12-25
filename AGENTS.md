@@ -50,5 +50,5 @@ presspadi/
 4. **Snap Chart:** Pure HTML5 Canvas graphic maker with 3 templates (Race Lanes, Big Stat, Waffle), Dark/Light themes, contrast-safe accents + PNG download/copy.
 5. **Field Dispatch:** Polling unit notepad with quick status chips, localStorage persistence, and WhatsApp export.
 6. **Contacts & Safety:** Editable newsroom contacts, Nigerian emergency hotlines, and 6-point safety checklist.
-7. **Prompts:** Structured election reporting AI prompt builders with 1-tap copy (zero data sent to server).
-8. **Tools & Links:** Curated external directory for INEC portals, fact-checkers, and transcription tools.
+7. **Verify:** Structured election reporting AI prompt builders with 1-tap copy (zero data sent to server).
+8. **Links:** Curated external directory for INEC portals, fact-checkers, and transcription tools.

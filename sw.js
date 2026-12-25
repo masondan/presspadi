@@ -1,7 +1,7 @@
 // PressPadi — Service Worker
 // Cache-first strategy for full offline operation (zero signal required).
 
-const CACHE_VERSION = 'presspadi-v21';
+const CACHE_VERSION = 'presspadi-v53';
 const CACHE_NAME = CACHE_VERSION;
 
 const APP_SHELL = [
@@ -64,7 +64,12 @@ const ICON_FILES = [
   './icons/icon-whatsapp.svg',
 ];
 
-const PRECACHE_URLS = [...APP_SHELL, ...FONT_FILES, ...ICON_FILES];
+const LOGO_FILES = [
+  './logos/logo-notebook.png',
+  './logos/logo-logotype-presspadi.png',
+];
+
+const PRECACHE_URLS = [...APP_SHELL, ...FONT_FILES, ...ICON_FILES, ...LOGO_FILES];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

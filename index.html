@@ -216,6 +216,32 @@
     transform: translateY(0);
     visibility: visible;
   }
+  /* Bottom-sheet variant: height fits its content (capped at 85vh).
+     Solid dark green sheet with a fine pale green rounded top edge. */
+  .vk-drawer.vk-drawer-sheet {
+    inset: auto 0 0 0;
+    height: auto;
+    max-height: 85vh;
+    background: #0B3D2E;
+    border-top: 1px solid rgba(187,247,208,0.55);
+    border-radius: 16px 16px 0 0;
+    overflow: hidden;
+  }
+  .vk-drawer.vk-drawer-sheet .vk-drawer-topbar {
+    background: transparent;
+    color: #fff;
+  }
+  .vk-drawer.vk-drawer-sheet .vk-drawer-body {
+    padding-bottom: 16px;
+  }
+  /* Window panel floating over the dark green sheet */
+  .vk-about-panel {
+    background: var(--vk-bg);
+    color: var(--vk-slate);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
   .vk-drawer-topbar {
     position: sticky;
     top: 0;
@@ -297,6 +323,17 @@
 
   /* Accordion chevron rotation */
   .law-toggle[aria-expanded="true"] .law-icon {
+    transform: rotate(180deg);
+  }
+
+  /* Prompt dropdown accordion styling */
+  details.prompt-dropdown summary::-webkit-details-marker {
+    display: none;
+  }
+  details.prompt-dropdown summary {
+    list-style: none;
+  }
+  details.prompt-dropdown[open] .prompt-chevron {
     transform: rotate(180deg);
   }
 
@@ -825,27 +862,26 @@
   }
   .vk-link-btn:active,
   .vk-link-btn:focus-visible { background: #ECFDF5; outline: none; }
+  /* Verify-tab link buttons: soft border to match the prompt dropdowns */
+  #verify-links .vk-link-btn { border: 1px solid var(--vk-border); }
+  /* Full-width link button (spans both grid columns) */
+  .vk-link-btn.vk-link-wide { grid-column: 1 / -1; }
+  /* Link button with leading logo */
+  .vk-link-btn.vk-link-has-logo { gap: 10px; }
+  .vk-link-btn .vk-link-logo { width: 20px; height: 20px; flex: none; object-fit: contain; }
 </style>
 </head>
-<body class="vk-safe-top vk-safe-bottom bg-[var(--vk-bg)] text-[var(--vk-slate)]">
+<body class="vk-safe-top vk-safe-bottom bg-[#0B3D2E] text-[var(--vk-slate)]">
 
   <!-- ===================================================================
        HOME SCREEN
        =================================================================== -->
   <main id="home-screen" class="max-w-md mx-auto min-h-screen flex flex-col px-4 pb-8">
 
-    <!-- Header -->
-    <header class="flex items-center justify-between py-5">
-      <div>
-        <h1 class="font-semibold text-[17px] leading-tight text-[var(--vk-slate)]" style="font-family:'Inter';">
-          NG Election Toolkit
-        </h1>
-        <p class="text-[13px] text-slate-500 leading-tight">2027</p>
-      </div>
-      <div id="offline-badge" class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 rounded-full pl-2.5 pr-3 py-1.5">
-        <span class="vk-badge-dot w-2 h-2 rounded-full bg-[var(--vk-green)]"></span>
-        <span class="text-[12px] font-medium text-[var(--vk-green)]">Offline-ready</span>
-      </div>
+    <!-- Logotype & strapline -->
+    <header class="flex flex-col items-center text-center py-8">
+      <img src="logos/logo-logotype-presspadi.png" alt="PressPadi" class="w-auto h-auto max-w-[220px]" />
+      <p class="mt-3 text-[13px] tracking-wide text-emerald-100/80">Nigeria elections 2027</p>
     </header>
 
     <!-- 2-column tool grid -->
@@ -905,12 +941,12 @@
         </span>
       </button>
 
-      <button type="button" class="vk-card tool-card" data-drawer="drawer-prompts" aria-haspopup="dialog">
+      <button type="button" class="vk-card tool-card" data-drawer="drawer-verify" aria-haspopup="dialog">
         <span class="vk-card-inner flex flex-col items-start justify-between h-full w-full p-4 rounded-2xl bg-white border border-[var(--vk-border)] shadow-sm">
           <span class="w-10 h-10 rounded-xl bg-emerald-50 text-[var(--vk-emerald)] flex items-center justify-center">
             <img src="icons/icon-prompts.svg" alt="" class="w-5 h-5" />
           </span>
-          <span class="mt-3 font-semibold text-[14px] text-[var(--vk-slate)] text-left">Prompts</span>
+          <span class="mt-3 font-semibold text-[14px] text-[var(--vk-slate)] text-left">Verify</span>
         </span>
       </button>
 
@@ -919,14 +955,14 @@
           <span class="w-10 h-10 rounded-xl bg-emerald-50 text-[var(--vk-emerald)] flex items-center justify-center">
             <img src="icons/icon-more-tools.svg" alt="" class="w-5 h-5" />
           </span>
-          <span class="mt-3 font-semibold text-[14px] text-[var(--vk-slate)] text-left">Tools &amp; Links</span>
+          <span class="mt-3 font-semibold text-[14px] text-[var(--vk-slate)] text-left">Links</span>
         </span>
       </button>
 
     </section>
 
-    <footer class="mt-auto pt-8 text-center text-[11px] text-slate-400">
-      Built for the field · works with zero signal
+    <footer class="mt-auto pt-8 pb-2 text-center text-[13px] text-emerald-100/80">
+      <button type="button" class="vk-tap underline underline-offset-4 decoration-emerald-100/50 px-2 align-middle" data-drawer="drawer-about" aria-haspopup="dialog">About PressPadi</button>
     </footer>
   </main>
 
@@ -961,8 +997,8 @@
       <div id="media-guidelines" class="vk-mg-panel" aria-label="INEC Media Accreditation Guidelines"></div>
       <div id="law-accordions" class="space-y-3 pb-2"></div>
     </div>
-    <div class="vk-safe-bottom px-4 py-3 bg-amber-50 border-t border-amber-200">
-      <p class="text-[11px] leading-snug text-amber-800">Quick reference only — verify against the official Electoral Act 2026 PDF before publishing.</p>
+    <div class="vk-safe-bottom px-4 py-2 bg-[#0B3D2E]">
+      <p class="text-[11px] leading-snug text-white text-center">For reference only. Check official sources.</p>
     </div>
   </div>
 
@@ -978,12 +1014,9 @@
 
       <!-- Card 1: Polling Unit Check -->
       <section class="rounded-2xl border border-[var(--vk-border)] bg-white p-4 space-y-3" aria-labelledby="ec8a-c1-title">
-        <div class="flex items-start justify-between gap-2">
-          <div class="min-w-0">
-            <h3 id="ec8a-c1-title" class="font-semibold text-[14px] text-[var(--vk-slate)]">1. Polling Unit Check (Form EC8A)</h3>
-            <p class="text-[12px] text-slate-500 mt-0.5">Check one polling unit sheet or IReV photo for impossible math.</p>
-          </div>
-          <button type="button" id="ec8a-c1-clear" class="vk-tap px-2 -mr-2 shrink-0 text-[13px] font-semibold text-[var(--vk-emerald)]">Clear</button>
+        <div class="min-w-0">
+          <h3 id="ec8a-c1-title" class="font-semibold text-[14px] text-[var(--vk-slate)]">Polling Unit Check <span class="font-normal text-slate-400">(Form EC8A)</span></h3>
+          <p class="text-[12px] text-slate-500 mt-0.5">Spot-check the Presiding Officer's figures on Form EC8A (or the IReV upload) for over-voting and impossible turnout.</p>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -1015,8 +1048,23 @@
         </div>
 
         <div id="ec8a-pu-banner" class="rounded-xl border px-3 py-2.5 vk-status-neutral" role="status" aria-live="polite">
-          <p id="ec8a-pu-title" class="font-semibold text-[13px] text-slate-600 hidden"></p>
-          <p id="ec8a-pu-detail" class="text-[12px] text-slate-600">Enter figures from a Form EC8A sheet to verify math.</p>
+          <div class="flex items-start gap-2">
+            <span id="ec8a-pu-info" class="hidden shrink-0 mt-px text-slate-600" aria-label="Information">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <p id="ec8a-pu-title" class="font-semibold text-[13px] text-slate-600 hidden"></p>
+              <p id="ec8a-pu-detail" class="text-[12px] text-slate-600">Valid + Rejected must never exceed Accredited (BVAS) voters. A lower total can happen if accredited voters left without casting a ballot; a higher total is over-voting.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end" style="margin-top:0.5rem; margin-bottom:-0.5rem;">
+          <button type="button" id="ec8a-c1-clear" class="vk-tap px-3 text-[13px] font-semibold text-[var(--vk-emerald)]" style="min-height:32px;">Clear Data</button>
         </div>
       </section>
 
@@ -1025,11 +1073,10 @@
         <div id="ec8a-c2-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="ec8a-c2-body"
           class="w-full flex items-start justify-between gap-2 p-4 cursor-pointer">
           <div class="min-w-0">
-            <h3 id="ec8a-c2-title" class="font-semibold text-[14px] text-[var(--vk-slate)]">2. Inconclusive / Rerun Check (Optional)</h3>
-            <p class="text-[12px] text-slate-500 mt-0.5">Use ward, LGA, state, or constituency totals—not one polling unit.</p>
+            <h3 id="ec8a-c2-title" class="font-semibold text-[14px] text-[var(--vk-slate)]">Inconclusive / Rerun Check <span class="font-normal text-slate-400">(Optional)</span></h3>
+            <p class="text-[12px] text-slate-500 mt-0.5">Check if voters in cancelled polling units could change the winning candidate. Use at a Collation Centre (or newsroom) with EC8B / EC8C / EC8D totals.</p>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <button type="button" id="ec8a-c2-clear" class="vk-tap px-2 text-[13px] font-semibold text-[var(--vk-emerald)]">Clear</button>
             <img src="icons/icon-expand.svg" alt="" class="w-4 h-4 ec8a-c2-icon transition-transform" />
           </div>
         </div>
@@ -1066,24 +1113,44 @@
           </div>
 
           <div id="ec8a-margin-banner" class="rounded-xl border px-3 py-2.5 vk-status-neutral" role="status" aria-live="polite">
-            <p id="ec8a-margin-title" class="font-semibold text-[13px] text-slate-600 hidden"></p>
-            <p id="ec8a-margin-detail" class="text-[12px] text-slate-600">Enter candidate totals and cancelled votes to check rerun risk.</p>
+            <div class="flex items-start gap-2">
+              <span id="ec8a-margin-info" class="hidden shrink-0 mt-px text-slate-600" aria-label="Information">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <p id="ec8a-margin-title" class="font-semibold text-[13px] text-slate-600 hidden"></p>
+                <p id="ec8a-margin-detail" class="text-[12px] text-slate-600">If voters in cancelled units equal or exceed the Margin of Lead (number of votes separating 1st place from 2nd place), the election cannot be declared won.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end" style="margin-top:0.5rem; margin-bottom:-0.5rem;">
+            <button type="button" id="ec8a-c2-clear" class="vk-tap px-3 text-[13px] font-semibold text-[var(--vk-emerald)]" style="min-height:32px;">Clear Data</button>
           </div>
         </div>
       </section>
 
       <label class="block">
-        <span class="text-[12px] font-medium text-slate-500">Location / PU Code (optional)</span>
-        <input type="text" id="ec8a-location" placeholder="e.g. Ikeja Ward 04, PU 012 or IReV" autocomplete="off"
+        <span class="text-[12px] font-medium text-slate-500">Location (optional)</span>
+        <input type="text" id="ec8a-location" placeholder="e.g. LGA, Ward, Polling Unit Code" autocomplete="off"
           class="mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[15px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
       </label>
 
-      <button type="button" id="ec8a-copy-btn" class="vk-tap w-full flex items-center justify-center gap-2 rounded-xl bg-[var(--vk-emerald)] text-white font-semibold text-[14px] active:opacity-90 transition-opacity">
-        <img src="icons/icon-whatsapp.svg" alt="" class="w-4 h-4 invert" />
-        Copy Flag Summary to WhatsApp
-      </button>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="ec8a-copy-btn" class="vk-btn-secondary vk-tap flex items-center justify-center gap-1.5 rounded-xl font-semibold text-[14px] transition-opacity">
+          <img src="icons/icon-copy.svg" alt="" class="w-4 h-4" />
+          Copy
+        </button>
+        <button type="button" id="ec8a-share-btn" class="vk-tap flex items-center justify-center gap-1.5 rounded-xl bg-[var(--vk-emerald)] text-white font-semibold text-[14px] active:opacity-90 transition-opacity">
+          <img src="icons/icon-share.svg" alt="" class="w-4 h-4 invert" />
+          Share
+        </button>
+      </div>
 
-      <p class="text-[11px] leading-snug text-slate-400 pb-2">Checks arithmetic consistency only — always verify against the physical Form EC8A and IReV portal.</p>
     </div>
   </div>
 
@@ -1383,35 +1450,28 @@
     </div>
     <div class="vk-drawer-body vk-safe-bottom px-4 py-4 flex flex-col gap-3" data-drawer-content="dispatch">
 
-      <textarea id="dispatch-notes" rows="8" placeholder="Type your field notes…" aria-label="Notepad"
+      <textarea id="dispatch-notes" rows="8" placeholder="Start writing here ..." aria-label="Notepad"
         class="w-full p-4 rounded-2xl border border-[var(--vk-border)] bg-white text-[15px] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-none overflow-hidden"
         style="min-height: 45vh"></textarea>
 
-      <details id="dispatch-loc-details" class="rounded-2xl border border-[var(--vk-border)] bg-white">
-        <summary class="vk-tap flex items-center justify-between px-4 min-h-[44px] cursor-pointer list-none text-[13px] font-semibold text-slate-700">
-          <span>Location (Optional)</span>
-          <span aria-hidden="true" class="text-slate-400">&#9662;</span>
-        </summary>
-        <div class="px-4 pb-4 grid grid-cols-1 gap-2">
-          <input type="text" id="dispatch-location" placeholder="State / LGA / Ward" aria-label="State / LGA / Ward"
-            class="w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
-          <input type="text" id="dispatch-pu" placeholder="Polling Unit Code" aria-label="Polling Unit Code"
-            class="w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
-        </div>
-      </details>
+      <label class="block">
+        <span class="text-[12px] font-medium text-slate-500">Location (optional)</span>
+        <input type="text" id="dispatch-location" placeholder="e.g. LGA, Ward, Polling Unit Code" autocomplete="off"
+          class="mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[15px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+      </label>
 
       <div class="grid grid-cols-3 gap-2">
-        <button type="button" id="dispatch-copy" class="vk-tap flex flex-col items-center justify-center gap-1 min-h-[56px] px-1 rounded-xl border border-[var(--vk-border)] bg-white text-slate-700 font-semibold text-[12px] leading-tight active:bg-slate-50">
-          <img src="icons/icon-copy.svg" alt="" class="w-4 h-4" />
-          Copy Text
+        <button type="button" id="dispatch-copy" class="vk-tap flex flex-row items-center justify-center gap-1.5 min-h-[48px] px-2 rounded-xl border border-[var(--vk-border)] bg-white text-slate-700 font-semibold text-[13px] leading-none whitespace-nowrap active:bg-slate-50">
+          <img src="icons/icon-copy.svg" alt="" class="w-4 h-4 shrink-0" />
+          <span>Copy</span>
         </button>
-        <button type="button" id="dispatch-send-wa" class="vk-tap flex flex-col items-center justify-center gap-1 min-h-[56px] px-1 rounded-xl border border-[var(--vk-border)] bg-white text-slate-700 font-semibold text-[12px] leading-tight active:bg-slate-50">
-          <img src="icons/icon-whatsapp.svg" alt="" class="w-4 h-4" />
-          Send to WhatsApp
+        <button type="button" id="dispatch-share" class="vk-tap flex flex-row items-center justify-center gap-1.5 min-h-[48px] px-2 rounded-xl border border-[var(--vk-border)] bg-white text-slate-700 font-semibold text-[13px] leading-none whitespace-nowrap active:bg-slate-50">
+          <img src="icons/icon-share.svg" alt="" class="w-4 h-4 shrink-0" />
+          <span>Share</span>
         </button>
-        <button type="button" id="dispatch-new-note" class="vk-tap flex flex-col items-center justify-center gap-1 min-h-[56px] px-1 rounded-xl bg-[var(--vk-emerald)] text-white font-semibold text-[12px] leading-tight active:opacity-90">
-          <img src="icons/icon-new-note.svg" alt="" class="w-4 h-4 invert" />
-          New Note
+        <button type="button" id="dispatch-new-note" class="vk-tap flex flex-row items-center justify-center gap-1.5 min-h-[48px] px-2 rounded-xl bg-[var(--vk-emerald)] text-white font-semibold text-[13px] leading-none whitespace-nowrap active:opacity-90">
+          <img src="icons/icon-new-note.svg" alt="" class="w-4 h-4 shrink-0 invert" />
+          <span>New Note</span>
         </button>
       </div>
 
@@ -1473,30 +1533,46 @@
     </div>
   </div>
 
-  <!-- 7. Prompts -->
-  <div id="drawer-prompts" class="vk-drawer" role="dialog" aria-modal="true" aria-label="Prompts">
+  <!-- 7. Verify -->
+  <div id="drawer-verify" class="vk-drawer" role="dialog" aria-modal="true" aria-label="Verify">
     <div class="vk-drawer-topbar vk-safe-top">
-      <h2 class="font-semibold text-[16px]">Prompts</h2>
+      <h2 class="font-semibold text-[16px]">Verify</h2>
       <button type="button" class="vk-close-btn drawer-close" aria-label="Close">
         <img src="icons/icon-close.svg" alt="" class="w-5 h-5 invert" />
       </button>
     </div>
-    <div class="vk-drawer-body vk-safe-bottom px-4 py-4 space-y-3" data-drawer-content="prompts">
+    <div class="vk-drawer-body vk-safe-bottom px-4 py-4 space-y-3" data-drawer-content="verify">
+      <p class="vk-link-group-title">Prompts</p>
       <div id="prompts-list" class="space-y-3"></div>
-      <p class="text-[11px] text-slate-400 text-center pt-1">Paste into Gemini, ChatGPT, or Meta AI — zero data leaves this app.</p>
+      <div id="verify-links" class="space-y-5 pt-2"></div>
     </div>
   </div>
 
-  <!-- 8. Tools & Links -->
-  <div id="drawer-links" class="vk-drawer" role="dialog" aria-modal="true" aria-label="Tools and Links">
+  <!-- 8. Links -->
+  <div id="drawer-links" class="vk-drawer" role="dialog" aria-modal="true" aria-label="Links">
     <div class="vk-drawer-topbar vk-safe-top">
-      <h2 class="font-semibold text-[16px]">Tools &amp; Links</h2>
+      <h2 class="font-semibold text-[16px]">Links</h2>
       <button type="button" class="vk-close-btn drawer-close" aria-label="Close">
         <img src="icons/icon-close.svg" alt="" class="w-5 h-5 invert" />
       </button>
     </div>
     <div class="vk-drawer-body vk-safe-bottom px-4 py-4 space-y-5" data-drawer-content="links">
       <div id="links-groups" class="space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- About drawer (bottom sheet sized to content) -->
+  <div id="drawer-about" class="vk-drawer vk-drawer-sheet" role="dialog" aria-modal="true" aria-label="About PressPadi">
+    <div class="vk-drawer-topbar vk-safe-top">
+      <h2 class="font-semibold text-[16px]">About PressPadi</h2>
+      <button type="button" class="vk-close-btn drawer-close" aria-label="Close">
+        <img src="icons/icon-close.svg" alt="" class="w-5 h-5 invert" />
+      </button>
+    </div>
+    <div class="vk-drawer-body vk-safe-bottom px-4 py-4">
+      <div class="vk-about-panel">
+        <p class="text-[15px] leading-relaxed">PressPadi is a free educational toolkit by Dan Mason to support election coverage in Nigeria. You are responsible for any content you create with the app. Verify all facts, follow election law and newsroom rules. AI makes mistakes - always check.</p>
+      </div>
     </div>
   </div>
 
@@ -1556,7 +1632,7 @@
         activeDrawer = null;
       }
 
-      document.querySelectorAll('.tool-card').forEach((card) => {
+      document.querySelectorAll('[data-drawer]').forEach((card) => {
         card.addEventListener('click', () => {
           const targetId = card.getAttribute('data-drawer');
           openDrawer(targetId);
@@ -2054,11 +2130,12 @@
       const turnoutEl = $('ec8a-turnout');
       const marginPill = $('ec8a-margin-pill');
       const copyBtn = $('ec8a-copy-btn');
+      const shareBtn = $('ec8a-share-btn');
       const c2Toggle = $('ec8a-c2-toggle');
       const c2Body = $('ec8a-c2-body');
 
-      const puBanner = { box: $('ec8a-pu-banner'), title: $('ec8a-pu-title'), detail: $('ec8a-pu-detail') };
-      const mgBanner = { box: $('ec8a-margin-banner'), title: $('ec8a-margin-title'), detail: $('ec8a-margin-detail') };
+      const puBanner = { box: $('ec8a-pu-banner'), title: $('ec8a-pu-title'), detail: $('ec8a-pu-detail'), info: $('ec8a-pu-info') };
+      const mgBanner = { box: $('ec8a-margin-banner'), title: $('ec8a-margin-title'), detail: $('ec8a-margin-detail'), info: $('ec8a-margin-info') };
 
       const COLORS = { green: 'var(--vk-green)', amber: 'var(--vk-amber)', red: 'var(--vk-red)', neutral: '#475569' };
 
@@ -2071,6 +2148,7 @@
       function setBanner(b, status, title, detail) {
         b.box.classList.remove('vk-status-neutral', 'vk-status-green', 'vk-status-amber', 'vk-status-red');
         b.box.classList.add('vk-status-' + status);
+        if (b.info) b.info.classList.toggle('hidden', status !== 'neutral');
         if (title) {
           b.title.textContent = title;
           b.title.style.color = COLORS[status];
@@ -2083,38 +2161,43 @@
       }
 
       // ---- Card 1 state ----
+      const plural = (n, one, many) => (n === 1 ? `1 ${one}` : `${fmt(n)} ${many}`);
       function evalPU() {
         const registered = num(regEl);
         const accredited = num(accEl);
         const valid = num(validEl);
         const rejected = num(rejEl);
         const hasData = registered > 0 || accredited > 0 || valid > 0 || rejected > 0;
-        const counted = valid + rejected;
+        const totalVotesCast = valid + rejected;
         const turnout = registered > 0 ? (accredited / registered) * 100 : null;
-        const accExcess = accredited - registered;
-        const overExcess = counted - accredited;
+        const turnoutDiff = accredited - registered;
+        const overVoteDiff = totalVotesCast - accredited;
+        const badTurnout = turnoutDiff > 0;
+        const overVoting = overVoteDiff > 0;
+        const turnoutText = plural(turnoutDiff, 'voter', 'voters');
+        const overText = plural(overVoteDiff, 'vote', 'votes');
         let state;
-        if (!hasData || (accredited === 0 && counted === 0 && registered > 0)) {
-          state = { status: 'neutral', title: '', detail: 'Enter figures from a Form EC8A sheet to verify math.' };
-        } else if (accExcess > 0 && overExcess > 0) {
+        if (!hasData || (accredited === 0 && totalVotesCast === 0 && registered > 0)) {
+          state = { status: 'neutral', title: '', detail: 'Valid + Rejected must never exceed Accredited (BVAS) voters. A lower total can happen if accredited voters left without casting a ballot; a higher total is over-voting.' };
+        } else if (badTurnout && overVoting) {
           state = {
-            status: 'red', title: 'IMPOSSIBLE ACCREDITATION',
-            detail: `Accredited voters exceed registered voters by ${fmt(accExcess)}, and ballots counted exceed BVAS accreditation by ${fmt(overExcess)}. Do not publish as final—photograph the EC8A, note the PU code, and flag immediately.`
+            status: 'red', title: 'OVER-VOTING & IMPOSSIBLE TURNOUT',
+            detail: `Two errors found: Accredited voters exceed registered voters by ${turnoutText}, and total votes cast exceed BVAS accreditation by ${overText}. Flag this unit and confirm against the original paper EC8A and IReV upload before reporting.`
           };
-        } else if (accExcess > 0) {
+        } else if (badTurnout) {
           state = {
-            status: 'red', title: 'IMPOSSIBLE ACCREDITATION',
-            detail: `Accredited voters exceed registered voters by ${fmt(accExcess)}. Do not publish as final—photograph the EC8A and flag immediately.`
+            status: 'red', title: 'IMPOSSIBLE TURNOUT (>100%)',
+            detail: `Accredited voters exceed registered voters by ${turnoutText}. This cannot happen legally. Check the paper EC8A and IReV upload for a transcription error or tampering before reporting.`
           };
-        } else if (overExcess > 0) {
+        } else if (overVoting) {
           state = {
-            status: 'red', title: 'RED FLAG: OVER-VOTING',
-            detail: `Ballots counted exceed BVAS accreditation by ${fmt(overExcess)}. Do not publish as final—photograph the EC8A, note the PU code, and ask the Presiding/Collation Officer to explain.`
+            status: 'red', title: 'OVER-VOTING DETECTED',
+            detail: `Total votes cast (Valid + Rejected) exceed BVAS accreditation by ${overText}. Do not report these figures as final - verify against the signed paper EC8A and IReV upload.`
           };
         } else {
           state = {
-            status: 'green', title: 'MATH HOLDS',
-            detail: 'Totals match BVAS accreditation. Always confirm against the original paper EC8A and IReV upload.'
+            status: 'green', title: 'NO OVER-VOTING DETECTED',
+            detail: 'Total votes cast do not exceed BVAS accreditation. Always verify against the signed paper EC8A and the IReV upload.'
           };
         }
         return { registered, accredited, valid, rejected, hasData, turnout, state };
@@ -2135,33 +2218,18 @@
         const hasData = hasVotes || cancelled > 0;
         let state;
         if (!hasData) {
-          state = { status: 'neutral', title: '', detail: 'Enter candidate totals and cancelled votes to check rerun risk.' };
+          state = { status: 'neutral', title: '', detail: 'If voters in cancelled units equal or exceed the Margin of Lead (number of votes separating 1st place from 2nd place), the election cannot be declared won.' };
         } else if (!hasVotes) {
           state = { status: 'neutral', title: '', detail: 'Enter candidate votes to calculate the lead margin and check rerun risk.' };
-        } else if (v1 > 0 && v2 > 0 && v1 === v2) {
-          state = {
-            status: 'amber', title: 'TIE — NO LEAD MARGIN',
-            detail: `Both candidates have ${fmt(v1)} votes.` + (cancelled > 0 ? ` Cancelled votes (${fmt(cancelled)}) exceed the zero margin, so rerun risk applies.` : '')
-          };
-        } else if (cancelled === 0) {
-          state = {
-            status: 'neutral', title: 'MARGIN CALCULATED',
-            detail: `${leader.name} leads by ${fmt(margin)} votes. Enter cancelled votes to check inconclusive risk.`
-          };
         } else if (margin > cancelled) {
           state = {
-            status: 'green', title: 'CLEAR LEAD',
-            detail: `Lead margin (${fmt(margin)}) exceeds cancelled votes (${fmt(cancelled)}) by ${fmt(margin - cancelled)}. Cancelled units alone cannot flip the result.`
-          };
-        } else if (margin === cancelled) {
-          state = {
-            status: 'green', title: 'CLEAR LEAD',
-            detail: `Lead margin (${fmt(margin)}) equals cancelled votes exactly, with no excess. Cancelled units alone cannot flip the result, but confirm the threshold with INEC.`
+            status: 'green', title: 'DECLARABLE LEAD',
+            detail: `The Margin of Lead exceeds the voters in cancelled units by ${fmt(margin - cancelled)}. Even if every cancelled-unit voter backed the runner-up, the leader would still win. Always verify with official sources.`
           };
         } else {
           state = {
-            status: 'amber', title: 'INCONCLUSIVE RISK',
-            detail: `Cancelled votes (${fmt(cancelled)}) exceed the lead margin (${fmt(margin)}) by ${fmt(cancelled - margin)} votes. Under INEC rules, the Returning Officer may declare this race inconclusive and order a rerun.`
+            status: 'amber', title: 'INCONCLUSIVE / RERUN RISK',
+            detail: `Voters in cancelled units equal or exceed the Margin of Lead (${fmt(cancelled)} vs ${fmt(margin)}). Under the Margin of Lead rule, the Returning Officer must declare this race inconclusive pending a supplementary election. Always verify with official sources.`
           };
         }
         return { v1, v2, cancelled, leader, runner, margin, hasVotes, hasData, state };
@@ -2180,8 +2248,10 @@
         setBanner(mgBanner, mg.state.status, mg.state.title, mg.state.detail);
 
         const dim = !pu.hasData && !mg.hasData;
-        copyBtn.classList.toggle('opacity-50', dim);
-        copyBtn.style.opacity = dim ? '0.5' : '';
+        [copyBtn, shareBtn].forEach((btn) => {
+          btn.classList.toggle('opacity-50', dim);
+          btn.style.opacity = dim ? '0.5' : '';
+        });
         return { pu, mg };
       }
 
@@ -2221,8 +2291,8 @@
         if (locEl.value.trim()) return;
         try {
           const saved = JSON.parse(localStorage.getItem('vk_dispatch_sticky') || '{}');
-          const parts = [saved.location, saved.pu].map((s) => (s || '').trim()).filter(Boolean);
-          if (parts.length) locEl.value = parts.join(', ');
+          const loc = (saved.location || '').trim();
+          if (loc) locEl.value = loc;
         } catch (e) { /* ignore */ }
       }
       prefillLocation();
@@ -2230,20 +2300,17 @@
         if (e.detail && e.detail.id === 'drawer-ec8a') prefillLocation();
       });
 
-      // ---- WhatsApp export ----
-      copyBtn.addEventListener('click', async () => {
+      // ---- Copy / Share export ----
+      function buildEC8AText() {
         const { pu, mg } = recalc();
-        if (!pu.hasData && !mg.hasData) {
-          vkToast('Enter figures first');
-          return;
-        }
+        if (!pu.hasData && !mg.hasData) return null;
         const lines = ['*EC8A Flag Summary — PressPadi*'];
         const loc = locEl.value.trim();
-        if (loc) lines.push(`*Location / PU Code:* ${loc}`);
+        if (loc) lines.push(`*Location:* ${loc}`);
 
         if (pu.hasData) {
           lines.push('');
-          lines.push('*Polling Unit Check (EC8A)*');
+          lines.push('*Presiding Officer Check (EC8A)*');
           lines.push(`*Status:* ${pu.state.title || 'No result yet'}`);
           lines.push(`_${pu.state.detail}_`);
           lines.push(`Turnout: ${pu.turnout === null ? '—' : pu.turnout.toFixed(1) + '%'}`);
@@ -2264,12 +2331,33 @@
           lines.push(`Cancelled Votes: ${fmt(mg.cancelled)}`);
         }
 
-        lines.push('');
-        lines.push('_Arithmetic check only — verify against physical EC8A / IReV._');
-        const text = lines.join('\n');
+        return lines.join('\n');
+      }
 
+      copyBtn.addEventListener('click', async () => {
+        const text = buildEC8AText();
+        if (!text) {
+          vkToast('Enter figures first');
+          return;
+        }
         await vkCopyText(text);
-        vkToast('Copied — opening WhatsApp…');
+        vkToast('Copied to clipboard');
+      });
+
+      shareBtn.addEventListener('click', async () => {
+        const text = buildEC8AText();
+        if (!text) {
+          vkToast('Enter figures first');
+          return;
+        }
+        if (navigator.share) {
+          try {
+            await navigator.share({ text });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
         window.open(vkWaLink('', text), '_blank', 'noopener');
       });
 
@@ -2282,10 +2370,8 @@
     (function () {
       const notesEl = document.getElementById('dispatch-notes');
       const locEl = document.getElementById('dispatch-location');
-      const puEl = document.getElementById('dispatch-pu');
-      const locDetails = document.getElementById('dispatch-loc-details');
       const copyBtn = document.getElementById('dispatch-copy');
-      const waBtn = document.getElementById('dispatch-send-wa');
+      const shareBtn = document.getElementById('dispatch-share');
       const newBtn = document.getElementById('dispatch-new-note');
       const logWrap = document.getElementById('dispatch-log');
       const logEmpty = document.getElementById('dispatch-log-empty');
@@ -2293,7 +2379,7 @@
       const confirmBar = document.getElementById('notepad-confirm');
       const confirmCancel = document.getElementById('notepad-confirm-cancel');
       const confirmDelete = document.getElementById('notepad-confirm-delete');
-      if (!notesEl || !locEl || !puEl || !window.VK_DATA) return;
+      if (!notesEl || !locEl || !window.VK_DATA) return;
 
       const STICKY_KEY = 'vk_dispatch_sticky';
       const LOG_KEY = 'vk_dispatch_log';
@@ -2328,11 +2414,10 @@
       function loadSticky() {
         const saved = safeParse(localStorage.getItem(STICKY_KEY) || '{}', {});
         locEl.value = saved.location || '';
-        puEl.value = saved.pu || '';
       }
 
       function saveSticky() {
-        localStorage.setItem(STICKY_KEY, JSON.stringify({ location: locEl.value, pu: puEl.value }));
+        localStorage.setItem(STICKY_KEY, JSON.stringify({ location: locEl.value }));
       }
 
       function saveDraft() {
@@ -2355,12 +2440,10 @@
       function buildMessage() {
         const stamp = new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
         const loc = locEl.value.trim();
-        const pu = puEl.value.trim();
         const notes = notesEl.value.trim();
         return [
           '*PressPadi — Notepad*',
           loc ? `📍 *Location:* ${loc}` : '',
-          pu ? `🗳️ *PU Code:* ${pu}` : '',
           `🕒 *Time:* ${stamp}`,
           notes ? `\n${notes}` : ''
         ].filter(Boolean).join('\n');
@@ -2375,7 +2458,7 @@
 
         entries.forEach((entry) => {
           const time = new Date(entry.ts).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
-          const place = [entry.location, entry.pu].map((s) => (s || '').trim()).filter(Boolean).join(' · ');
+          const place = (entry.location || '').trim();
           const row = document.createElement('div');
           row.className = 'flex items-stretch rounded-xl border border-[var(--vk-border)] bg-white overflow-hidden';
           row.dataset.id = String(idOf(entry));
@@ -2402,8 +2485,6 @@
         editingId = idOf(entry);
         notesEl.value = entry.notes || '';
         locEl.value = entry.location || '';
-        puEl.value = entry.pu || '';
-        locDetails.open = !!(entry.location || entry.pu);
         saveSticky();
         saveDraft();
         grow();
@@ -2429,7 +2510,6 @@
           list[idx] = Object.assign({}, list[idx], {
             notes: text,
             location: locEl.value.trim(),
-            pu: puEl.value.trim(),
             editedAt: now
           });
         } else {
@@ -2437,7 +2517,6 @@
             id: now,
             ts: now,
             location: locEl.value.trim(),
-            pu: puEl.value.trim(),
             notes: text
           });
         }
@@ -2486,15 +2565,24 @@
         saveDraft();
       });
 
-      [locEl, puEl].forEach((el) => el.addEventListener('input', saveSticky));
+      locEl.addEventListener('input', saveSticky);
 
       copyBtn.addEventListener('click', async () => {
         await vkCopyText(buildMessage());
         vkToast('Copied to clipboard');
       });
 
-      waBtn.addEventListener('click', () => {
-        window.open(vkWaLink('', buildMessage()), '_blank', 'noopener');
+      shareBtn.addEventListener('click', async () => {
+        const text = buildMessage();
+        if (navigator.share) {
+          try {
+            await navigator.share({ text });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        window.open(vkWaLink('', text), '_blank', 'noopener');
       });
 
       newBtn.addEventListener('click', newNote);
@@ -2626,7 +2714,6 @@
         const text = [
           '*PressPadi — Quick Check-In*',
           `📍 *Location:* ${sticky.location || '—'}`,
-          `🗳️ *PU Code:* ${sticky.pu || '—'}`,
           `🕒 *Time:* ${stamp}`,
           'All good, checking in.'
         ].join('\n');
@@ -2640,7 +2727,7 @@
     })();
 
     // -----------------------------------------------------------------
-    // 7. PROMPTS
+    // 7. VERIFY
     // -----------------------------------------------------------------
     (function () {
       const listWrap = document.getElementById('prompts-list');
@@ -2650,8 +2737,8 @@
       const MATERIAL_FALLBACK_IDS = ['verification-check', 'fact-check-story'];
 
       VK_DATA.prompts.forEach((prompt) => {
-        const card = document.createElement('div');
-        card.className = 'rounded-2xl border border-[var(--vk-border)] bg-white p-4 space-y-3';
+        const card = document.createElement('details');
+        card.className = 'prompt-dropdown rounded-2xl border border-[var(--vk-border)] bg-white overflow-hidden';
 
         const fieldsHtml = prompt.fields.map((f) => {
           const key = vkEscapeHtml(f.key);
@@ -2670,15 +2757,18 @@
         }).join('');
 
         card.innerHTML = `
-          <div>
-            <p class="font-semibold text-[14px] text-slate-800">${vkEscapeHtml(prompt.title)}</p>
-            <p class="text-[12px] text-slate-500 mt-0.5">${vkEscapeHtml(prompt.description)}</p>
+          <summary class="vk-tap flex items-center justify-between gap-3 px-4 py-3 min-h-[48px] cursor-pointer list-none select-none">
+            <span class="font-semibold text-[14px] text-slate-800 leading-snug">${vkEscapeHtml(prompt.title)}</span>
+            <img src="icons/icon-expand.svg" alt="" class="prompt-chevron w-4 h-4 flex-shrink-0 opacity-60 transition-transform duration-200" />
+          </summary>
+          <div class="px-4 pb-4 pt-1 space-y-3 border-t border-slate-100">
+            <p class="text-[12px] text-slate-500 leading-relaxed">${vkEscapeHtml(prompt.description)}</p>
+            <div class="space-y-2.5">${fieldsHtml}</div>
+            <button type="button" class="prompt-copy-btn vk-tap w-full flex items-center justify-center gap-2 rounded-xl bg-[var(--vk-emerald)] text-white font-semibold text-[13px] active:opacity-90">
+              <img src="icons/icon-copy.svg" alt="" class="w-4 h-4 invert" />
+              <span class="prompt-copy-label">Copy Prompt</span>
+            </button>
           </div>
-          <div class="space-y-2.5">${fieldsHtml}</div>
-          <button type="button" class="prompt-copy-btn vk-tap w-full flex items-center justify-center gap-2 rounded-xl bg-[var(--vk-emerald)] text-white font-semibold text-[13px] active:opacity-90">
-            <img src="icons/icon-copy.svg" alt="" class="w-4 h-4 invert" />
-            <span class="prompt-copy-label">Copy Prompt</span>
-          </button>
         `;
 
         const copyBtn = card.querySelector('.prompt-copy-btn');
@@ -2705,8 +2795,33 @@
           setTimeout(() => { copyLabel.textContent = original; }, 1600);
         });
 
+        // Single-open behaviour: opening one dropdown closes any other open dropdown
+        card.addEventListener('toggle', () => {
+          if (!card.open) return;
+          listWrap.querySelectorAll('details.prompt-dropdown[open]').forEach((other) => {
+            if (other !== card) other.open = false;
+          });
+        });
+
         listWrap.appendChild(card);
       });
+
+      // Fact-check link groups (moved here from Tools & Links)
+      const linksWrap = document.getElementById('verify-links');
+      const linkGroups = VK_DATA.verifyLinks && VK_DATA.verifyLinks.groups;
+      if (linksWrap && Array.isArray(linkGroups)) {
+        linkGroups.forEach((group) => {
+          const section = document.createElement('div');
+          const itemsHtml = group.items.map((item) => `
+            <a href="${vkEscapeHtml(item.url)}" target="_blank" rel="noopener" class="vk-link-btn vk-tap">${vkEscapeHtml(item.label)}</a>
+          `).join('');
+          section.innerHTML = `
+            <p class="vk-link-group-title">${vkEscapeHtml(group.group)}</p>
+            <div class="vk-link-grid">${itemsHtml}</div>
+          `;
+          linksWrap.appendChild(section);
+        });
+      }
     })();
 
     // -----------------------------------------------------------------
@@ -2718,9 +2833,17 @@
 
       VK_DATA.links.groups.forEach((group) => {
         const section = document.createElement('div');
-        const itemsHtml = group.items.map((item) => `
-          <a href="${vkEscapeHtml(item.url)}" target="_blank" rel="noopener" class="vk-link-btn vk-tap">${vkEscapeHtml(item.label)}</a>
-        `).join('');
+        const itemsHtml = group.items.map((item) => {
+          const classes = ['vk-link-btn', 'vk-tap'];
+          if (item.wide) classes.push('vk-link-wide');
+          if (item.logo) classes.push('vk-link-has-logo');
+          const logoHtml = item.logo
+            ? `<img src="${vkEscapeHtml(item.logo)}" alt="" class="vk-link-logo" />`
+            : '';
+          return `
+          <a href="${vkEscapeHtml(item.url)}" target="_blank" rel="noopener" class="${classes.join(' ')}">${logoHtml}<span>${vkEscapeHtml(item.label)}</span></a>
+        `;
+        }).join('');
 
         section.innerHTML = `
           <p class="vk-link-group-title">${vkEscapeHtml(group.group)}</p>

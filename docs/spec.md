@@ -47,29 +47,32 @@ PressPadi is a lean, mobile-first, offline-ready Progressive Web App (PWA) built
 - **Content Format:**
   - Plain-English explanation (approx. 2 concise sentences) paired with the bold statutory section reference (`Section 47`, `Section 60(3)`, `Section 62(6)`, `Section 65`).
 - **Legal Disclaimer:**
-  - Pinned banner at the bottom: *"Quick reference only — verify against the official Electoral Act 2026 PDF before publishing."*
+  - Slim solid emerald (`#0B3D2E`) footer at the bottom: *"For reference only. Check official sources."*
 
 ### Drawer 2: EC8A Check (Offline Arithmetic Validation Calculator)
-- **Layout:** Two independent cards, each with its own `Clear` text button (≥44px tap target, no confirmation) and its own status banner. `puStatus` (Card 1) and `marginStatus` (Card 2) are evaluated independently on every `input` event; neither banner ever suppresses the other. All numeric inputs use `type="number" inputmode="numeric"` with browser spinners hidden.
-- **Card 1 — "1. Polling Unit Check (Form EC8A)":** *"Check one polling unit sheet or IReV photo for impossible math."*
-  - Inputs (2×2 grid): Registered Voters, Accredited (BVAS), Total Valid Votes, Rejected / Invalid. `Clear` resets only these 4 inputs.
+- **Layout:** Two independent cards, each with its own status banner. Card 1's `Clear Data` button sits below the status banner, right-aligned (≥44px tap target, no confirmation). `puStatus` (Card 1) and `marginStatus` (Card 2) are evaluated independently on every `input` event; neither banner ever suppresses the other. All numeric inputs use `type="number" inputmode="numeric"` with browser spinners hidden.
+- **Card 1 — "Polling Unit Check (Form EC8A)":** *"Spot-check the Presiding Officer's figures on Form EC8A (or the IReV upload) for over-voting and impossible turnout."*
+  - Inputs (2×2 grid): Registered Voters, Accredited (BVAS), Total Valid Votes, Rejected / Invalid. `Clear Data` resets only these 4 inputs.
+  - No header subtitle; the drawer header is the title only.
   - Inline Turnout strip below inputs: `Turnout` — `41.3% (310 of 750 accredited)`, or `—` when Registered is 0.
   - Status banner:
-    - **Neutral (slate):** all inputs empty/0 — *"Enter figures from a Form EC8A sheet to verify math."*
-    - **Green — MATH HOLDS:** `Valid + Rejected <= Accredited` AND `Accredited <= Registered`.
-    - **Red — IMPOSSIBLE ACCREDITATION:** `Accredited > Registered` (shows exact excess + action to photograph EC8A and flag).
-    - **Red — RED FLAG: OVER-VOTING:** `(Valid + Rejected) > Accredited` (shows exact excess + action to photograph EC8A, note PU code, ask Presiding/Collation Officer to explain).
-- **Card 2 — "2. Inconclusive / Rerun Check (Optional)":** *"Use ward, LGA, state, or constituency totals—not one polling unit."*
-  - Collapsible accordion, collapsed by default. `Clear` stops accordion toggle propagation and clears only Card 2's inputs.
+    - **Neutral (slate, with ⓘ info icon):** all inputs empty/0 — *"Valid + Rejected must never exceed Accredited (BVAS) voters. A lower total can happen if accredited voters left without casting a ballot; a higher total is over-voting."* The ⓘ icon is shown only in this neutral information state, never when results are displayed.
+    - Calculations: `totalVotesCast = validVotes + rejectedVotes`; `turnoutDiff = accredited - registered`; `overVoteDiff = totalVotesCast - accredited`. Counts ≥ 1,000 use commas; singular/plural handled (`1 vote` / `2 votes`, `1 voter` / `2 voters`).
+    - Four mutually exclusive states (no error hides another):
+      - **Case A — Green `#16A34A` — NO OVER-VOTING DETECTED:** `accredited <= registered` AND `totalVotesCast <= accredited`. Body: *"Total votes cast do not exceed BVAS accreditation. Always verify against the signed paper EC8A and the IReV upload."*
+      - **Case B — Red `#DC2626` — OVER-VOTING DETECTED:** `accredited <= registered` AND `totalVotesCast > accredited`. Body: *"Total votes cast (Valid + Rejected) exceed BVAS accreditation by [overVoteDiff] votes. Do not report these figures as final - verify against the signed paper EC8A and IReV upload."*
+      - **Case C — Red `#DC2626` — IMPOSSIBLE TURNOUT (>100%):** `accredited > registered` AND `totalVotesCast <= accredited`. Body: *"Accredited voters exceed registered voters by [turnoutDiff]. This cannot happen legally. Check the paper EC8A and IReV upload for a transcription error or tampering before reporting."*
+      - **Case D — Red `#DC2626` — OVER-VOTING & IMPOSSIBLE TURNOUT:** `accredited > registered` AND `totalVotesCast > accredited`. Body: *"Two errors found: Accredited voters exceed registered voters by [turnoutDiff], and total votes cast exceed BVAS accreditation by [overVoteDiff]. Flag this unit and confirm against the original paper EC8A and IReV upload before reporting."*
+- **Card 2 — "Inconclusive / Rerun Check (Optional)":** *"Check if voters in cancelled polling units could change the winning candidate. Use at a Collation Centre (or newsroom) with EC8B / EC8C / EC8D totals."*
+  - Collapsible accordion, collapsed by default. `Clear Data` sits at the bottom of the panel below the margin banner (same spacing as Card 1), stops accordion toggle propagation, and clears only Card 2's inputs.
   - Row 1 — Leading Candidate (1st): text `Party / Name` (60%) + numeric `Votes` (40%).
   - Row 2 — Runner-Up (2nd): text `Party / Name` (60%) + numeric `Votes` (40%).
   - Row 3 — `Cancelled Votes` input (helper: *"Registered voters in cancelled units"*) + read-only `Margin of Lead` pill = `Math.abs(v1 - v2)`. If Row 2 > Row 1, the higher count is treated as the leader in the banner and WhatsApp summary (never a negative margin).
   - Status banner:
-    - **Neutral:** nothing entered — *"Enter candidate totals and cancelled votes to check rerun risk."*
-    - **Amber — TIE — NO LEAD MARGIN:** `v1 === v2 > 0`.
-    - **Neutral/Info — MARGIN CALCULATED:** non-zero margin, Cancelled blank/0 — *"Enter cancelled votes to check inconclusive risk."*
-    - **Green — CLEAR LEAD:** `Cancelled > 0` AND `Margin >= Cancelled` (equal case worded as no excess).
-    - **Amber — INCONCLUSIVE RISK:** `Cancelled > Margin` — shows cancelled, margin, and excess; notes the Returning Officer may declare the race inconclusive and order a rerun.
+    - **Neutral (with info icon):** nothing entered — *"If voters in cancelled units equal or exceed the Margin of Lead (number of votes separating 1st place from 2nd place), the election cannot be declared won."*
+    - **Neutral:** candidate votes missing — *"Enter candidate votes to calculate the lead margin and check rerun risk."*
+    - **Green (`#16A34A`) — DECLARABLE LEAD:** `Margin > Cancelled` — *"The Margin of Lead exceeds the voters in cancelled units by [X]. Even if every cancelled-unit voter backed the runner-up, the leader would still win. Always verify with official sources."*
+    - **Amber (`#D97706`) — INCONCLUSIVE / RERUN RISK:** `Cancelled >= Margin` (includes ties) — *"Voters in cancelled units equal or exceed the Margin of Lead ([cancelled] vs [margin]). Under the Margin of Lead rule, the Returning Officer must declare this race inconclusive pending a supplementary election. Always verify with official sources."*
 - **Location / PU Code (optional):** Text input above the WhatsApp button (placeholder `e.g. Ikeja Ward 04, PU 012 or IReV`). Pre-filled from Field Dispatch `localStorage` (`vk_dispatch_sticky`: location + PU code) on load and on each drawer open if empty; remains editable and never writes back to Field Dispatch.
 - **Export:** "Copy Flag Summary to WhatsApp" — if all numeric fields are 0/empty, the button is dimmed (`opacity-50`) and shows toast *"Enter figures first"* instead of copying. Otherwise copies: location (if given); Card 1 status, turnout %, valid, rejected, accredited, registered (if Card 1 has data); Card 2 status, candidate names (default `1st`/`2nd`), votes, margin, cancelled votes (if Card 2 has data); footer *"Arithmetic check only — verify against physical EC8A / IReV."*
 - **Disclaimer:**
@@ -151,8 +154,9 @@ PressPadi is a lean, mobile-first, offline-ready Progressive Web App (PWA) built
 - **Emergency Action:**
   - Prominent amber button: "Send Quick Check-In to Editor" pre-populating a WhatsApp check-in with the latest PU/location from Field Dispatch and current timestamp.
 
-### Drawer 7: Prompts (Copy-to-Clipboard Prompt Builders)
+### Drawer 7: Verify (Copy-to-Clipboard Prompt Builders)
 - **Data Source:** Read from `VK_DATA.prompts` in [`data.js`](data.js). Three prompts only: `verification-check`, `fact-check-story`, `meta-ai-topic-search`.
+- **Layout:** Three individual collapsible dropdown cards, each with prompt title and chevron indicator that expands to show description, field inputs, and "Copy Prompt" action.
 - **Interactive Prompt Builders:**
   - *Verification Check (`verification-check`):* One `material` textarea (URL, pasted claim, or WhatsApp forward). Produces a verification-only assessment (Text / Media / Source, traffic-light status). Does not write news copy.
   - *Fact-Check Story (`fact-check-story`):* One `material` textarea (URL, claim, or pasted text). Produces headline options, a ~50-word summary, up to five verdict-rated claims, sources, and editor's notes.
@@ -168,7 +172,7 @@ PressPadi is a lean, mobile-first, offline-ready Progressive Web App (PWA) built
   - All tap targets >= 44px. Primary button uses Emerald (`#0B3D2E`).
   - Notice: *"Paste into Gemini, ChatGPT, or Meta AI — zero data leaves this app."*
 
-### Drawer 8: Tools & Links (Curated Directory)
+### Drawer 8: Links (Curated Directory)
 - **Data Source:** Read from `VK_DATA.links` in [`data.js`](data.js).
 - **Layout:** Each group heading (small uppercase grey) sits above a 2-column grid of rounded emerald-outlined buttons (min 44px tall).
 - **Targeting:** External links open in `target="_blank" rel="noopener"`.
