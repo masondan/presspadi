@@ -1,4 +1,4 @@
-# VoteKit NG — Implementation Milestones
+# PressPadi — Implementation Milestones
 
 Status last verified against the codebase on: 2026-12-24.
 
@@ -57,7 +57,7 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
   - Dynamic input form generation from prompt templates in [`data.js`](data.js).
   - Merged prompt copying with toast notification feedback.
   - Local processing privacy reassurance badge.
-  - Content update: 3 prompts only (Verification Check, Fact-Check Story, Social Topic Search for Meta AI). Supports `textarea` fields and `defaultValue` pre-fill; blank `material` falls back to an attach-media notice; raw `{{key}}` tokens are never copied. Cache bumped to `votekit-ng-v14`. Pending user check on device.
+  - Content update: 3 prompts only (Verification Check, Fact-Check Story, Social Topic Search for Meta AI). Supports `textarea` fields and `defaultValue` pre-fill; blank `material` falls back to an attach-media notice; raw `{{key}}` tokens are never copied. Cache bumped to `presspadi-v14`. Pending user check on device.
 - [x] **Drawer 8: Tools & Links** ([`index.html:1527`](index.html:1527))
   - Curated links for INEC portals, fact-checking desks, and transcription tools.
   - Practical mobile audio recording to NotebookLM workflow advice card.
@@ -66,7 +66,7 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
 - [x] **Drawer 4: Snap Chart** (redesigned: Race Lanes · Big Stat · Waffle)
   - Pure HTML5 Canvas; shared status pill, auto timestamp, 2-deck headline, source footer, Dark/Light theme, 3 aspect ratios, contrast-safe accents.
   - Race Lanes (blocks/solid bar, target line, portraits, party colours), Big Stat (Nigeria map / people / ballot backdrops), Waffle (10x10 %).
-  - Party colours, presets and accents live in `VK_DATA.snapChart` ([`data.js`](data.js)); icons cached in [`sw.js`](sw.js) (`votekit-ng-v13`).
+  - Party colours, presets and accents live in `VK_DATA.snapChart` ([`data.js`](data.js)); icons cached in [`sw.js`](sw.js) (`presspadi-v13`).
   - Download PNG + Copy Image (ClipboardItem with download fallback).
 - [x] **Drawer 3: QuoteCard Express** ([`index.html:1751`](index.html:1751))
   - Pure HTML5 Canvas generator matching specification.

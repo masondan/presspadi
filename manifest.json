@@ -1,6 +1,6 @@
 {
-  "name": "VoteKit NG · 2027 Election Toolkit",
-  "short_name": "VoteKit NG",
+  "name": "PressPadi · 2027 Election Toolkit",
+  "short_name": "PressPadi",
   "description": "Offline-ready field toolkit for journalists covering Nigeria's 2027 General Elections.",
   "start_url": "./index.html",
   "scope": "./",

@@ -1,8 +1,8 @@
-# VoteKit NG — Technical & Feature Specification
+# PressPadi — Technical & Feature Specification
 
 ## 1. System Overview & Architecture
 
-VoteKit NG is a lean, mobile-first, offline-ready Progressive Web App (PWA) built specifically for journalists covering Nigeria's 2027 General Elections.
+PressPadi is a lean, mobile-first, offline-ready Progressive Web App (PWA) built specifically for journalists covering Nigeria's 2027 General Elections.
 
 ### Core Architecture & Technical Principles
 - **Runtime Environment:** Pure HTML5, Tailwind CSS utility classes, and Vanilla JavaScript (ES2020+).
@@ -116,7 +116,7 @@ VoteKit NG is a lean, mobile-first, offline-ready Progressive Web App (PWA) buil
 ### Drawer 4: Snap Chart (HTML5 Canvas Graphic Maker)
 - **Engine:** 100% zero-dependency HTML5 Canvas rendering. Drawing is gated on `document.fonts.load` (Oswald, Space Grotesk, Inter) so offline fonts are decoded first.
 - **Shell:** Header "Snap Chart"; pinned live preview (4:5 default, 1:1, 9:16) with a 3-way template toggle directly beneath it: `Race Lanes | Big Stat | Waffle`. Pinned footer: `Copy Image` (secondary) and `Download PNG` (primary).
-- **Shared controls (same order for every template):** Status pill (None / UPDATE / BREAKING, plain text), Auto timestamp toggle (`HH:MM, DD MMM` outlined pill, set at export time), Headline + Sub-headline, Source/Location line (footer left, `VOTEKIT NG` footer right), Theme (Dark `#0B3D2E` / Light `#F8FAFC`), Aspect ratio, Accent swatches + custom colour.
+- **Shared controls (same order for every template):** Status pill (None / UPDATE / BREAKING, plain text), Auto timestamp toggle (`HH:MM, DD MMM` outlined pill, set at export time), Headline + Sub-headline, Source/Location line (footer left, `PRESSPADI` footer right), Theme (Dark `#0B3D2E` / Light `#F8FAFC`), Aspect ratio, Accent swatches + custom colour.
 - **Contrast:** Dark theme offers luminous accents (Gold, Acid Lime, Sky, Coral, Cream); Light theme offers rich dark accents (Emerald, Cobalt, Burgundy, Amber-Bronze, Slate). Any accent or party colour below 3.0:1 against the background is nudged automatically; pill/badge text colour is chosen by luminance.
 - **Race Lanes:** 1-3 contenders; quick presets (from `VK_DATA.snapChart.presets`); Segmented Blocks (<=40 units) or Solid Bar; optional dashed `TARGET: X` line and total units. Per contender: name, party (APC, NDC, ADC, PDP, LP, NNPP, APM or Custom colour), optional circular portrait (falls back to `icon-person`), `-`/`+` score steppers. Layout scales vertically to fill 4:5 and 9:16.
 - **Big Stat:** Hero value + short label over a low-opacity backdrop (Nigeria Map from `icons/icon-ng-map.svg`, People Grid, Ballot Grid) with a radial scrim behind the number.

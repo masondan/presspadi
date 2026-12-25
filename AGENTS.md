@@ -1,6 +1,6 @@
-# VoteKit NG — Agent Guidelines
+# PressPadi — Agent Guidelines
 
-VoteKit NG is a lean, mobile-first, offline-ready Progressive Web App (PWA) designed for field journalists covering Nigeria's 2027 General Elections.
+PressPadi is a lean, mobile-first, offline-ready Progressive Web App (PWA) designed for field journalists covering Nigeria's 2027 General Elections.
 
 ## Mandatory Operating Rules
 - **Edit Existing Files:** This app may already be partly built. Edit existing files; never recreate them without asking.
@@ -29,7 +29,7 @@ VoteKit NG is a lean, mobile-first, offline-ready Progressive Web App (PWA) desi
 
 ## Project File Map
 ```
-votekit/
+presspadi/
 ├── index.html            # Main app shell, 8 modal drawers, UI styling & tool script logic
 ├── data.js               # Structured data: Pocket Law Q&As, prompts, tools/links, emergency contacts
 ├── manifest.json         # PWA web app manifest (standalone, theme #0B3D2E, background #F8FAFC)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-<title>VoteKit NG · 2027 Election Toolkit</title>
+<title>PressPadi · 2027 Election Toolkit</title>
 <meta name="description" content="Offline-ready field toolkit for journalists covering Nigeria's 2027 General Elections." />
 <meta name="theme-color" content="#0B3D2E" />
 <link rel="manifest" href="./manifest.json" />
@@ -152,6 +152,32 @@
 
   .vk-safe-top { padding-top: env(safe-area-inset-top); }
   .vk-safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+  /* Desktop frame: constrain app viewport and drawers to a 480px mobile column */
+  @media (min-width: 481px) {
+    html { background: #E2E8F0; }
+    body {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      background: var(--vk-bg);
+      box-shadow: 0 0 0 1px rgba(15,23,42,0.06), 0 0 40px rgba(15,23,42,0.12);
+      position: relative;
+    }
+    .vk-drawer {
+      left: 0;
+      right: 0;
+      width: 100%;
+      max-width: 480px;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    .vk-sheet-panel {
+      max-width: 480px;
+    }
+  }
 
   /* Home card grid */
   .vk-card {
@@ -2211,7 +2237,7 @@
           vkToast('Enter figures first');
           return;
         }
-        const lines = ['*EC8A Flag Summary — VoteKit NG*'];
+        const lines = ['*EC8A Flag Summary — PressPadi*'];
         const loc = locEl.value.trim();
         if (loc) lines.push(`*Location / PU Code:* ${loc}`);
 
@@ -2332,7 +2358,7 @@
         const pu = puEl.value.trim();
         const notes = notesEl.value.trim();
         return [
-          '*VoteKit NG — Notepad*',
+          '*PressPadi — Notepad*',
           loc ? `📍 *Location:* ${loc}` : '',
           pu ? `🗳️ *PU Code:* ${pu}` : '',
           `🕒 *Time:* ${stamp}`,
@@ -2598,7 +2624,7 @@
         try { sticky = JSON.parse(localStorage.getItem('vk_dispatch_sticky') || '{}'); } catch (e) { /* ignore */ }
         const stamp = new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
         const text = [
-          '*VoteKit NG — Quick Check-In*',
+          '*PressPadi — Quick Check-In*',
           `📍 *Location:* ${sticky.location || '—'}`,
           `🗳️ *PU Code:* ${sticky.pu || '—'}`,
           `🕒 *Time:* ${stamp}`,
@@ -3005,13 +3031,13 @@
           hasHeader = true;
         }
 
-        // Footer: source / location left, VOTEKIT NG mark right
+        // Footer: source / location left, PRESSPADI mark right
         const fy = H - M;
         c.fillStyle = T.divider;
         c.fillRect(M, fy - 56, maxW, 2);
         c.font = `700 22px ${FONT_UI}`;
         setLS(c, '3px');
-        const brand = 'VOTEKIT NG';
+        const brand = 'PRESSPADI';
         const brandW = c.measureText(brand).width;
         c.fillStyle = rgba(T.muted === '#CBD5E1' ? '#CBD5E1' : '#475569', 0.7);
         c.textAlign = 'right';
