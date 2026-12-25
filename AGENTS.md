@@ -46,8 +46,8 @@ votekit/
 ## The 8 Interactive Drawers (Overview)
 1. **Pocket Law:** Electoral Act 2026 scenario accordions with keyword search (reads from [`data.js`](data.js)).
 2. **EC8A Check:** Form EC8A arithmetic calculator flagging over-voting, turnout, and inconclusive lead risk.
-3. **Quote Card:** High-resolution standalone Canvas social quote card generator with 6 themes and 10 palettes.
-4. **Snap Chart:** Pure HTML5 Canvas mini bar chart generator (Turnout & Lead Margin templates) + PNG export.
+3. **Quote Card:** High-resolution standalone Canvas social quote card generator with 3 themes, 6 shuffle layouts and 6 palettes.
+4. **Snap Chart:** Pure HTML5 Canvas graphic maker with 3 templates (Race Lanes, Big Stat, Waffle), Dark/Light themes, contrast-safe accents + PNG download/copy.
 5. **Field Dispatch:** Polling unit notepad with quick status chips, localStorage persistence, and WhatsApp export.
 6. **Contacts & Safety:** Editable newsroom contacts, Nigerian emergency hotlines, and 6-point safety checklist.
 7. **Prompts:** Structured election reporting AI prompt builders with 1-tap copy (zero data sent to server).

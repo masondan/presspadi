@@ -156,46 +156,71 @@ const VK_DATA = {
     ]
   },
 
-  // ---------------------------------------------------------------------
+// ---------------------------------------------------------------------
   // PROMPTS — AI prompt templates (merged with editable input slots)
   // ---------------------------------------------------------------------
   prompts: [
     {
-      id: "fact-check-builder",
-      title: "The Fact-Check Builder",
-      description: "Builds a structured fact-check request around a specific claim.",
-      template: "Act as a rigorous fact-checking assistant for a Nigerian political journalist. Analyze the following claim made by {{candidateName}}: \"{{claim}}\". Break your response into: (1) a plain summary of the claim, (2) what verifiable evidence would prove or disprove it, (3) the strongest counter-evidence or context I should check, and (4) a neutral, publishable one-paragraph summary of your findings. Do not state a claim is true or false without citing the type of primary source needed.",
+      id: "verification-check",
+      title: "Verification Check",
+      description: "Checks if a URL, claim, screenshot, or video is credible before you report it. Paste into Gemini, ChatGPT, or Claude (attach images separately).",
+      template: "Act as a verification advisor for journalists covering Nigeria's 2027 General Elections on deadline. Assess whether the provided material (URL, text, screenshot, image, or video) is credible. Do not write a news story, headlines, or replacement copy.\n\nMATERIAL TO CHECK:\n{{material}}\n\nINSTRUCTIONS:\n- Research thoroughly: check existing fact-checks (Dubawa, Africa Check, AFP Fact Check), official INEC channels (inecnigeria.org, @INECnigeria, IReV), the Electoral Act 2026, wire services, and credible Nigerian outlets. Do not guess or rely on memory.\n- Never verify unconfirmed election results, declare a winner, or treat a screenshot as authentic without matching the original source.\n- Separate your analysis into Text, Media, and Source.\n- Text: Assess the main claims or quotes (up to five). Watch for altered quotes and fabricated newspaper front pages.\n- Media: Check images and video—could they be AI-generated, manipulated, old Nigerian footage, or taken in another country? Note landmarks, number plates, clothing, weather, and spoken languages. Note earliest appearance and reverse-image clues.\n\nFollow this structure:\n\n## Overview & Risk Rating\n- **Material Checked:** [1–2 sentences detailing what was reviewed]\n- **Overall Status:** [🟢 Looks OK | 🟡 Some Concerns | 🔴 Red Flag | ⚪ Unverified]\n\n## Text\n- **What was checked:** [Key claim or quote]\n- **Verdict & Evidence:** [Status + 2–3 lines of factual backing, contradiction, or date/context check]\n- **Links:** [Working link or 'link unverified']\n\n## Media (Images / Video)\n- **What was checked:** [Embedded or uploaded visual asset, or 'No media provided']\n- **Verdict & Evidence:** [Status + 2–3 lines on visual forensics, earliest appearance, location clues, or AI signals]\n- **Links:** [Working link or 'link unverified']\n\n## Source\n- **Publisher / Account:** [Name of outlet or account]\n- **Verdict & Evidence:** [Status + 2–3 lines on reputation, history, or signs of impersonation/parody]\n\n## Final Word\n[One short paragraph with the overall view, risk of harm/incitement if published prematurely, and specific manual checks still required before publishing.]",
       fields: [
-        { key: "candidateName", label: "Candidate Name", placeholder: "e.g. Candidate A" },
-        { key: "claim", label: "Claim / Topic", placeholder: "e.g. claimed to have built 500 schools in 4 years" }
+        {
+          key: "material",
+          label: "URL or Pasted Claim (leave blank if attaching only an image/video)",
+          type: "textarea",
+          placeholder: "Paste link, WhatsApp forward, or claim text here..."
+        }
       ]
     },
     {
-      id: "verification-checklist",
-      title: "The Verification Checklist",
-      description: "Generates a step-by-step verification checklist for a claim or piece of media.",
-      template: "I am verifying the following for Nigerian election coverage: \"{{claim}}\". Generate a step-by-step verification checklist a journalist with no technical background can follow, including: reverse image/video checks, cross-referencing official INEC data, checking primary documents, and identifying red flags of misinformation. Keep each step to one short actionable sentence.",
+      id: "fact-check-story",
+      title: "Fact-Check Story",
+      description: "Drafts a structured, evidence-based fact-check article from a claim, link, or screenshot. Paste into Gemini, ChatGPT, or Claude.",
+      template: "Act as an experienced fact-checking journalist covering Nigeria's 2027 General Elections. Draft a concise, evidence-based fact-check article based on the provided material:\n\n{{material}}\n\nGUIDELINES:\n- **Prioritise Evidence:** Search reliable sources before writing—official INEC records (inecnigeria.org, @INECnigeria, IReV), the Electoral Act 2026, established fact-checkers (Dubawa, Africa Check, AFP Fact Check), wire services, and credible Nigerian newsrooms. Do not work from memory. Weigh evidence fairly on both sides.\n- **Strict Accuracy & Election Safety:** Never invent facts, quotes, statistics, or links. Never verify unconfirmed polling unit results or declare a winner. If evidence is lacking, rate the claim 'Unproven'—do not guess.\n- **Tone & Style:** Plain English, British spelling, objective, and clear. Lead with what is true. Keep language calm and non-inflammatory.\n\nOUTPUT FORMAT:\n\n## Headlines\nProvide 5 headline options that include 'Fact Check', balance impact with accuracy, and reflect your verdicts.\n\n## Summary\nA news-style summary of around 50 words including the overall finding.\n\n## Fact Check: Key Claims\nBreak down up to five main claims from the material, most important first, using this structure per claim:\n- **Claim [X]:** [Short, neutral summary of the claim]\n- **Evidence:** [2–3 paragraphs detailing what the evidence shows, citing sources, and noting any missing context, date issues, or altered quotes. Lead with what is true.]\n- **Verdict:** [Supported / Partly Supported / Misleading / Contradicted / Unproven] — [1 sentence of reasoning]\n\n## Sources Used\nList outlets, titles, and clean links to every source consulted.\n\n## Editor's Notes\nBrief notes for the journalist: what you could not access, what requires manual verification (e.g. reverse image searches, checking the original Form EC8A/IReV, contacting primary sources), and any red flags to double-check before publishing.",
       fields: [
-        { key: "claim", label: "Claim / Topic", placeholder: "e.g. viral video allegedly showing ballot box snatching" }
+        {
+          key: "material",
+          label: "URL, Claim, or Pasted Text",
+          type: "textarea",
+          placeholder: "e.g. Viral post claiming INEC cancelled voting in 5 LGAs..."
+        }
       ]
     },
     {
-      id: "promise-vs-record",
-      title: "Promise vs. Record Tracker",
-      description: "Compares a candidate's past promise against their actual record.",
-      template: "Compare the following campaign promise made by {{candidateName}} in the past: \"{{claim}}\" against their actual public record while in office or in their stated role. Present this as a short, neutral, two-column style comparison in plain text: 'The Promise' vs 'The Record', followed by a one-line editorial-safe verdict on the gap between them (if any), clearly flagged as requiring independent source verification.",
+      id: "meta-ai-topic-search",
+      title: "Social Topic Search (Meta AI)",
+      description: "Finds the highest-engagement public Instagram, Facebook, and Threads posts on an election topic. Designed specifically for Meta AI.",
+      template: "Search for the highest-engagement public Instagram, Facebook and Threads posts from the last {{days}} days about {{topic}}.\nSearch posts in {{locationLanguages}}.\nList the top {{count}} posts, each starting with a subtitle: **Author**. Followed by:\n- Username (as a link to profile)\n- Platform and post type (video, image, carousel, reel, etc.)\n- Location\n- Language\n- Likes and comment counts\n- URL of post\n- What it shows (one sentence in English describing the post, video or carousel content)\n\nFlag any posts that appear to be viral election rumours, unverified result sheets, or recycled/manipulated clips so I can verify them.",
       fields: [
-        { key: "candidateName", label: "Candidate Name", placeholder: "e.g. Candidate B" },
-        { key: "claim", label: "Original Promise", placeholder: "e.g. promised to fix the Lagos-Ibadan expressway in 1 year" }
-      ]
-    },
-    {
-      id: "pidgin-rewriter",
-      title: "Pidgin & Broadcast Rewriter",
-      description: "Bonus: rewrites a finding into Nigerian Pidgin and clean broadcast style.",
-      template: "Rewrite the following finding in two versions: (1) clear Nigerian Pidgin English suitable for a radio vox-pop audience, and (2) formal, concise broadcast-English suitable for a TV news voiceover. Keep both versions factually identical and under 60 words each. Finding: \"{{claim}}\"",
-      fields: [
-        { key: "claim", label: "Finding / Summary", placeholder: "e.g. INEC confirmed results from 3 LGAs were re-collated after a dispute" }
+        {
+          key: "topic",
+          label: "Election Topic / Keyword",
+          type: "text",
+          placeholder: "e.g. BVAS failure Lagos OR vote buying Kano"
+        },
+        {
+          key: "locationLanguages",
+          label: "Location & Languages",
+          type: "text",
+          placeholder: "e.g. Nigeria, English, Pidgin, Hausa, Yoruba, Igbo",
+          defaultValue: "Nigeria, in English, Nigerian Pidgin, Hausa, Yoruba, or Igbo"
+        },
+        {
+          key: "days",
+          label: "Past Days",
+          type: "text",
+          placeholder: "e.g. 2",
+          defaultValue: "3"
+        },
+        {
+          key: "count",
+          label: "Number of Posts",
+          type: "text",
+          placeholder: "e.g. 10",
+          defaultValue: "10"
+        }
       ]
     }
   ],
@@ -204,38 +229,41 @@ const VK_DATA = {
   // TOOLS & LINKS — grouped third-party links
   // ---------------------------------------------------------------------
   links: {
-    tip: "Tip: Record interviews with your phone's built-in Voice Recorder app, then upload the audio file to NotebookLM for a free transcript.",
     groups: [
       {
         group: "Official INEC",
         items: [
-          { label: "IReV Portal", url: "https://inecelectionresults.ng/", tag: null },
-          { label: "INEC Website", url: "https://www.inecnigeria.org/", tag: null }
+          { label: "IRev Portal", url: "https://inecelectionresults.ng/elections/types" },
+          { label: "INEC Website", url: "https://www.inecnigeria.org/" }
         ]
       },
       {
-        group: "Fact-Check & Verify",
+        group: "Transcribe & Research",
         items: [
-          { label: "Google Fact Check Explorer", url: "https://toolbox.google.com/factcheck", tag: null },
-          { label: "InVID/WeVerify", url: "https://chromewebstore.google.com/detail/fake-news-debunker-invid/mhccpoafgdgbhnjfhkcmgknndkeenfhe", tag: "Desktop Chrome" },
-          { label: "Dubawa", url: "https://dubawa.org/", tag: null },
-          { label: "MyAIFactChecker", url: "https://www.myaifactchecker.org/", tag: null }
+          { label: "Gemini Notebook", url: "https://notebook.google.com/" }
         ]
       },
       {
-        group: "Transcription & Research",
+        group: "Fact Check & Verify",
         items: [
-          { label: "Google NotebookLM", url: "https://notebooklm.google.com/", tag: "Free audio upload & PDF Q&A" },
-          { label: "Google Pinpoint", url: "https://journaliststudio.google.com/pinpoint/", tag: "Desktop/Heavy files" },
-          { label: "oTranscribe", url: "https://otranscribe.com/", tag: null },
-          { label: "Google Alerts", url: "https://www.google.com/alerts", tag: null }
+          { label: "SynthID", url: "https://synthid.com/" },
+          { label: "Meta Identify", url: "https://www.meta.com/actions/ai-content-check/" },
+          { label: "Google Explorer", url: "https://toolbox.google.com/factcheck" },
+          { label: "Ai Text Check", url: "https://phrasly.ai/ai-detector" }
+        ]
+      },
+      {
+        group: "Chrome Extensions",
+        items: [
+          { label: "WeVerify", url: "https://chromewebstore.google.com/detail/fake-news-debunker-invid/mhccpoafgdgbhnjfhkcmgknndkeenfhe" },
+          { label: "MyAIFactChecker", url: "https://chromewebstore.google.com/detail/myaifactchecker/macdikofbhmmpeeibgakhmpogeldgkoa?utm_source=item-share-cb" }
         ]
       }
     ]
   },
 
   // ---------------------------------------------------------------------
-  // EMERGENCY DEFAULTS — national numbers, field dispatch chips, checklist
+  // EMERGENCY DEFAULTS — national numbers, checklist
   // ---------------------------------------------------------------------
   emergency: {
     nationalNumbers: [
@@ -254,19 +282,39 @@ const VK_DATA = {
   },
 
   // ---------------------------------------------------------------------
-  // FIELD DISPATCH — status chip options
+  // SNAP CHART — party colours, Race Lanes presets, theme-safe accents
   // ---------------------------------------------------------------------
-  dispatch: {
-    statusChips: [
-      "All Calm",
-      "Late Arrival",
-      "BVAS Issue",
-      "Long Queue",
-      "Vote Buying",
-      "Violence/Tension",
-      "Counting Started",
-      "Results Posted"
-    ]
+  snapChart: {
+    parties: [
+      { code: "APC",  color: "#1F5FBF" },
+      { code: "NDC",  color: "#0E9F8E" },
+      { code: "ADC",  color: "#2E7D32" },
+      { code: "PDP",  color: "#D32F2F" },
+      { code: "LP",   color: "#16A34A" },
+      { code: "NNPP", color: "#F97316" },
+      { code: "APM",  color: "#7C3AED" }
+    ],
+    presets: [
+      { id: "pres-spread", label: "Presidential Spread (25/37)", count: 2, target: 25, total: 37, title: "Presidential spread", subtitle: "States where the 25% threshold is met" },
+      { id: "gov-lga",     label: "Gov LGA Spread",              count: 2, target: 0,  total: 0,  title: "LGAs won",            subtitle: "" },
+      { id: "pu-report",   label: "PU Reporting",                count: 2, target: 0,  total: 0,  title: "Polling units reporting", subtitle: "" }
+    ],
+    accents: {
+      dark: [
+        { label: "Gold",      hex: "#F3D28B" },
+        { label: "Acid Lime", hex: "#D4F238" },
+        { label: "Sky",       hex: "#7DD3FC" },
+        { label: "Coral",     hex: "#FB7185" },
+        { label: "Cream",     hex: "#FAF6EE" }
+      ],
+      light: [
+        { label: "Emerald",      hex: "#0B3D2E" },
+        { label: "Cobalt",       hex: "#173F9C" },
+        { label: "Burgundy",     hex: "#6B1D33" },
+        { label: "Amber-Bronze", hex: "#9A5B13" },
+        { label: "Slate",        hex: "#1E293B" }
+      ]
+    }
   }
 };
 

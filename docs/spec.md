@@ -50,16 +50,28 @@ VoteKit NG is a lean, mobile-first, offline-ready Progressive Web App (PWA) buil
   - Pinned banner at the bottom: *"Quick reference only — verify against the official Electoral Act 2026 PDF before publishing."*
 
 ### Drawer 2: EC8A Check (Offline Arithmetic Validation Calculator)
-- **Inputs:**
-  - Large numeric inputs: Registered Voters, Accredited Voters (BVAS), Total Valid Votes, Rejected/Invalid Votes.
-  - Collapsible optional section: "Leading Candidate Margin of Lead" and "Cancelled Votes".
-- **Real-Time Validation Rules:**
-  - **MATH HOLDS (Green Banner):** `(Total Valid Votes + Rejected Votes) <= Accredited Voters` AND `Accredited Voters <= Registered Voters`.
-  - **RED FLAG: OVER-VOTING (Red Banner):** `(Total Valid Votes + Rejected Votes) > Accredited Voters` (displays exact excess count) OR `Accredited Voters > Registered Voters`.
-  - **INCONCLUSIVE RISK (Amber Banner):** Triggered when `Cancelled Votes > Margin of Lead` (displays difference and highlights statutory risk).
-- **Metrics & Exports:**
-  - Live Turnout % calculation: `(Accredited Voters / Registered Voters) * 100`.
-  - "Copy Flag Summary to WhatsApp": Generates a pre-formatted WhatsApp message detailing status, turnout %, voter tallies, and warnings.
+- **Layout:** Two independent cards, each with its own `Clear` text button (≥44px tap target, no confirmation) and its own status banner. `puStatus` (Card 1) and `marginStatus` (Card 2) are evaluated independently on every `input` event; neither banner ever suppresses the other. All numeric inputs use `type="number" inputmode="numeric"` with browser spinners hidden.
+- **Card 1 — "1. Polling Unit Check (Form EC8A)":** *"Check one polling unit sheet or IReV photo for impossible math."*
+  - Inputs (2×2 grid): Registered Voters, Accredited (BVAS), Total Valid Votes, Rejected / Invalid. `Clear` resets only these 4 inputs.
+  - Inline Turnout strip below inputs: `Turnout` — `41.3% (310 of 750 accredited)`, or `—` when Registered is 0.
+  - Status banner:
+    - **Neutral (slate):** all inputs empty/0 — *"Enter figures from a Form EC8A sheet to verify math."*
+    - **Green — MATH HOLDS:** `Valid + Rejected <= Accredited` AND `Accredited <= Registered`.
+    - **Red — IMPOSSIBLE ACCREDITATION:** `Accredited > Registered` (shows exact excess + action to photograph EC8A and flag).
+    - **Red — RED FLAG: OVER-VOTING:** `(Valid + Rejected) > Accredited` (shows exact excess + action to photograph EC8A, note PU code, ask Presiding/Collation Officer to explain).
+- **Card 2 — "2. Inconclusive / Rerun Check (Optional)":** *"Use ward, LGA, state, or constituency totals—not one polling unit."*
+  - Collapsible accordion, collapsed by default. `Clear` stops accordion toggle propagation and clears only Card 2's inputs.
+  - Row 1 — Leading Candidate (1st): text `Party / Name` (60%) + numeric `Votes` (40%).
+  - Row 2 — Runner-Up (2nd): text `Party / Name` (60%) + numeric `Votes` (40%).
+  - Row 3 — `Cancelled Votes` input (helper: *"Registered voters in cancelled units"*) + read-only `Margin of Lead` pill = `Math.abs(v1 - v2)`. If Row 2 > Row 1, the higher count is treated as the leader in the banner and WhatsApp summary (never a negative margin).
+  - Status banner:
+    - **Neutral:** nothing entered — *"Enter candidate totals and cancelled votes to check rerun risk."*
+    - **Amber — TIE — NO LEAD MARGIN:** `v1 === v2 > 0`.
+    - **Neutral/Info — MARGIN CALCULATED:** non-zero margin, Cancelled blank/0 — *"Enter cancelled votes to check inconclusive risk."*
+    - **Green — CLEAR LEAD:** `Cancelled > 0` AND `Margin >= Cancelled` (equal case worded as no excess).
+    - **Amber — INCONCLUSIVE RISK:** `Cancelled > Margin` — shows cancelled, margin, and excess; notes the Returning Officer may declare the race inconclusive and order a rerun.
+- **Location / PU Code (optional):** Text input above the WhatsApp button (placeholder `e.g. Ikeja Ward 04, PU 012 or IReV`). Pre-filled from Field Dispatch `localStorage` (`vk_dispatch_sticky`: location + PU code) on load and on each drawer open if empty; remains editable and never writes back to Field Dispatch.
+- **Export:** "Copy Flag Summary to WhatsApp" — if all numeric fields are 0/empty, the button is dimmed (`opacity-50`) and shows toast *"Enter figures first"* instead of copying. Otherwise copies: location (if given); Card 1 status, turnout %, valid, rejected, accredited, registered (if Card 1 has data); Card 2 status, candidate names (default `1st`/`2nd`), votes, margin, cancelled votes (if Card 2 has data); footer *"Arithmetic check only — verify against physical EC8A / IReV."*
 - **Disclaimer:**
   - *"Checks arithmetic consistency only — always verify against the physical Form EC8A and IReV portal."*
 
@@ -70,44 +82,46 @@ VoteKit NG is a lean, mobile-first, offline-ready Progressive Web App (PWA) buil
   - Source / Author: `INEC Observer Briefing`
   - Footer Text: Empty with placeholder `'Brand, Name or Tag'`
 - **Mobile-First Layout:**
-  - Live Canvas preview pinned at the top on mobile screens, with compact controls stacked beneath so updates are visible without continuous vertical scrolling.
+  - Live Canvas preview sticky-pinned at the top of the drawer (max 34vh tall), with compact controls stacked beneath so updates are visible without continuous vertical scrolling.
   - Desktop studio layout: Controls on the left, canvas preview on the right.
 - **Controls & Options:**
   - Multi-line Quote Text input.
   - Auto-growing Source/Author textarea (preserves manual Return line breaks).
   - Optional Footer input.
   - Aspect Ratio: `4:5` (Social Portrait, default 1080×1350), `1:1` (Square 1080×1080), `9:16` (Story 1080×1920).
-  - 6 Themes: `Editorial & Clean`, `Bold & Impactful`, `High-Fashion Glossy`, `Prestige Literary Journal`, `Modern & Minimalist`, `Vintage Newspaper`.
-  - 8 Palettes + 2 Linear Gradients + Mix It Up:
-    - *Alabaster & Charcoal:* `#F7F5F0`, `#1C1C1C`, `#8C8275`
-    - *Sage Mist & Forest:* `#E3EAE2`, `#1B362D`, `#C46D5E`
-    - *Blush Clay & Burgundy:* `#F3E2DF`, `#4A1525`, `#B88A44`
-    - *Cobalt Electric & Cream:* `#173F9C`, `#FAF6EE`, `#F25C3B`
-    - *Obsidian & Acid Lime:* `#121316`, `#D4F238`, `#9CA3AF`
-    - *Lavender Dusk & Plum:* `#EAE4F2`, `#2B193D`, `#7C6BA8`
-    - *Aso Rock Sunset (Gradient):* `#0B3D2E` → `#C88A2E`, `#FAF6EE`, `#F3D28B`
-    - *Midnight Ballot (Gradient):* `#0F172A` → `#1E3A8A`, `#F8FAFC`, `#FB7185`
-    - *Mix It Up:* Harmonious random pairings.
-  - Quote Marks: `Large` (3.5x–4.5x quote font size above text), `Medium` (2.2x–2.8x above text), `Small` (inline 1.5x at start), `Off`.
+  - 3 Themes (lead / attribution fonts, quote mark):
+    - `Impact`: Oswald 700 / Space Grotesk 700 wide-tracked caps; quote mark from [`icons/icon-quote-impact.svg`](icons/icon-quote-impact.svg) as a `Path2D`. Lead text alternates sentence case and ALL CAPS across the 6 layouts.
+    - `Classic`: Playfair Display 700 / Inter 600 tracked caps; quote mark from [`icons/icon-quote-classic.svg`](icons/icon-quote-classic.svg) as a `Path2D`.
+    - `Modern`: Space Grotesk 500 / Montserrat 700 tracked caps; quote mark from [`icons/icon-quote-modern.svg`](icons/icon-quote-modern.svg) as a `Path2D` (evenodd fill).
+  - 6 Palettes (bg → gradient stop | ink | accent) plus a `Solid | Gradient` pill toggle on the Palette row (135° two-stop; `Natural` gradient is mixed down to stay barely perceptible):
+    - *Urgent:* `#7F1D1D` → `#450A0A` | `#FAF6F0` | `#F59E0B`
+    - *Midnight:* `#0F172A` → `#1E3A8A` | `#F8FAFC` | `#60A5FA`
+    - *Mono:* `#111214` → `#27272A` | `#F8FAFC` | `#D4D4D8`
+    - *Cool:* `#E0F2FE` → `#BAE6FD` | `#0C2A44` | `#0369A1`
+    - *Delta:* `#0B3D2E` → `#06241B` | `#FAF6EE` | `#C88A2E`
+    - *Natural:* `#F7F5F0` → `#EAE5DB` | `#1C1C1C` | `#0B3D2E`
+    - Swatches are a 3×2 grid of split chips (bg / accent + ink dot) with labels beneath.
+  - Marker / Tag `<select>` (beside Theme, independent of palette — never changes the selected palette): `Large Quote` (4.2× lead size), `Medium Quote` (2.4×), `Small Quote` (1.2×, inline, cap-height aligned on line 1), alert pills `BREAKING` / `RESULT` / `UPDATE` (accent-colored, enlarged: 2.6× font-height pill), `Off`. Large/Medium quote marks and alert pills sit above the first line with the same gap of 0.62× lead size from the text block's top edge.
 - **Typography & Canvas Logic:**
-  - Zero filler metadata (no faux issue numbers, volume markers, dates).
-  - Shuffle Layout button cycling through structural archetypes (asymmetric left-aligned with accent rule, centered serif with hairline divider, full-bleed color/gradient block, bottom broadsheet, framed gallery card).
-  - Responsive auto-scaling typography and line wrapping preventing edge clipping.
-  - Procedural Canvas textures (paper grain, linen weave, halftone dot grid, hairline borders) without external assets.
-- **Action Suite & Saved Looks:**
-  - "Shuffle Layout" button.
-  - "Save Look" button: Captures snapshot into a persistent thumbnail strip with recall, individual delete, and "Download All Saved" batch export when 2+ looks exist.
+  - Zero filler metadata (no faux issue numbers, volume markers, dates). No top band.
+  - `Shuffle` cycles deterministically through 6 layouts: Double Keyline Frame, Left Accent Bar, Attribution Rule, Corner Brackets, Short Accent Bar, Centered Poster.
+  - Attribution always sits directly beneath the quote (never pinned to the canvas bottom). Layouts use no full-width double rules.
+  - Responsive auto-scaling typography and line wrapping preventing edge clipping. All Canvas draws are gated behind `document.fonts.ready`.
+- **Action Suite & Saved Cards:**
+  - Button layout (2×2 grid below canvas): Row 1 `Shuffle Style` + `Save Card`; Row 2 `Copy Image` + `Download PNG`. `Download PNG` is the solid Deep Emerald primary button; the other three are outlined secondary buttons.
+  - `Save Card`: persists a JSON recipe `{ id, text, source, footer, theme, palette, gradient, marker, ratio, layoutIndex, savedAt }` in `localStorage` (`vk_quote_saved_cards`, max 12, <1KB each — no PNG data URLs). Thumbnails are re-rendered from recipes; tapping restores, × deletes, `Download All Saved` renders each recipe to PNG when 2+ exist.
   - "Copy Image": Asynchronous `navigator.clipboard.write([new ClipboardItem({'image/png': blob})])` with toast confirmation.
   - "Download PNG": High-resolution PNG file download.
 
-### Drawer 4: Snap Chart (HTML5 Canvas Bar Chart Maker)
-- **Engine:** 100% zero-dependency HTML5 Canvas rendering (no Chart.js or D3).
-- **Templates:**
-  - "Turnout vs. 2023": Side-by-side or stacked comparative bars (Registered vs. Accredited voters) with automatic turnout percentage badges.
-  - "Margin of Lead vs. Cancelled Votes": Contrasting comparison bars highlighting margin versus cancelled vote risk.
-- **Customization & Export:**
-  - Editable chart title, location / source line, and numeric values triggering instant redraws.
-  - 1-tap "Download PNG" for instant attachment to field reports or social posts.
+### Drawer 4: Snap Chart (HTML5 Canvas Graphic Maker)
+- **Engine:** 100% zero-dependency HTML5 Canvas rendering. Drawing is gated on `document.fonts.load` (Oswald, Space Grotesk, Inter) so offline fonts are decoded first.
+- **Shell:** Header "Snap Chart"; pinned live preview (4:5 default, 1:1, 9:16) with a 3-way template toggle directly beneath it: `Race Lanes | Big Stat | Waffle`. Pinned footer: `Copy Image` (secondary) and `Download PNG` (primary).
+- **Shared controls (same order for every template):** Status pill (None / UPDATE / BREAKING, plain text), Auto timestamp toggle (`HH:MM, DD MMM` outlined pill, set at export time), Headline + Sub-headline, Source/Location line (footer left, `VOTEKIT NG` footer right), Theme (Dark `#0B3D2E` / Light `#F8FAFC`), Aspect ratio, Accent swatches + custom colour.
+- **Contrast:** Dark theme offers luminous accents (Gold, Acid Lime, Sky, Coral, Cream); Light theme offers rich dark accents (Emerald, Cobalt, Burgundy, Amber-Bronze, Slate). Any accent or party colour below 3.0:1 against the background is nudged automatically; pill/badge text colour is chosen by luminance.
+- **Race Lanes:** 1-3 contenders; quick presets (from `VK_DATA.snapChart.presets`); Segmented Blocks (<=40 units) or Solid Bar; optional dashed `TARGET: X` line and total units. Per contender: name, party (APC, NDC, ADC, PDP, LP, NNPP, APM or Custom colour), optional circular portrait (falls back to `icon-person`), `-`/`+` score steppers. Layout scales vertically to fill 4:5 and 9:16.
+- **Big Stat:** Hero value + short label over a low-opacity backdrop (Nigeria Map from `icons/icon-ng-map.svg`, People Grid, Ballot Grid) with a radial scrim behind the number.
+- **Waffle:** Part/Total inputs with live % readout, short label, centred big %, 10x10 grid filled bottom-up in the accent colour, footnote `X of Y`.
+- **Export:** PNG download, or `ClipboardItem` copy with download fallback and toast.
 
 ### Drawer 5: Field Dispatch (Structured Field Notes → WhatsApp)
 - **Persistent Location Context:**
@@ -138,26 +152,32 @@ VoteKit NG is a lean, mobile-first, offline-ready Progressive Web App (PWA) buil
   - Prominent amber button: "Send Quick Check-In to Editor" pre-populating a WhatsApp check-in with the latest PU/location from Field Dispatch and current timestamp.
 
 ### Drawer 7: Prompts (Copy-to-Clipboard Prompt Builders)
-- **Data Source:** Read from `VK_DATA.prompts` in [`data.js`](data.js).
+- **Data Source:** Read from `VK_DATA.prompts` in [`data.js`](data.js). Three prompts only: `verification-check`, `fact-check-story`, `meta-ai-topic-search`.
 - **Interactive Prompt Builders:**
-  - *The Fact-Check Builder:* Slots for Candidate Name and Claim/Topic.
-  - *The Verification Checklist:* Slot for Claim/Topic, produces step-by-step verification protocol.
-  - *Promise vs. Record Tracker:* Slots for Candidate/Official, Stated Promise, and Actual Voting/Spending Record.
-  - *Pidgin & Broadcast Rewriter:* Slots for Formal News Text and Target Audience (Radio Broadcast / Pidgin English).
+  - *Verification Check (`verification-check`):* One `material` textarea (URL, pasted claim, or WhatsApp forward). Produces a verification-only assessment (Text / Media / Source, traffic-light status). Does not write news copy.
+  - *Fact-Check Story (`fact-check-story`):* One `material` textarea (URL, claim, or pasted text). Produces headline options, a ~50-word summary, up to five verdict-rated claims, sources, and editor's notes.
+  - *Social Topic Search (Meta AI) (`meta-ai-topic-search`):* Slots for `topic` (text), `locationLanguages` (pre-filled default), `days` (pre-filled `3`), and `count` (pre-filled `10`). Produces a ranked list of public Instagram, Facebook, and Threads posts with flags for suspected viral rumours.
+- **Field Rules:**
+  - Fields may declare `type: "textarea"` (rendered as `<textarea rows="3">`) or `type: "text"`.
+  - Fields may declare `defaultValue`, pre-filled on load and fully editable.
 - **Execution:**
-  - Merges slots into structured prompt on demand.
-  - 1-tap "Copy Prompt" button with brief "Copied!" toast.
+  - Merges slots into the template on Copy. Any leftover `{{key}}` token is stripped so raw tokens never reach the clipboard.
+  - Blank `material` in `verification-check` or `fact-check-story` inserts: *"[No URL or text provided — check attached image/screenshot/video]"*.
+  - Other blank fields fall back to `field.defaultValue` or an empty string.
+  - 1-tap "Copy Prompt" button with brief "Copied!" feedback; on clipboard failure a toast is shown.
+  - All tap targets >= 44px. Primary button uses Emerald (`#0B3D2E`).
   - Notice: *"Paste into Gemini, ChatGPT, or Meta AI — zero data leaves this app."*
 
 ### Drawer 8: Tools & Links (Curated Directory)
 - **Data Source:** Read from `VK_DATA.links` in [`data.js`](data.js).
+- **Layout:** Each group heading (small uppercase grey) sits above a 2-column grid of rounded emerald-outlined buttons (min 44px tall).
 - **Targeting:** External links open in `target="_blank" rel="noopener"`.
 - **Curated Sections:**
-  - **Official INEC:** IReV Portal (`https://inecelectionresults.ng/`), INEC Website (`https://www.inecnigeria.org/`).
-  - **Fact-Check & Verify:** Google Fact Check Explorer (`https://toolbox.google.com/factcheck`), InVID/WeVerify extension (`https://chromewebstore.google.com/detail/fake-news-debunker-invid/mhccpoafgdgbhnjfhkcmgknndkeenfhe`), Dubawa (`https://dubawa.org/`), MyAIFactChecker (`https://www.myaifactchecker.org/`).
-  - **Transcription & Research:** Google NotebookLM (`https://notebooklm.google.com/`), Google Pinpoint (`https://journaliststudio.google.com/pinpoint/`), oTranscribe (`https://otranscribe.com/`), Google Alerts (`https://www.google.com/alerts`).
-- **Practical Workflow Tip Box:**
-  - *"Tip: Record interviews with your phone's built-in Voice Recorder app, then upload the audio file to NotebookLM for a free transcript."*
+  - **Official INEC:** IRev Portal (`https://inecelectionresults.ng/elections/types`), INEC Website (`https://www.inecnigeria.org/`).
+  - **Transcribe & Research:** Gemini Notebook (`https://notebook.google.com/`).
+  - **Fact Check & Verify:** SynthID (`https://synthid.com/`), Meta Identify (`https://www.meta.com/actions/ai-content-check/`), Google Explorer (`https://toolbox.google.com/factcheck`), Ai Text Check (`https://phrasly.ai/ai-detector`).
+  - **Chrome Extensions:** WeVerify (`https://chromewebstore.google.com/detail/fake-news-debunker-invid/mhccpoafgdgbhnjfhkcmgknndkeenfhe`), MyAIFactChecker (`https://chromewebstore.google.com/detail/myaifactchecker/macdikofbhmmpeeibgakhmpogeldgkoa?utm_source=item-share-cb`).
+- **Tip bar:** Removed.
 
 ---
 

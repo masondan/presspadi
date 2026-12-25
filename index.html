@@ -224,6 +224,11 @@
     min-height: 44px;
   }
 
+  /* Hide number input spinners */
+  .vk-no-spin { -moz-appearance: textfield; appearance: textfield; }
+  .vk-no-spin::-webkit-outer-spin-button,
+  .vk-no-spin::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
   /* Scrollbar tidy-up */
   .vk-drawer-body::-webkit-scrollbar { width: 6px; }
   .vk-drawer-body::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
@@ -231,26 +236,6 @@
   /* =====================================================================
      SHARED FIELD-TOOL COMPONENTS (Milestone 2)
      ===================================================================== */
-
-  /* Status chips (Field Dispatch) */
-  .vk-chip {
-    min-height: 40px;
-    display: inline-flex;
-    align-items: center;
-    padding: 0 14px;
-    border-radius: 9999px;
-    border: 1px solid var(--vk-border);
-    background: #fff;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--vk-slate);
-    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
-  }
-  .vk-chip.active {
-    background: var(--vk-emerald);
-    border-color: var(--vk-emerald);
-    color: #fff;
-  }
 
   /* Toggle switch (checkbox styled) */
   input.vk-switch {
@@ -313,6 +298,7 @@
   }
 
   /* Generic status banner */
+  .vk-status-neutral { background: #F1F5F9; border-color: #E2E8F0; }
   .vk-status-green  { background: #ECFDF5; border-color: #A7F3D0; }
   .vk-status-amber  { background: #FFFBEB; border-color: #FDE68A; }
   .vk-status-red    { background: #FEF2F2; border-color: #FECACA; }
@@ -345,30 +331,94 @@
     color: #fff;
   }
 
-  /* Palette swatch grid */
+  /* Palette swatch grid (split swatch + label beneath) */
   .vk-swatch-btn {
-    position: relative;
-    height: 56px;
-    border-radius: 12px;
-    border: 2px solid transparent;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0;
+    background: transparent;
     cursor: pointer;
   }
-  .vk-swatch-btn.active {
+  .vk-swatch-chip {
+    position: relative;
+    display: block;
+    height: 46px;
+    border-radius: 12px;
+    border: 2px solid var(--vk-border);
+    overflow: hidden;
+  }
+  .vk-swatch-dot {
+    position: absolute;
+    left: 9px;
+    bottom: 8px;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    box-shadow: 0 0 0 1.5px rgba(15,23,42,0.35);
+  }
+  .vk-swatch-btn.active .vk-swatch-chip {
     border-color: var(--vk-emerald);
-    box-shadow: 0 0 0 2px rgba(11,61,46,0.15);
+    box-shadow: 0 0 0 2px rgba(11,61,46,0.25);
   }
   .vk-swatch-btn .vk-swatch-label {
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    font-size: 8.5px;
+    display: block;
+    font-size: 12px;
     font-weight: 600;
     text-align: center;
-    padding: 2px 2px;
-    background: rgba(0,0,0,0.35);
-    color: #fff;
-    line-height: 1.1;
+    color: #0F172A;
+    line-height: 1.2;
   }
+  .vk-swatch-btn.active .vk-swatch-label { color: var(--vk-emerald); font-weight: 700; }
+
+  /* Quote Card: sticky preview, button hierarchy, pill toggle */
+  .vk-qc-sticky {
+    position: sticky;
+    top: -16px;
+    z-index: 6;
+    margin: -16px -16px 0;
+    padding: 10px 16px 8px;
+    background: var(--vk-bg);
+    border-bottom: 1px solid var(--vk-border);
+  }
+  .vk-qc-sticky .vk-canvas-wrap canvas {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 34vh;
+  }
+  .vk-btn-primary {
+    background: #0B3D2E;
+    color: #fff;
+    border: 1px solid #0B3D2E;
+  }
+  .vk-btn-primary:active { opacity: 0.9; }
+  .vk-btn-secondary {
+    background: #fff;
+    color: #0B3D2E;
+    border: 1.5px solid #0B3D2E;
+  }
+  .vk-btn-secondary:active { background: #ECFDF5; }
+  .vk-pill-toggle {
+    display: inline-flex;
+    padding: 2px;
+    gap: 2px;
+    background: #fff;
+    border: 1px solid var(--vk-border);
+    border-radius: 9999px;
+  }
+  .vk-pill-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    background: transparent;
+  }
+  .vk-pill-btn.active { background: var(--vk-emerald); color: #fff; }
 
   /* Canvas preview wrapper */
   .vk-canvas-wrap {
@@ -386,6 +436,61 @@
     height: auto;
   }
 
+  /* Snap Chart (Race Lanes / Big Stat / Waffle) */
+  .sc-hide { display: none !important; }
+  .sc-sticky .vk-canvas-wrap { background: #E2E8F0; padding: 12px; border-radius: 16px; }
+  .sc-sticky .vk-canvas-wrap canvas { max-height: 32vh; box-shadow: 0 8px 24px rgba(15,23,42,0.12); }
+  .sc-chip {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 9999px;
+    border: 1px solid var(--vk-border);
+    background: #fff;
+    color: #334155;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .sc-chip:active { background: #ECFDF5; }
+  .sc-step-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--vk-border);
+    background: #fff;
+    color: var(--vk-emerald);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .sc-step-btn:active { background: #ECFDF5; }
+  .sc-acc-dot {
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 1.5px rgba(15,23,42,0.28);
+    flex: 0 0 auto;
+  }
+  .sc-acc-dot.active { box-shadow: 0 0 0 2.5px var(--vk-emerald); }
+  .sc-color-input {
+    width: 44px;
+    height: 44px;
+    padding: 2px;
+    border-radius: 12px;
+    border: 1px solid var(--vk-border);
+    background: #fff;
+    flex: 0 0 auto;
+  }
+  .sc-actions {
+    position: sticky;
+    bottom: -16px;
+    z-index: 6;
+    margin: 0 -16px -16px;
+    padding: 10px 16px 12px;
+    background: var(--vk-bg);
+    border-top: 1px solid var(--vk-border);
+  }
+
   /* Saved looks thumbnail strip */
   .vk-saved-look {
     position: relative;
@@ -397,6 +502,19 @@
     border: 2px solid var(--vk-border);
   }
   .vk-saved-look img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .vk-saved-look .vk-saved-open {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    background: #fff;
+  }
+  .vk-saved-look canvas {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -645,6 +763,42 @@
     border-top: 1px solid var(--vk-border);
     background: #F8FAFC;
   }
+
+  /* =====================================================================
+     TOOLS & LINKS — two-column link button grid
+     ===================================================================== */
+  .vk-link-group-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #64748B;
+    margin: 0 0 8px 2px;
+  }
+  .vk-link-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .vk-link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 8px;
+    border-radius: 12px;
+    border: 1.5px solid var(--vk-emerald);
+    background: #fff;
+    color: var(--vk-emerald);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 120ms ease;
+  }
+  .vk-link-btn:active,
+  .vk-link-btn:focus-visible { background: #ECFDF5; outline: none; }
 </style>
 </head>
 <body class="vk-safe-top vk-safe-bottom bg-[var(--vk-bg)] text-[var(--vk-slate)]">
@@ -712,7 +866,7 @@
           <span class="w-10 h-10 rounded-xl bg-emerald-50 text-[var(--vk-emerald)] flex items-center justify-center">
             <img src="icons/icon-dispatch.svg" alt="" class="w-5 h-5" />
           </span>
-          <span class="mt-3 font-semibold text-[14px] text-[var(--vk-slate)] text-left">Field Dispatch</span>
+          <span class="mt-3 font-semibold text-[14px] text-[var(--vk-slate)] text-left">Notepad</span>
         </span>
       </button>
 
@@ -794,61 +948,111 @@
         <img src="icons/icon-close.svg" alt="" class="w-5 h-5 invert" />
       </button>
     </div>
-    <div class="vk-drawer-body px-4 py-4 space-y-4" data-drawer-content="ec8a">
+    <div class="vk-drawer-body vk-safe-bottom px-4 py-4 space-y-4" data-drawer-content="ec8a">
 
-      <div id="ec8a-banner" class="rounded-2xl border px-4 py-3 vk-status-green">
-        <p id="ec8a-banner-title" class="font-semibold text-[14px] text-[var(--vk-green)]">MATH HOLDS</p>
-        <p id="ec8a-banner-detail" class="text-[12px] text-slate-600 mt-0.5">Enter figures below to check consistency.</p>
-      </div>
+      <!-- Card 1: Polling Unit Check -->
+      <section class="rounded-2xl border border-[var(--vk-border)] bg-white p-4 space-y-3" aria-labelledby="ec8a-c1-title">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <h3 id="ec8a-c1-title" class="font-semibold text-[14px] text-[var(--vk-slate)]">1. Polling Unit Check (Form EC8A)</h3>
+            <p class="text-[12px] text-slate-500 mt-0.5">Check one polling unit sheet or IReV photo for impossible math.</p>
+          </div>
+          <button type="button" id="ec8a-c1-clear" class="vk-tap px-2 -mr-2 shrink-0 text-[13px] font-semibold text-[var(--vk-emerald)]">Clear</button>
+        </div>
 
-      <div class="grid grid-cols-2 gap-3">
-        <label class="block">
-          <span class="text-[12px] font-medium text-slate-500">Registered Voters</span>
-          <input type="number" inputmode="numeric" min="0" id="ec8a-registered" placeholder="0"
-            class="mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
-        </label>
-        <label class="block">
-          <span class="text-[12px] font-medium text-slate-500">Accredited (BVAS)</span>
-          <input type="number" inputmode="numeric" min="0" id="ec8a-accredited" placeholder="0"
-            class="mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
-        </label>
-        <label class="block">
-          <span class="text-[12px] font-medium text-slate-500">Total Valid Votes</span>
-          <input type="number" inputmode="numeric" min="0" id="ec8a-valid" placeholder="0"
-            class="mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
-        </label>
-        <label class="block">
-          <span class="text-[12px] font-medium text-slate-500">Rejected / Invalid</span>
-          <input type="number" inputmode="numeric" min="0" id="ec8a-rejected" placeholder="0"
-            class="mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
-        </label>
-      </div>
-
-      <div class="rounded-2xl border border-[var(--vk-border)] bg-white">
-        <button type="button" id="ec8a-optional-toggle" aria-expanded="false" class="w-full flex items-center justify-between px-4 h-12 vk-tap">
-          <span class="text-[13px] font-semibold text-slate-700">Leading Candidate Margin &amp; Cancelled Votes</span>
-          <img src="icons/icon-expand.svg" alt="" class="w-4 h-4 ec8a-optional-icon transition-transform" />
-        </button>
-        <div id="ec8a-optional-body" class="hidden px-4 pb-4 grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-3">
           <label class="block">
-            <span class="text-[12px] font-medium text-slate-500">Margin of Lead</span>
-            <input type="number" inputmode="numeric" min="0" id="ec8a-margin" placeholder="0"
-              class="mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+            <span class="text-[12px] font-medium text-slate-500">Registered Voters</span>
+            <input type="number" inputmode="numeric" min="0" id="ec8a-registered" placeholder="0"
+              class="vk-no-spin mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
           </label>
           <label class="block">
-            <span class="text-[12px] font-medium text-slate-500">Cancelled Votes</span>
-            <input type="number" inputmode="numeric" min="0" id="ec8a-cancelled" placeholder="0"
-              class="mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+            <span class="text-[12px] font-medium text-slate-500">Accredited (BVAS)</span>
+            <input type="number" inputmode="numeric" min="0" id="ec8a-accredited" placeholder="0"
+              class="vk-no-spin mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+          </label>
+          <label class="block">
+            <span class="text-[12px] font-medium text-slate-500">Total Valid Votes</span>
+            <input type="number" inputmode="numeric" min="0" id="ec8a-valid" placeholder="0"
+              class="vk-no-spin mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+          </label>
+          <label class="block">
+            <span class="text-[12px] font-medium text-slate-500">Rejected / Invalid</span>
+            <input type="number" inputmode="numeric" min="0" id="ec8a-rejected" placeholder="0"
+              class="vk-no-spin mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
           </label>
         </div>
-      </div>
 
-      <div class="rounded-2xl border border-[var(--vk-border)] bg-white px-4 py-3 flex items-center justify-between">
-        <span class="text-[13px] font-medium text-slate-600">Turnout</span>
-        <span id="ec8a-turnout" class="text-[20px] font-bold text-[var(--vk-emerald)]">0.0%</span>
-      </div>
+        <div class="flex items-center justify-between rounded-xl bg-slate-50 border border-[var(--vk-border)] px-3 py-2">
+          <span class="text-[13px] font-medium text-slate-600">Turnout</span>
+          <span id="ec8a-turnout" class="text-[14px] font-bold text-[var(--vk-emerald)] text-right">—</span>
+        </div>
 
-      <button type="button" id="ec8a-copy-btn" class="vk-tap w-full flex items-center justify-center gap-2 rounded-xl bg-[var(--vk-emerald)] text-white font-semibold text-[14px] active:opacity-90">
+        <div id="ec8a-pu-banner" class="rounded-xl border px-3 py-2.5 vk-status-neutral" role="status" aria-live="polite">
+          <p id="ec8a-pu-title" class="font-semibold text-[13px] text-slate-600 hidden"></p>
+          <p id="ec8a-pu-detail" class="text-[12px] text-slate-600">Enter figures from a Form EC8A sheet to verify math.</p>
+        </div>
+      </section>
+
+      <!-- Card 2: Inconclusive / Rerun Check -->
+      <section class="rounded-2xl border border-[var(--vk-border)] bg-white" aria-labelledby="ec8a-c2-title">
+        <div id="ec8a-c2-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="ec8a-c2-body"
+          class="w-full flex items-start justify-between gap-2 p-4 cursor-pointer">
+          <div class="min-w-0">
+            <h3 id="ec8a-c2-title" class="font-semibold text-[14px] text-[var(--vk-slate)]">2. Inconclusive / Rerun Check (Optional)</h3>
+            <p class="text-[12px] text-slate-500 mt-0.5">Use ward, LGA, state, or constituency totals—not one polling unit.</p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" id="ec8a-c2-clear" class="vk-tap px-2 text-[13px] font-semibold text-[var(--vk-emerald)]">Clear</button>
+            <img src="icons/icon-expand.svg" alt="" class="w-4 h-4 ec8a-c2-icon transition-transform" />
+          </div>
+        </div>
+        <div id="ec8a-c2-body" class="hidden px-4 pb-4 space-y-3">
+          <div>
+            <span class="text-[12px] font-medium text-slate-500">Leading Candidate (1st)</span>
+            <div class="mt-1 flex gap-2">
+              <input type="text" id="ec8a-name1" placeholder="e.g. APC / Candidate A" aria-label="Leading candidate party or name" autocomplete="off"
+                class="w-[60%] min-w-0 h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[15px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+              <input type="number" inputmode="numeric" min="0" id="ec8a-votes1" placeholder="0" aria-label="Leading candidate votes"
+                class="vk-no-spin w-[40%] min-w-0 h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+            </div>
+          </div>
+          <div>
+            <span class="text-[12px] font-medium text-slate-500">Runner-Up (2nd)</span>
+            <div class="mt-1 flex gap-2">
+              <input type="text" id="ec8a-name2" placeholder="e.g. PDP / Candidate B" aria-label="Runner-up party or name" autocomplete="off"
+                class="w-[60%] min-w-0 h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[15px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+              <input type="number" inputmode="numeric" min="0" id="ec8a-votes2" placeholder="0" aria-label="Runner-up votes"
+                class="vk-no-spin w-[40%] min-w-0 h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 items-start">
+            <label class="block">
+              <span class="text-[12px] font-medium text-slate-500">Cancelled Votes</span>
+              <input type="number" inputmode="numeric" min="0" id="ec8a-cancelled" placeholder="0"
+                class="vk-no-spin mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+              <span class="block text-[11px] text-slate-400 mt-1 leading-snug">Registered voters in cancelled units</span>
+            </label>
+            <div>
+              <span class="text-[12px] font-medium text-slate-500">Margin of Lead</span>
+              <div id="ec8a-margin-pill" class="mt-1 h-12 px-3 rounded-xl bg-slate-100 border border-[var(--vk-border)] flex items-center text-[16px] font-bold text-[var(--vk-emerald)]" aria-live="polite">—</div>
+            </div>
+          </div>
+
+          <div id="ec8a-margin-banner" class="rounded-xl border px-3 py-2.5 vk-status-neutral" role="status" aria-live="polite">
+            <p id="ec8a-margin-title" class="font-semibold text-[13px] text-slate-600 hidden"></p>
+            <p id="ec8a-margin-detail" class="text-[12px] text-slate-600">Enter candidate totals and cancelled votes to check rerun risk.</p>
+          </div>
+        </div>
+      </section>
+
+      <label class="block">
+        <span class="text-[12px] font-medium text-slate-500">Location / PU Code (optional)</span>
+        <input type="text" id="ec8a-location" placeholder="e.g. Ikeja Ward 04, PU 012 or IReV" autocomplete="off"
+          class="mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[15px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+      </label>
+
+      <button type="button" id="ec8a-copy-btn" class="vk-tap w-full flex items-center justify-center gap-2 rounded-xl bg-[var(--vk-emerald)] text-white font-semibold text-[14px] active:opacity-90 transition-opacity">
         <img src="icons/icon-whatsapp.svg" alt="" class="w-4 h-4 invert" />
         Copy Flag Summary to WhatsApp
       </button>
@@ -867,50 +1071,54 @@
     </div>
     <div class="vk-drawer-body vk-safe-bottom px-4 py-4 space-y-4" data-drawer-content="quote">
 
-      <div class="vk-canvas-wrap">
-        <canvas id="qc-canvas" width="1080" height="1350"></canvas>
+      <div class="vk-qc-sticky">
+        <div class="vk-canvas-wrap">
+          <canvas id="qc-canvas" width="1080" height="1350"></canvas>
+        </div>
       </div>
 
       <div class="grid grid-cols-2 gap-2">
-        <button type="button" id="qc-shuffle-btn" class="vk-tap flex items-center justify-center gap-1.5 rounded-xl border border-[var(--vk-border)] bg-white text-slate-700 font-semibold text-[13px] active:bg-slate-50">
-          <img src="icons/icon-reset.svg" alt="" class="w-4 h-4" /> Shuffle Layout
+        <button type="button" id="qc-shuffle-btn" class="vk-btn-secondary vk-tap flex items-center justify-center gap-1.5 rounded-xl font-semibold text-[13px]">
+          <img src="icons/icon-reset.svg" alt="" class="w-4 h-4" /> Shuffle Style
         </button>
-        <button type="button" id="qc-save-look-btn" class="vk-tap flex items-center justify-center gap-1.5 rounded-xl border border-[var(--vk-border)] bg-white text-slate-700 font-semibold text-[13px] active:bg-slate-50">
-          <img src="icons/icon-archive.svg" alt="" class="w-4 h-4" /> Save Look
+        <button type="button" id="qc-save-card-btn" class="vk-btn-secondary vk-tap flex items-center justify-center gap-1.5 rounded-xl font-semibold text-[13px]">
+          <img src="icons/icon-archive.svg" alt="" class="w-4 h-4" /> Save Card
         </button>
-        <button type="button" id="qc-copy-btn" class="vk-tap flex items-center justify-center gap-1.5 rounded-xl bg-[var(--vk-emerald)] text-white font-semibold text-[13px] active:opacity-90">
-          <img src="icons/icon-copy.svg" alt="" class="w-4 h-4 invert" /> Copy Image
+        <button type="button" id="qc-copy-btn" class="vk-btn-secondary vk-tap flex items-center justify-center gap-1.5 rounded-xl font-semibold text-[13px]">
+          <img src="icons/icon-copy.svg" alt="" class="w-4 h-4" /> Copy Image
         </button>
-        <button type="button" id="qc-download-btn" class="vk-tap flex items-center justify-center gap-1.5 rounded-xl bg-[var(--vk-emerald)] text-white font-semibold text-[13px] active:opacity-90">
+        <button type="button" id="qc-download-btn" class="vk-btn-primary vk-tap flex items-center justify-center gap-1.5 rounded-xl font-semibold text-[13px]">
           <img src="icons/icon-download.svg" alt="" class="w-4 h-4 invert" /> Download PNG
         </button>
       </div>
 
-      <div id="qc-saved-looks-wrap" class="hidden">
+      <div id="qc-saved-cards-wrap" class="hidden">
         <div class="flex items-center justify-between mb-2">
-          <p class="text-[12px] font-semibold text-slate-600">Saved Looks</p>
-          <button type="button" id="qc-download-all-btn" class="hidden text-[11px] font-medium text-[var(--vk-emerald)] h-8 px-2">Download All Saved</button>
+          <p class="text-[12px] font-semibold text-slate-600">Saved Cards</p>
+          <button type="button" id="qc-download-all-btn" class="hidden text-[11px] font-medium text-[var(--vk-emerald)] h-11 px-2">Download All Saved</button>
         </div>
-        <div id="qc-saved-looks" class="flex gap-2 overflow-x-auto pb-1"></div>
+        <div id="qc-saved-cards" class="flex gap-2 overflow-x-auto pb-1"></div>
       </div>
 
-      <label class="block">
-        <span class="text-[12px] font-medium text-slate-500">Quote Text</span>
-        <textarea id="qc-quote" rows="3"
-          class="mt-1 w-full p-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-none">Every vote must count, and every count must be seen to be transparent.</textarea>
-      </label>
+      <div class="space-y-2.5">
+        <label class="block">
+          <span class="text-[12px] font-medium text-slate-500">Quote Text</span>
+          <textarea id="qc-quote" rows="2"
+            class="mt-1 w-full px-3 py-2 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-none">Every vote must count, and every count must be seen to be transparent.</textarea>
+        </label>
 
-      <label class="block">
-        <span class="text-[12px] font-medium text-slate-500">Source / Author</span>
-        <textarea id="qc-source" rows="1"
-          class="mt-1 w-full p-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-none">INEC Observer Briefing</textarea>
-      </label>
+        <label class="block">
+          <span class="text-[12px] font-medium text-slate-500">Source / Author</span>
+          <textarea id="qc-source" rows="1"
+            class="mt-1 w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-none">INEC Observer Briefing</textarea>
+        </label>
 
-      <label class="block">
-        <span class="text-[12px] font-medium text-slate-500">Footer Text (optional)</span>
-        <input type="text" id="qc-footer" placeholder="Brand, Name or Tag"
-          class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
-      </label>
+        <label class="block">
+          <span class="text-[12px] font-medium text-slate-500">Footer Text (optional)</span>
+          <input type="text" id="qc-footer" placeholder="Brand, Name or Tag"
+            class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+        </label>
+      </div>
 
       <div>
         <p class="text-[12px] font-medium text-slate-500 mb-1.5">Aspect Ratio</p>
@@ -921,34 +1129,44 @@
         </div>
       </div>
 
-      <label class="block">
-        <span class="text-[12px] font-medium text-slate-500">Theme</span>
-        <select id="qc-theme" class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]">
-          <option value="editorial">Editorial &amp; Clean</option>
-          <option value="bold">Bold &amp; Impactful</option>
-          <option value="glossy">High-Fashion Glossy</option>
-          <option value="literary">Prestige Literary Journal</option>
-          <option value="minimal">Modern &amp; Minimalist</option>
-          <option value="vintage">Vintage Newspaper</option>
-        </select>
-      </label>
+      <div class="grid grid-cols-2 gap-2">
+        <label class="block">
+          <span class="text-[12px] font-medium text-slate-500">Theme</span>
+          <select id="qc-theme" class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]">
+            <option value="impact">Impact</option>
+            <option value="classic">Classic</option>
+            <option value="modern">Modern</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="text-[12px] font-medium text-slate-500">Marker / Tag</span>
+          <select id="qc-marker" class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]">
+            <optgroup label="Quotes">
+              <option value="quote-large">Large Quote</option>
+              <option value="quote-medium">Medium Quote</option>
+              <option value="quote-small">Small Quote</option>
+            </optgroup>
+            <optgroup label="Alert Tag">
+              <option value="tag-breaking">BREAKING</option>
+              <option value="tag-result">RESULT</option>
+              <option value="tag-update">UPDATE</option>
+            </optgroup>
+            <optgroup label="None">
+              <option value="off">Off</option>
+            </optgroup>
+          </select>
+        </label>
+      </div>
 
       <div>
         <div class="flex items-center justify-between mb-1.5">
           <p class="text-[12px] font-medium text-slate-500">Palette</p>
-          <button type="button" id="qc-palette-shuffle" class="text-[11px] font-medium text-[var(--vk-emerald)] h-8 px-2">Mix It Up</button>
+          <div class="vk-pill-toggle" role="group" aria-label="Background style">
+            <button type="button" class="vk-pill-btn qc-grad-btn active" data-grad="solid" aria-pressed="true">Solid</button>
+            <button type="button" class="vk-pill-btn qc-grad-btn" data-grad="gradient" aria-pressed="false">Gradient</button>
+          </div>
         </div>
-        <div id="qc-palette-grid" class="grid grid-cols-4 gap-2"></div>
-      </div>
-
-      <div>
-        <p class="text-[12px] font-medium text-slate-500 mb-1.5">Quote Marks</p>
-        <div class="vk-segmented">
-          <button type="button" class="vk-seg-btn qc-marks-btn active" data-marks="large">Large</button>
-          <button type="button" class="vk-seg-btn qc-marks-btn" data-marks="medium">Medium</button>
-          <button type="button" class="vk-seg-btn qc-marks-btn" data-marks="small">Small</button>
-          <button type="button" class="vk-seg-btn qc-marks-btn" data-marks="off">Off</button>
-        </div>
+        <div id="qc-palette-grid" class="grid grid-cols-3 gap-x-3 gap-y-2.5"></div>
       </div>
     </div>
   </div>
@@ -963,134 +1181,236 @@
     </div>
     <div class="vk-drawer-body vk-safe-bottom px-4 py-4 space-y-4" data-drawer-content="chart">
 
-      <div class="vk-canvas-wrap">
-        <canvas id="chart-canvas" width="1080" height="1080"></canvas>
+      <!-- Pinned preview + template toggle -->
+      <div class="vk-qc-sticky sc-sticky">
+        <div class="vk-canvas-wrap">
+          <canvas id="chart-canvas" width="1080" height="1350"></canvas>
+        </div>
+        <div class="vk-segmented mt-2" role="group" aria-label="Chart template">
+          <button type="button" class="vk-seg-btn active chart-template-btn" data-template="lanes" aria-pressed="true">Race Lanes</button>
+          <button type="button" class="vk-seg-btn chart-template-btn" data-template="stat" aria-pressed="false">Big Stat</button>
+          <button type="button" class="vk-seg-btn chart-template-btn" data-template="waffle" aria-pressed="false">Waffle</button>
+        </div>
       </div>
 
-      <div class="vk-segmented">
-        <button type="button" class="vk-seg-btn active chart-template-btn" data-template="turnout">Turnout vs. 2023</button>
-        <button type="button" class="vk-seg-btn chart-template-btn" data-template="margin">Margin vs. Cancelled</button>
+      <!-- Race Lanes fields -->
+      <div id="chart-fields-lanes" class="space-y-3">
+        <div>
+          <span class="text-[12px] font-medium text-slate-500">Quick presets</span>
+          <div id="sc-presets" class="mt-1.5 flex flex-wrap gap-2"></div>
+        </div>
+        <div>
+          <span class="text-[12px] font-medium text-slate-500">Contenders</span>
+          <div class="vk-segmented mt-1" role="group" aria-label="Number of contenders">
+            <button type="button" class="vk-seg-btn sc-count-btn" data-count="1">1</button>
+            <button type="button" class="vk-seg-btn active sc-count-btn" data-count="2">2</button>
+            <button type="button" class="vk-seg-btn sc-count-btn" data-count="3">3</button>
+          </div>
+        </div>
+        <div>
+          <span class="text-[12px] font-medium text-slate-500">Bar style</span>
+          <div class="vk-segmented mt-1" role="group" aria-label="Bar style">
+            <button type="button" class="vk-seg-btn active sc-style-btn" data-style="blocks">Segmented Blocks</button>
+            <button type="button" class="vk-seg-btn sc-style-btn" data-style="solid">Solid Bar</button>
+          </div>
+          <p id="sc-style-hint" class="sc-hide mt-1 text-[11.5px] text-amber-700">Too many units for blocks (max 40) — drawing a solid bar instead.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block">
+            <span class="text-[12px] font-medium text-slate-500">Target line (optional)</span>
+            <input type="number" inputmode="numeric" min="0" id="chart-target" placeholder="e.g. 25"
+              class="vk-no-spin mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+          </label>
+          <label class="block">
+            <span class="text-[12px] font-medium text-slate-500">Total units (optional)</span>
+            <input type="number" inputmode="numeric" min="0" id="chart-total" placeholder="e.g. 37"
+              class="vk-no-spin mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+          </label>
+        </div>
+        <div id="sc-lane-editors" class="space-y-3"></div>
       </div>
 
-      <label class="block">
-        <span class="text-[12px] font-medium text-slate-500">Chart Title</span>
-        <input type="text" id="chart-title" placeholder="e.g. Turnout at PU 014"
-          class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
-      </label>
-
-      <label class="block">
-        <span class="text-[12px] font-medium text-slate-500">Source / Location line</span>
-        <input type="text" id="chart-source" placeholder="e.g. Ward 7, Eti-Osa LGA · VoteKit NG"
-          class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
-      </label>
-
-      <!-- Turnout inputs -->
-      <div id="chart-fields-turnout" class="grid grid-cols-2 gap-3">
+      <!-- Big Stat fields -->
+      <div id="chart-fields-stat" class="sc-hide space-y-3">
         <label class="block">
-          <span class="text-[12px] font-medium text-slate-500">Registered Voters</span>
-          <input type="number" inputmode="numeric" min="0" id="chart-registered" placeholder="0"
+          <span class="text-[12px] font-medium text-slate-500">Hero value</span>
+          <input type="text" id="chart-stat-value" maxlength="12" placeholder="e.g. 570 or 81.4%" autocomplete="off"
             class="mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
         </label>
         <label class="block">
-          <span class="text-[12px] font-medium text-slate-500">Accredited (BVAS)</span>
-          <input type="number" inputmode="numeric" min="0" id="chart-accredited" placeholder="0"
-            class="mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+          <span class="text-[12px] font-medium text-slate-500">Short label</span>
+          <input type="text" id="chart-stat-label" maxlength="60" placeholder="e.g. votes cancelled at PU 014" autocomplete="off"
+            class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+        </label>
+        <div>
+          <span class="text-[12px] font-medium text-slate-500">Backdrop</span>
+          <div class="vk-segmented mt-1" role="group" aria-label="Backdrop">
+            <button type="button" class="vk-seg-btn active sc-backdrop-btn" data-backdrop="map">Nigeria Map</button>
+            <button type="button" class="vk-seg-btn sc-backdrop-btn" data-backdrop="people">People Grid</button>
+            <button type="button" class="vk-seg-btn sc-backdrop-btn" data-backdrop="ballot">Ballot Grid</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Waffle fields -->
+      <div id="chart-fields-waffle" class="sc-hide space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block">
+            <span class="text-[12px] font-medium text-slate-500">Part</span>
+            <input type="number" inputmode="decimal" min="0" id="chart-w-part" placeholder="0"
+              class="vk-no-spin mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+          </label>
+          <label class="block">
+            <span class="text-[12px] font-medium text-slate-500">Total</span>
+            <input type="number" inputmode="decimal" min="0" id="chart-w-total" placeholder="0"
+              class="vk-no-spin mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+          </label>
+        </div>
+        <p class="text-[13px] font-semibold text-slate-600">Share: <span id="chart-w-readout">—</span></p>
+        <label class="block">
+          <span class="text-[12px] font-medium text-slate-500">Short label</span>
+          <input type="text" id="chart-w-label" maxlength="60" placeholder="e.g. turnout at PU 014" autocomplete="off"
+            class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
         </label>
       </div>
 
-      <!-- Margin inputs -->
-      <div id="chart-fields-margin" class="hidden grid grid-cols-2 gap-3">
+      <!-- Shared controls -->
+      <div class="space-y-3 pt-1 border-t border-[var(--vk-border)]">
+        <div>
+          <span class="text-[12px] font-medium text-slate-500">Status pill</span>
+          <div class="vk-segmented mt-1" role="group" aria-label="Status pill">
+            <button type="button" class="vk-seg-btn active sc-status-btn" data-status="none">None</button>
+            <button type="button" class="vk-seg-btn sc-status-btn" data-status="update">UPDATE</button>
+            <button type="button" class="vk-seg-btn sc-status-btn" data-status="breaking">BREAKING</button>
+          </div>
+        </div>
+
+        <label class="flex items-center justify-between gap-3 min-h-[44px] rounded-xl border border-[var(--vk-border)] bg-white px-3">
+          <span class="text-[13px] font-semibold text-slate-700">Auto timestamp <span class="font-normal text-slate-500">(set at export)</span></span>
+          <input type="checkbox" id="chart-stamp" class="vk-switch" />
+        </label>
+
         <label class="block">
-          <span class="text-[12px] font-medium text-slate-500">Margin of Lead</span>
-          <input type="number" inputmode="numeric" min="0" id="chart-margin" placeholder="0"
-            class="mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+          <span class="text-[12px] font-medium text-slate-500">Headline</span>
+          <input type="text" id="chart-title" maxlength="90" placeholder="e.g. Presidential spread" autocomplete="off"
+            class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
         </label>
         <label class="block">
-          <span class="text-[12px] font-medium text-slate-500">Cancelled Votes</span>
-          <input type="number" inputmode="numeric" min="0" id="chart-cancelled" placeholder="0"
-            class="mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+          <span class="text-[12px] font-medium text-slate-500">Sub-headline</span>
+          <input type="text" id="chart-subtitle" maxlength="110" placeholder="e.g. States where the 25% threshold is met" autocomplete="off"
+            class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
         </label>
+        <label class="block">
+          <span class="text-[12px] font-medium text-slate-500">Source / Location line</span>
+          <input type="text" id="chart-source" maxlength="80" placeholder="e.g. Ward 7, Eti-Osa LGA" autocomplete="off"
+            class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+        </label>
+
+        <div>
+          <span class="text-[12px] font-medium text-slate-500">Theme</span>
+          <div class="vk-segmented mt-1" role="group" aria-label="Theme">
+            <button type="button" class="vk-seg-btn active sc-theme-btn" data-theme="dark">Dark</button>
+            <button type="button" class="vk-seg-btn sc-theme-btn" data-theme="light">Light</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="text-[12px] font-medium text-slate-500">Aspect ratio</span>
+          <div class="vk-segmented mt-1" role="group" aria-label="Aspect ratio">
+            <button type="button" class="vk-seg-btn active sc-aspect-btn" data-aspect="4:5">4:5</button>
+            <button type="button" class="vk-seg-btn sc-aspect-btn" data-aspect="1:1">1:1</button>
+            <button type="button" class="vk-seg-btn sc-aspect-btn" data-aspect="9:16">9:16</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="text-[12px] font-medium text-slate-500">Accent colour</span>
+          <div class="mt-1 flex items-center gap-1">
+            <div id="sc-accent-swatches" class="flex items-center gap-1"></div>
+            <input type="color" id="chart-accent-custom" class="sc-color-input ml-1" value="#F3D28B" aria-label="Custom accent colour" />
+          </div>
+          <p id="sc-accent-note" class="sc-hide mt-1 text-[11.5px] text-amber-700"></p>
+        </div>
       </div>
 
-      <button type="button" id="chart-download-btn" class="vk-tap w-full flex items-center justify-center gap-2 rounded-xl bg-[var(--vk-emerald)] text-white font-semibold text-[14px] active:opacity-90">
-        <img src="icons/icon-download.svg" alt="" class="w-4 h-4 invert" />
-        Download PNG
-      </button>
+      <!-- Pinned actions -->
+      <div class="sc-actions">
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="chart-copy-btn" class="vk-btn-secondary vk-tap flex items-center justify-center gap-1.5 rounded-xl font-semibold text-[13px]">
+            <img src="icons/icon-copy.svg" alt="" class="w-4 h-4" /> Copy Image
+          </button>
+          <button type="button" id="chart-download-btn" class="vk-btn-primary vk-tap flex items-center justify-center gap-1.5 rounded-xl font-semibold text-[13px]">
+            <img src="icons/icon-download.svg" alt="" class="w-4 h-4 invert" /> Download PNG
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- 5. Field Dispatch -->
-  <div id="drawer-dispatch" class="vk-drawer" role="dialog" aria-modal="true" aria-label="Field Dispatch">
+  <!-- 5. Notepad (formerly Field Dispatch) -->
+  <div id="drawer-dispatch" class="vk-drawer" role="dialog" aria-modal="true" aria-label="Notepad">
     <div class="vk-drawer-topbar vk-safe-top">
-      <h2 class="font-semibold text-[16px]">Field Dispatch</h2>
+      <h2 class="font-semibold text-[16px]">Notepad</h2>
       <button type="button" class="vk-close-btn drawer-close" aria-label="Close">
         <img src="icons/icon-close.svg" alt="" class="w-5 h-5 invert" />
       </button>
     </div>
-    <div class="vk-drawer-body vk-safe-bottom px-4 py-4 space-y-4" data-drawer-content="dispatch">
+    <div class="vk-drawer-body vk-safe-bottom px-4 py-4 flex flex-col gap-3" data-drawer-content="dispatch">
 
-      <div class="grid grid-cols-2 gap-3">
-        <label class="block col-span-2">
-          <span class="text-[12px] font-medium text-slate-500">State / LGA / Ward</span>
-          <input type="text" id="dispatch-location" placeholder="e.g. Lagos / Eti-Osa / Ward 7"
-            class="mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
-        </label>
-        <label class="block col-span-2">
-          <span class="text-[12px] font-medium text-slate-500">Polling Unit Code</span>
-          <input type="text" id="dispatch-pu" placeholder="e.g. PU 014"
-            class="mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
-        </label>
-      </div>
+      <textarea id="dispatch-notes" rows="8" placeholder="Type your field notes…" aria-label="Notepad"
+        class="w-full p-4 rounded-2xl border border-[var(--vk-border)] bg-white text-[15px] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-none overflow-hidden"
+        style="min-height: 45vh"></textarea>
 
-      <div>
-        <p class="text-[12px] font-medium text-slate-500 mb-2">Status</p>
-        <div id="dispatch-chips" class="flex flex-wrap gap-2"></div>
-      </div>
+      <details id="dispatch-loc-details" class="rounded-2xl border border-[var(--vk-border)] bg-white">
+        <summary class="vk-tap flex items-center justify-between px-4 min-h-[44px] cursor-pointer list-none text-[13px] font-semibold text-slate-700">
+          <span>Location (Optional)</span>
+          <span aria-hidden="true" class="text-slate-400">&#9662;</span>
+        </summary>
+        <div class="px-4 pb-4 grid grid-cols-1 gap-2">
+          <input type="text" id="dispatch-location" placeholder="State / LGA / Ward" aria-label="State / LGA / Ward"
+            class="w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+          <input type="text" id="dispatch-pu" placeholder="Polling Unit Code" aria-label="Polling Unit Code"
+            class="w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+        </div>
+      </details>
 
-      <label class="block">
-        <span class="text-[12px] font-medium text-slate-500">Scratchpad</span>
-        <textarea id="dispatch-notes" rows="4" placeholder="Free-text field notes…"
-          class="mt-1 w-full p-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-none"></textarea>
-      </label>
-
-      <div class="rounded-2xl border border-[var(--vk-border)] bg-white divide-y divide-[var(--vk-border)]">
-        <label class="flex items-center justify-between px-4 py-3">
-          <span class="text-[13px] font-medium text-slate-700">Photo/Video taken</span>
-          <input type="checkbox" id="dispatch-photo" class="vk-switch" />
-        </label>
-        <label class="flex items-center justify-between px-4 py-3">
-          <span class="text-[13px] font-medium text-slate-700">Needs Editor Call</span>
-          <input type="checkbox" id="dispatch-editor-call" class="vk-switch" />
-        </label>
-      </div>
-
-      <div class="grid grid-cols-1 gap-2">
-        <button type="button" id="dispatch-send-wa" class="vk-tap w-full flex items-center justify-center gap-2 rounded-xl bg-[var(--vk-emerald)] text-white font-semibold text-[14px] active:opacity-90">
-          <img src="icons/icon-whatsapp.svg" alt="" class="w-4 h-4 invert" />
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" id="dispatch-copy" class="vk-tap flex flex-col items-center justify-center gap-1 min-h-[56px] px-1 rounded-xl border border-[var(--vk-border)] bg-white text-slate-700 font-semibold text-[12px] leading-tight active:bg-slate-50">
+          <img src="icons/icon-copy.svg" alt="" class="w-4 h-4" />
+          Copy Text
+        </button>
+        <button type="button" id="dispatch-send-wa" class="vk-tap flex flex-col items-center justify-center gap-1 min-h-[56px] px-1 rounded-xl border border-[var(--vk-border)] bg-white text-slate-700 font-semibold text-[12px] leading-tight active:bg-slate-50">
+          <img src="icons/icon-whatsapp.svg" alt="" class="w-4 h-4" />
           Send to WhatsApp
         </button>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" id="dispatch-copy" class="vk-tap flex items-center justify-center gap-2 rounded-xl border border-[var(--vk-border)] bg-white text-slate-700 font-semibold text-[13px] active:bg-slate-50">
-            <img src="icons/icon-copy.svg" alt="" class="w-4 h-4" />
-            Copy Text
-          </button>
-          <button type="button" id="dispatch-save" class="vk-tap flex items-center justify-center gap-2 rounded-xl border border-[var(--vk-border)] bg-white text-slate-700 font-semibold text-[13px] active:bg-slate-50">
-            <img src="icons/icon-archive.svg" alt="" class="w-4 h-4" />
-            Save to Log
-          </button>
-        </div>
+        <button type="button" id="dispatch-new-note" class="vk-tap flex flex-col items-center justify-center gap-1 min-h-[56px] px-1 rounded-xl bg-[var(--vk-emerald)] text-white font-semibold text-[12px] leading-tight active:opacity-90">
+          <img src="icons/icon-new-note.svg" alt="" class="w-4 h-4 invert" />
+          New Note
+        </button>
       </div>
 
-      <div class="pt-2">
-        <div class="flex items-center justify-between mb-2">
-          <p class="text-[13px] font-semibold text-slate-700">Today's Log</p>
-          <button type="button" id="dispatch-clear-log" class="text-[12px] font-medium text-[var(--vk-red)] flex items-center gap-1 h-9 px-2">
-            <img src="icons/icon-trash.svg" alt="" class="w-3.5 h-3.5" />
-            Clear
-          </button>
+      <details id="dispatch-history" class="rounded-2xl border border-[var(--vk-border)] bg-white">
+        <summary class="vk-tap flex items-center justify-between gap-2 px-4 min-h-[44px] cursor-pointer list-none text-[13px] font-semibold text-slate-700">
+          <span>History</span>
+          <span class="flex items-center gap-2">
+            <span id="dispatch-log-count" class="text-[11px] font-medium text-slate-500 bg-slate-100 rounded-full px-2 py-0.5">0 notes</span>
+            <span aria-hidden="true" class="text-slate-400">&#9662;</span>
+          </span>
+        </summary>
+        <div class="px-3 pb-3">
+          <div id="dispatch-log" class="space-y-2 max-h-[40vh] overflow-y-auto"></div>
+          <p id="dispatch-log-empty" class="hidden text-sm text-slate-400 text-center py-4">No notes saved yet.</p>
         </div>
-        <div id="dispatch-log" class="space-y-2 max-h-[40vh] overflow-y-auto"></div>
-        <p id="dispatch-log-empty" class="hidden text-sm text-slate-400 text-center py-6">No updates saved yet today.</p>
+      </details>
+    </div>
+
+    <div id="notepad-confirm" role="alertdialog" aria-label="Confirm delete"
+      class="fixed left-4 right-4 bottom-4 z-[70] items-center justify-between gap-3 rounded-2xl bg-slate-900 text-white px-4 py-3 shadow-lg"
+      style="display: none">
+      <p class="text-[13px] font-medium">Delete this note?</p>
+      <div class="flex gap-2">
+        <button type="button" id="notepad-confirm-cancel" class="vk-tap min-h-[44px] px-4 rounded-xl text-[13px] font-semibold text-slate-200">Cancel</button>
+        <button type="button" id="notepad-confirm-delete" class="vk-tap min-h-[44px] px-4 rounded-xl bg-[var(--vk-red)] text-white text-[13px] font-semibold">Delete</button>
       </div>
     </div>
   </div>
@@ -1151,7 +1471,6 @@
     </div>
     <div class="vk-drawer-body vk-safe-bottom px-4 py-4 space-y-5" data-drawer-content="links">
       <div id="links-groups" class="space-y-5"></div>
-      <div id="links-tip" class="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3"></div>
     </div>
   </div>
 
@@ -1694,106 +2013,233 @@
     // 2. EC8A CHECK
     // -----------------------------------------------------------------
     (function () {
-      const regEl = document.getElementById('ec8a-registered');
-      const accEl = document.getElementById('ec8a-accredited');
-      const validEl = document.getElementById('ec8a-valid');
-      const rejEl = document.getElementById('ec8a-rejected');
-      const marginEl = document.getElementById('ec8a-margin');
-      const cancelEl = document.getElementById('ec8a-cancelled');
+      const $ = (id) => document.getElementById(id);
+      const regEl = $('ec8a-registered');
       if (!regEl) return;
+      const accEl = $('ec8a-accredited');
+      const validEl = $('ec8a-valid');
+      const rejEl = $('ec8a-rejected');
+      const name1El = $('ec8a-name1');
+      const votes1El = $('ec8a-votes1');
+      const name2El = $('ec8a-name2');
+      const votes2El = $('ec8a-votes2');
+      const cancelEl = $('ec8a-cancelled');
+      const locEl = $('ec8a-location');
+      const turnoutEl = $('ec8a-turnout');
+      const marginPill = $('ec8a-margin-pill');
+      const copyBtn = $('ec8a-copy-btn');
+      const c2Toggle = $('ec8a-c2-toggle');
+      const c2Body = $('ec8a-c2-body');
 
-      const banner = document.getElementById('ec8a-banner');
-      const bannerTitle = document.getElementById('ec8a-banner-title');
-      const bannerDetail = document.getElementById('ec8a-banner-detail');
-      const turnoutEl = document.getElementById('ec8a-turnout');
-      const optToggle = document.getElementById('ec8a-optional-toggle');
-      const optBody = document.getElementById('ec8a-optional-body');
-      const copyBtn = document.getElementById('ec8a-copy-btn');
+      const puBanner = { box: $('ec8a-pu-banner'), title: $('ec8a-pu-title'), detail: $('ec8a-pu-detail') };
+      const mgBanner = { box: $('ec8a-margin-banner'), title: $('ec8a-margin-title'), detail: $('ec8a-margin-detail') };
 
-      optToggle.addEventListener('click', () => {
-        const expanded = optToggle.getAttribute('aria-expanded') === 'true';
-        optToggle.setAttribute('aria-expanded', String(!expanded));
-        optBody.classList.toggle('hidden', expanded);
-        optToggle.querySelector('.ec8a-optional-icon').style.transform = expanded ? '' : 'rotate(180deg)';
-      });
+      const COLORS = { green: 'var(--vk-green)', amber: 'var(--vk-amber)', red: 'var(--vk-red)', neutral: '#475569' };
 
       function num(el) {
         const v = parseFloat(el.value);
-        return isNaN(v) ? 0 : v;
+        return isNaN(v) || v < 0 ? 0 : v;
       }
+      const fmt = (n) => Number(n).toLocaleString('en-NG');
 
-      function setBanner(status, title, detail) {
-        banner.classList.remove('vk-status-green', 'vk-status-amber', 'vk-status-red');
-        bannerTitle.classList.remove('text-[var(--vk-green)]', 'text-[var(--vk-amber)]', 'text-[var(--vk-red)]');
-        if (status === 'red') {
-          banner.classList.add('vk-status-red');
-          bannerTitle.classList.add('text-[var(--vk-red)]');
-        } else if (status === 'amber') {
-          banner.classList.add('vk-status-amber');
-          bannerTitle.classList.add('text-[var(--vk-amber)]');
+      function setBanner(b, status, title, detail) {
+        b.box.classList.remove('vk-status-neutral', 'vk-status-green', 'vk-status-amber', 'vk-status-red');
+        b.box.classList.add('vk-status-' + status);
+        if (title) {
+          b.title.textContent = title;
+          b.title.style.color = COLORS[status];
+          b.title.classList.remove('hidden');
         } else {
-          banner.classList.add('vk-status-green');
-          bannerTitle.classList.add('text-[var(--vk-green)]');
+          b.title.textContent = '';
+          b.title.classList.add('hidden');
         }
-        bannerTitle.textContent = title;
-        bannerDetail.textContent = detail;
+        b.detail.textContent = detail;
       }
 
-      let lastState = { status: 'green', title: 'MATH HOLDS', detail: '' };
-
-      function recalc() {
+      // ---- Card 1 state ----
+      function evalPU() {
         const registered = num(regEl);
         const accredited = num(accEl);
         const valid = num(validEl);
         const rejected = num(rejEl);
-        const margin = num(marginEl);
-        const cancelled = num(cancelEl);
-
-        const turnout = registered > 0 ? (accredited / registered) * 100 : 0;
-        turnoutEl.textContent = `${turnout.toFixed(1)}%`;
-
-        const overVoteExcess = (valid + rejected) - accredited;
-        const accreditedOverRegistered = accredited > registered;
-
-        if (overVoteExcess > 0 || accreditedOverRegistered) {
-          const parts = [];
-          if (overVoteExcess > 0) parts.push(`Valid+Rejected exceeds Accredited by ${overVoteExcess}`);
-          if (accreditedOverRegistered) parts.push(`Accredited exceeds Registered by ${accredited - registered}`);
-          lastState = { status: 'red', title: 'RED FLAG: OVER-VOTING', detail: parts.join(' · ') };
-        } else if (cancelled > margin && (margin > 0 || cancelled > 0)) {
-          const diff = cancelled - margin;
-          lastState = { status: 'amber', title: 'INCONCLUSIVE RISK', detail: `Cancelled Votes exceed Margin of Lead by ${diff}` };
+        const hasData = registered > 0 || accredited > 0 || valid > 0 || rejected > 0;
+        const counted = valid + rejected;
+        const turnout = registered > 0 ? (accredited / registered) * 100 : null;
+        const accExcess = accredited - registered;
+        const overExcess = counted - accredited;
+        let state;
+        if (!hasData || (accredited === 0 && counted === 0 && registered > 0)) {
+          state = { status: 'neutral', title: '', detail: 'Enter figures from a Form EC8A sheet to verify math.' };
+        } else if (accExcess > 0 && overExcess > 0) {
+          state = {
+            status: 'red', title: 'IMPOSSIBLE ACCREDITATION',
+            detail: `Accredited voters exceed registered voters by ${fmt(accExcess)}, and ballots counted exceed BVAS accreditation by ${fmt(overExcess)}. Do not publish as final—photograph the EC8A, note the PU code, and flag immediately.`
+          };
+        } else if (accExcess > 0) {
+          state = {
+            status: 'red', title: 'IMPOSSIBLE ACCREDITATION',
+            detail: `Accredited voters exceed registered voters by ${fmt(accExcess)}. Do not publish as final—photograph the EC8A and flag immediately.`
+          };
+        } else if (overExcess > 0) {
+          state = {
+            status: 'red', title: 'RED FLAG: OVER-VOTING',
+            detail: `Ballots counted exceed BVAS accreditation by ${fmt(overExcess)}. Do not publish as final—photograph the EC8A, note the PU code, and ask the Presiding/Collation Officer to explain.`
+          };
         } else {
-          lastState = { status: 'green', title: 'MATH HOLDS', detail: 'Accredited ≤ Registered and Valid+Rejected ≤ Accredited.' };
+          state = {
+            status: 'green', title: 'MATH HOLDS',
+            detail: 'Totals match BVAS accreditation. Always confirm against the original paper EC8A and IReV upload.'
+          };
         }
-
-        setBanner(lastState.status, lastState.title, lastState.detail);
+        return { registered, accredited, valid, rejected, hasData, turnout, state };
       }
 
-      [regEl, accEl, validEl, rejEl, marginEl, cancelEl].forEach((el) => {
+      // ---- Card 2 state ----
+      function evalMargin() {
+        const v1 = num(votes1El);
+        const v2 = num(votes2El);
+        const cancelled = num(cancelEl);
+        const n1 = name1El.value.trim() || '1st';
+        const n2 = name2El.value.trim() || '2nd';
+        const swapped = v2 > v1;
+        const leader = swapped ? { name: n2, votes: v2 } : { name: n1, votes: v1 };
+        const runner = swapped ? { name: n1, votes: v1 } : { name: n2, votes: v2 };
+        const margin = Math.abs(v1 - v2);
+        const hasVotes = v1 > 0 || v2 > 0;
+        const hasData = hasVotes || cancelled > 0;
+        let state;
+        if (!hasData) {
+          state = { status: 'neutral', title: '', detail: 'Enter candidate totals and cancelled votes to check rerun risk.' };
+        } else if (!hasVotes) {
+          state = { status: 'neutral', title: '', detail: 'Enter candidate votes to calculate the lead margin and check rerun risk.' };
+        } else if (v1 > 0 && v2 > 0 && v1 === v2) {
+          state = {
+            status: 'amber', title: 'TIE — NO LEAD MARGIN',
+            detail: `Both candidates have ${fmt(v1)} votes.` + (cancelled > 0 ? ` Cancelled votes (${fmt(cancelled)}) exceed the zero margin, so rerun risk applies.` : '')
+          };
+        } else if (cancelled === 0) {
+          state = {
+            status: 'neutral', title: 'MARGIN CALCULATED',
+            detail: `${leader.name} leads by ${fmt(margin)} votes. Enter cancelled votes to check inconclusive risk.`
+          };
+        } else if (margin > cancelled) {
+          state = {
+            status: 'green', title: 'CLEAR LEAD',
+            detail: `Lead margin (${fmt(margin)}) exceeds cancelled votes (${fmt(cancelled)}) by ${fmt(margin - cancelled)}. Cancelled units alone cannot flip the result.`
+          };
+        } else if (margin === cancelled) {
+          state = {
+            status: 'green', title: 'CLEAR LEAD',
+            detail: `Lead margin (${fmt(margin)}) equals cancelled votes exactly, with no excess. Cancelled units alone cannot flip the result, but confirm the threshold with INEC.`
+          };
+        } else {
+          state = {
+            status: 'amber', title: 'INCONCLUSIVE RISK',
+            detail: `Cancelled votes (${fmt(cancelled)}) exceed the lead margin (${fmt(margin)}) by ${fmt(cancelled - margin)} votes. Under INEC rules, the Returning Officer may declare this race inconclusive and order a rerun.`
+          };
+        }
+        return { v1, v2, cancelled, leader, runner, margin, hasVotes, hasData, state };
+      }
+
+      function recalc() {
+        // Card 1 and Card 2 are evaluated independently.
+        const pu = evalPU();
+        turnoutEl.textContent = pu.turnout === null
+          ? '—'
+          : `${pu.turnout.toFixed(1)}% (${fmt(pu.accredited)} of ${fmt(pu.registered)} accredited)`;
+        setBanner(puBanner, pu.state.status, pu.state.title, pu.state.detail);
+
+        const mg = evalMargin();
+        marginPill.textContent = mg.hasVotes ? fmt(mg.margin) : '—';
+        setBanner(mgBanner, mg.state.status, mg.state.title, mg.state.detail);
+
+        const dim = !pu.hasData && !mg.hasData;
+        copyBtn.classList.toggle('opacity-50', dim);
+        copyBtn.style.opacity = dim ? '0.5' : '';
+        return { pu, mg };
+      }
+
+      [regEl, accEl, validEl, rejEl, name1El, votes1El, name2El, votes2El, cancelEl].forEach((el) => {
         el.addEventListener('input', recalc);
       });
 
-      copyBtn.addEventListener('click', async () => {
-        const registered = num(regEl);
-        const accredited = num(accEl);
-        const valid = num(validEl);
-        const rejected = num(rejEl);
-        const turnout = registered > 0 ? (accredited / registered) * 100 : 0;
+      // ---- Card 2 accordion ----
+      function toggleC2() {
+        const expanded = c2Toggle.getAttribute('aria-expanded') === 'true';
+        c2Toggle.setAttribute('aria-expanded', String(!expanded));
+        c2Body.classList.toggle('hidden', expanded);
+        c2Toggle.querySelector('.ec8a-c2-icon').style.transform = expanded ? '' : 'rotate(180deg)';
+      }
+      c2Toggle.addEventListener('click', toggleC2);
+      c2Toggle.addEventListener('keydown', (e) => {
+        if (e.target !== c2Toggle) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleC2();
+        }
+      });
 
-        const lines = [
-          '*EC8A Flag Summary — VoteKit NG*',
-          `*Status:* ${lastState.title}`,
-          lastState.detail ? `_${lastState.detail}_` : '',
-          '',
-          `Registered Voters: ${registered}`,
-          `Accredited (BVAS): ${accredited}`,
-          `Total Valid Votes: ${valid}`,
-          `Rejected/Invalid: ${rejected}`,
-          `Turnout: ${turnout.toFixed(1)}%`,
-          '',
-          '_Checked via VoteKit NG — verify against physical Form EC8A and IReV._'
-        ].filter(Boolean);
+      // ---- Clear buttons ----
+      $('ec8a-c1-clear').addEventListener('click', () => {
+        [regEl, accEl, validEl, rejEl].forEach((el) => { el.value = ''; });
+        recalc();
+      });
+      $('ec8a-c2-clear').addEventListener('click', (e) => {
+        e.stopPropagation();
+        [name1El, votes1El, name2El, votes2El, cancelEl].forEach((el) => { el.value = ''; });
+        recalc();
+      });
+
+      // ---- Location pre-fill from Field Dispatch ----
+      function prefillLocation() {
+        if (locEl.value.trim()) return;
+        try {
+          const saved = JSON.parse(localStorage.getItem('vk_dispatch_sticky') || '{}');
+          const parts = [saved.location, saved.pu].map((s) => (s || '').trim()).filter(Boolean);
+          if (parts.length) locEl.value = parts.join(', ');
+        } catch (e) { /* ignore */ }
+      }
+      prefillLocation();
+      document.addEventListener('vk:drawer-open', (e) => {
+        if (e.detail && e.detail.id === 'drawer-ec8a') prefillLocation();
+      });
+
+      // ---- WhatsApp export ----
+      copyBtn.addEventListener('click', async () => {
+        const { pu, mg } = recalc();
+        if (!pu.hasData && !mg.hasData) {
+          vkToast('Enter figures first');
+          return;
+        }
+        const lines = ['*EC8A Flag Summary — VoteKit NG*'];
+        const loc = locEl.value.trim();
+        if (loc) lines.push(`*Location / PU Code:* ${loc}`);
+
+        if (pu.hasData) {
+          lines.push('');
+          lines.push('*Polling Unit Check (EC8A)*');
+          lines.push(`*Status:* ${pu.state.title || 'No result yet'}`);
+          lines.push(`_${pu.state.detail}_`);
+          lines.push(`Turnout: ${pu.turnout === null ? '—' : pu.turnout.toFixed(1) + '%'}`);
+          lines.push(`Valid Votes: ${fmt(pu.valid)}`);
+          lines.push(`Rejected/Invalid: ${fmt(pu.rejected)}`);
+          lines.push(`Accredited (BVAS): ${fmt(pu.accredited)}`);
+          lines.push(`Registered Voters: ${fmt(pu.registered)}`);
+        }
+
+        if (mg.hasData) {
+          lines.push('');
+          lines.push('*Inconclusive / Rerun Check*');
+          lines.push(`*Status:* ${mg.state.title || 'Incomplete'}`);
+          lines.push(`_${mg.state.detail}_`);
+          lines.push(`Leading: ${mg.leader.name} — ${fmt(mg.leader.votes)}`);
+          lines.push(`Runner-up: ${mg.runner.name} — ${fmt(mg.runner.votes)}`);
+          lines.push(`Margin of Lead: ${fmt(mg.margin)}`);
+          lines.push(`Cancelled Votes: ${fmt(mg.cancelled)}`);
+        }
+
+        lines.push('');
+        lines.push('_Arithmetic check only — verify against physical EC8A / IReV._');
         const text = lines.join('\n');
 
         await vkCopyText(text);
@@ -1805,149 +2251,247 @@
     })();
 
     // -----------------------------------------------------------------
-    // 5. FIELD DISPATCH
+    // 5. NOTEPAD (formerly Field Dispatch)
     // -----------------------------------------------------------------
     (function () {
+      const notesEl = document.getElementById('dispatch-notes');
       const locEl = document.getElementById('dispatch-location');
       const puEl = document.getElementById('dispatch-pu');
-      const notesEl = document.getElementById('dispatch-notes');
-      const photoEl = document.getElementById('dispatch-photo');
-      const editorCallEl = document.getElementById('dispatch-editor-call');
-      const chipsWrap = document.getElementById('dispatch-chips');
+      const locDetails = document.getElementById('dispatch-loc-details');
+      const copyBtn = document.getElementById('dispatch-copy');
+      const waBtn = document.getElementById('dispatch-send-wa');
+      const newBtn = document.getElementById('dispatch-new-note');
       const logWrap = document.getElementById('dispatch-log');
       const logEmpty = document.getElementById('dispatch-log-empty');
-      if (!locEl || !window.VK_DATA) return;
+      const logCount = document.getElementById('dispatch-log-count');
+      const confirmBar = document.getElementById('notepad-confirm');
+      const confirmCancel = document.getElementById('notepad-confirm-cancel');
+      const confirmDelete = document.getElementById('notepad-confirm-delete');
+      if (!notesEl || !locEl || !puEl || !window.VK_DATA) return;
 
       const STICKY_KEY = 'vk_dispatch_sticky';
       const LOG_KEY = 'vk_dispatch_log';
-      let activeChips = new Set();
+      const DRAFT_KEY = 'vk_notepad_draft';
 
-      function loadSticky() {
+      let editingId = null;
+      let pendingDeleteId = null;
+
+      function safeParse(raw, fallback) {
         try {
-          const saved = JSON.parse(localStorage.getItem(STICKY_KEY) || '{}');
-          locEl.value = saved.location || '';
-          puEl.value = saved.pu || '';
-        } catch (e) { /* ignore */ }
+          const value = JSON.parse(raw);
+          return value == null ? fallback : value;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function idOf(entry) {
+        return entry.id != null ? entry.id : entry.ts;
+      }
+
+      function getLog() {
+        const list = safeParse(localStorage.getItem(LOG_KEY) || '[]', []);
+        return Array.isArray(list) ? list : [];
+      }
+
+      function setLog(list) {
+        localStorage.setItem(LOG_KEY, JSON.stringify(list));
+      }
+
+      // ---- Persistence ----
+      function loadSticky() {
+        const saved = safeParse(localStorage.getItem(STICKY_KEY) || '{}', {});
+        locEl.value = saved.location || '';
+        puEl.value = saved.pu || '';
       }
 
       function saveSticky() {
         localStorage.setItem(STICKY_KEY, JSON.stringify({ location: locEl.value, pu: puEl.value }));
       }
 
-      [locEl, puEl].forEach((el) => el.addEventListener('input', saveSticky));
-
-      function renderChips() {
-        chipsWrap.innerHTML = '';
-        VK_DATA.dispatch.statusChips.forEach((label) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'vk-chip';
-          btn.textContent = label;
-          btn.addEventListener('click', () => {
-            if (activeChips.has(label)) {
-              activeChips.delete(label);
-              btn.classList.remove('active');
-            } else {
-              activeChips.add(label);
-              btn.classList.add('active');
-            }
-          });
-          chipsWrap.appendChild(btn);
-        });
+      function saveDraft() {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ notes: notesEl.value, editingId: editingId }));
       }
 
-      function todayKey() {
-        const d = new Date();
-        return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+      function loadDraft() {
+        const draft = safeParse(localStorage.getItem(DRAFT_KEY) || '{}', {});
+        notesEl.value = draft.notes || '';
+        editingId = draft.editingId != null ? draft.editingId : null;
       }
 
-      function getLog() {
-        try {
-          return JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
-        } catch (e) {
-          return [];
-        }
+      // ---- Auto-grow textarea ----
+      function grow() {
+        notesEl.style.height = 'auto';
+        notesEl.style.height = notesEl.scrollHeight + 'px';
       }
 
-      function setLog(arr) {
-        localStorage.setItem(LOG_KEY, JSON.stringify(arr));
-      }
-
-      function renderLog() {
-        const all = getLog();
-        const today = todayKey();
-        const todays = all.filter((entry) => entry.dayKey === today).sort((a, b) => b.ts - a.ts);
-        logWrap.innerHTML = '';
-        logEmpty.classList.toggle('hidden', todays.length > 0);
-        todays.forEach((entry) => {
-          const card = document.createElement('div');
-          card.className = 'rounded-xl border border-[var(--vk-border)] bg-white px-3 py-2.5';
-          const time = new Date(entry.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-          card.innerHTML = `
-            <div class="flex items-center justify-between">
-              <p class="text-[12px] font-semibold text-slate-700">${vkEscapeHtml(entry.location || '—')} ${entry.pu ? '· ' + vkEscapeHtml(entry.pu) : ''}</p>
-              <p class="text-[11px] text-slate-400">${time}</p>
-            </div>
-            ${entry.chips && entry.chips.length ? `<p class="text-[11px] text-[var(--vk-emerald)] font-medium mt-1">${entry.chips.map(vkEscapeHtml).join(' · ')}</p>` : ''}
-            ${entry.notes ? `<p class="text-[12px] text-slate-600 mt-1">${vkEscapeHtml(entry.notes)}</p>` : ''}
-          `;
-          logWrap.appendChild(card);
-        });
-      }
-
+      // ---- Export ----
       function buildMessage() {
-        const ts = new Date();
-        const stamp = ts.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
-        const lines = [
-          '*VoteKit NG — Field Update*',
-          `📍 *Location:* ${locEl.value || '—'}`,
-          `🗳️ *PU Code:* ${puEl.value || '—'}`,
+        const stamp = new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+        const loc = locEl.value.trim();
+        const pu = puEl.value.trim();
+        const notes = notesEl.value.trim();
+        return [
+          '*VoteKit NG — Notepad*',
+          loc ? `📍 *Location:* ${loc}` : '',
+          pu ? `🗳️ *PU Code:* ${pu}` : '',
           `🕒 *Time:* ${stamp}`,
-          activeChips.size ? `*Status:* ${Array.from(activeChips).join(', ')}` : '',
-          notesEl.value ? `*Notes:* ${notesEl.value}` : '',
-          `📷 Photo/Video taken: ${photoEl.checked ? 'Yes' : 'No'}`,
-          `📞 Needs Editor Call: ${editorCallEl.checked ? 'Yes' : 'No'}`
-        ].filter(Boolean);
-        return lines.join('\n');
+          notes ? `\n${notes}` : ''
+        ].filter(Boolean).join('\n');
       }
 
-      document.getElementById('dispatch-send-wa').addEventListener('click', () => {
-        const text = buildMessage();
-        window.open(vkWaLink('', text), '_blank', 'noopener');
+      // ---- History rendering ----
+      function renderLog() {
+        const entries = getLog().slice().sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        logWrap.innerHTML = '';
+        logEmpty.classList.toggle('hidden', entries.length > 0);
+        logCount.textContent = `${entries.length} ${entries.length === 1 ? 'note' : 'notes'}`;
+
+        entries.forEach((entry) => {
+          const time = new Date(entry.ts).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+          const place = [entry.location, entry.pu].map((s) => (s || '').trim()).filter(Boolean).join(' · ');
+          const row = document.createElement('div');
+          row.className = 'flex items-stretch rounded-xl border border-[var(--vk-border)] bg-white overflow-hidden';
+          row.dataset.id = String(idOf(entry));
+          row.innerHTML = `
+            <button type="button" data-action="edit" class="vk-tap flex-1 min-w-0 text-left px-3 py-2.5">
+              <span class="block text-[11px] text-slate-400">${vkEscapeHtml(time)}${place ? ' · ' + vkEscapeHtml(place) : ''}</span>
+              <span class="block text-[13px] text-slate-700 mt-0.5" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${vkEscapeHtml(entry.notes || '')}</span>
+            </button>
+            <button type="button" data-action="edit" aria-label="Edit note" class="vk-tap w-11 shrink-0 flex items-center justify-center border-l border-[var(--vk-border)] active:bg-slate-50">
+              <img src="icons/icon-edit.svg" alt="" class="w-4 h-4" />
+            </button>
+            <button type="button" data-action="delete" aria-label="Delete note" class="vk-tap w-11 shrink-0 flex items-center justify-center border-l border-[var(--vk-border)] active:bg-slate-50">
+              <img src="icons/icon-trash.svg" alt="" class="w-4 h-4" />
+            </button>
+          `;
+          logWrap.appendChild(row);
+        });
+      }
+
+      // ---- Reopen a history note (edit) ----
+      function reopen(id) {
+        const entry = getLog().find((e) => String(idOf(e)) === String(id));
+        if (!entry) return;
+        editingId = idOf(entry);
+        notesEl.value = entry.notes || '';
+        locEl.value = entry.location || '';
+        puEl.value = entry.pu || '';
+        locDetails.open = !!(entry.location || entry.pu);
+        saveSticky();
+        saveDraft();
+        grow();
+        const body = notesEl.closest('.vk-drawer-body');
+        if (body && body.scrollTo) body.scrollTo({ top: 0, behavior: 'smooth' });
+        notesEl.focus();
+        vkToast('Note reopened for editing');
+      }
+
+      // ---- New Note: commit current note to history and clear the pad ----
+      function newNote() {
+        const text = notesEl.value.trim();
+        if (!text) {
+          vkToast('Nothing to save — start typing');
+          notesEl.focus();
+          return;
+        }
+        const list = getLog();
+        const now = Date.now();
+        const idx = editingId != null ? list.findIndex((e) => String(idOf(e)) === String(editingId)) : -1;
+
+        if (idx !== -1) {
+          list[idx] = Object.assign({}, list[idx], {
+            notes: text,
+            location: locEl.value.trim(),
+            pu: puEl.value.trim(),
+            editedAt: now
+          });
+        } else {
+          list.push({
+            id: now,
+            ts: now,
+            location: locEl.value.trim(),
+            pu: puEl.value.trim(),
+            notes: text
+          });
+        }
+
+        setLog(list);
+        notesEl.value = '';
+        editingId = null;
+        saveDraft();
+        grow();
+        renderLog();
+        vkToast(idx !== -1 ? 'Note updated in History' : 'Saved to History · New note ready');
+      }
+
+      // ---- Delete confirmation toast ----
+      function showConfirm(id) {
+        pendingDeleteId = id;
+        confirmBar.style.display = 'flex';
+      }
+
+      function hideConfirm() {
+        pendingDeleteId = null;
+        confirmBar.style.display = 'none';
+      }
+
+      confirmCancel.addEventListener('click', hideConfirm);
+
+      confirmDelete.addEventListener('click', () => {
+        if (pendingDeleteId == null) {
+          hideConfirm();
+          return;
+        }
+        const remaining = getLog().filter((e) => String(idOf(e)) !== String(pendingDeleteId));
+        setLog(remaining);
+        if (editingId != null && String(editingId) === String(pendingDeleteId)) {
+          editingId = null;
+          saveDraft();
+        }
+        hideConfirm();
+        renderLog();
+        vkToast('Note deleted');
       });
 
-      document.getElementById('dispatch-copy').addEventListener('click', async () => {
+      // ---- Wiring ----
+      notesEl.addEventListener('input', () => {
+        grow();
+        saveDraft();
+      });
+
+      [locEl, puEl].forEach((el) => el.addEventListener('input', saveSticky));
+
+      copyBtn.addEventListener('click', async () => {
         await vkCopyText(buildMessage());
         vkToast('Copied to clipboard');
       });
 
-      document.getElementById('dispatch-save').addEventListener('click', () => {
-        const all = getLog();
-        all.push({
-          ts: Date.now(),
-          dayKey: todayKey(),
-          location: locEl.value,
-          pu: puEl.value,
-          chips: Array.from(activeChips),
-          notes: notesEl.value,
-          photo: photoEl.checked,
-          editorCall: editorCallEl.checked
-        });
-        setLog(all);
-        renderLog();
-        vkToast('Saved to today\'s log');
+      waBtn.addEventListener('click', () => {
+        window.open(vkWaLink('', buildMessage()), '_blank', 'noopener');
       });
 
-      document.getElementById('dispatch-clear-log').addEventListener('click', () => {
-        const all = getLog();
-        const today = todayKey();
-        setLog(all.filter((entry) => entry.dayKey !== today));
-        renderLog();
-        vkToast('Day\'s log cleared');
+      newBtn.addEventListener('click', newNote);
+
+      logWrap.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const row = btn.closest('[data-id]');
+        if (!row) return;
+        if (btn.dataset.action === 'edit') reopen(row.dataset.id);
+        else if (btn.dataset.action === 'delete') showConfirm(row.dataset.id);
+      });
+
+      document.addEventListener('vk:drawer-open', (e) => {
+        if (e.detail && e.detail.id === 'drawer-dispatch') {
+          hideConfirm();
+          grow();
+        }
       });
 
       loadSticky();
-      renderChips();
+      loadDraft();
+      grow();
       renderLog();
     })();
 
@@ -2076,17 +2620,28 @@
       const listWrap = document.getElementById('prompts-list');
       if (!listWrap || !window.VK_DATA) return;
 
+      const MATERIAL_FALLBACK = '[No URL or text provided — check attached image/screenshot/video]';
+      const MATERIAL_FALLBACK_IDS = ['verification-check', 'fact-check-story'];
+
       VK_DATA.prompts.forEach((prompt) => {
         const card = document.createElement('div');
         card.className = 'rounded-2xl border border-[var(--vk-border)] bg-white p-4 space-y-3';
 
-        const fieldsHtml = prompt.fields.map((f) => `
+        const fieldsHtml = prompt.fields.map((f) => {
+          const key = vkEscapeHtml(f.key);
+          const ph = vkEscapeHtml(f.placeholder || '');
+          const def = vkEscapeHtml(f.defaultValue || '');
+          const control = f.type === 'textarea'
+            ? `<textarea rows="3" data-key="${key}" placeholder="${ph}"
+                class="mt-1 w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-[var(--vk-border)] bg-white text-[13px] leading-snug focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-y">${def}</textarea>`
+            : `<input type="text" data-key="${key}" placeholder="${ph}" value="${def}"
+                class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />`;
+          return `
           <label class="block">
             <span class="text-[12px] font-medium text-slate-500">${vkEscapeHtml(f.label)}</span>
-            <input type="text" data-key="${vkEscapeHtml(f.key)}" placeholder="${vkEscapeHtml(f.placeholder || '')}"
-              class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
-          </label>
-        `).join('');
+            ${control}
+          </label>`;
+        }).join('');
 
         card.innerHTML = `
           <div>
@@ -2104,11 +2659,21 @@
         const copyLabel = card.querySelector('.prompt-copy-label');
         copyBtn.addEventListener('click', async () => {
           let merged = prompt.template;
-          card.querySelectorAll('input[data-key]').forEach((input) => {
-            const key = input.getAttribute('data-key');
-            merged = merged.split(`{{${key}}}`).join(input.value || '');
+          prompt.fields.forEach((f) => {
+            const input = card.querySelector(`[data-key="${f.key}"]`);
+            let value = input ? input.value.trim() : '';
+            if (!value) {
+              value = (f.key === 'material' && MATERIAL_FALLBACK_IDS.indexOf(prompt.id) > -1)
+                ? MATERIAL_FALLBACK
+                : (f.defaultValue || '');
+            }
+            merged = merged.split(`{{${f.key}}}`).join(value);
           });
-          await vkCopyText(merged);
+          // Safety net: never leave raw {{key}} tokens in the copied output
+          merged = merged.replace(/\{\{[^{}]+\}\}/g, '');
+
+          const ok = await vkCopyText(merged);
+          if (!ok) { vkToast('Copy failed — select the text manually'); return; }
           const original = copyLabel.textContent;
           copyLabel.textContent = 'Copied!';
           setTimeout(() => { copyLabel.textContent = original; }, 1600);
@@ -2123,64 +2688,164 @@
     // -----------------------------------------------------------------
     (function () {
       const groupsWrap = document.getElementById('links-groups');
-      const tipWrap = document.getElementById('links-tip');
       if (!groupsWrap || !window.VK_DATA) return;
 
       VK_DATA.links.groups.forEach((group) => {
         const section = document.createElement('div');
         const itemsHtml = group.items.map((item) => `
-          <a href="${item.url}" target="_blank" rel="noopener" class="vk-tap flex items-center justify-between gap-3 rounded-xl border border-[var(--vk-border)] bg-white px-4 py-3">
-            <span class="text-[13px] font-medium text-slate-800">${vkEscapeHtml(item.label)}</span>
-            <span class="flex items-center gap-2">
-              ${item.tag ? `<span class="text-[10px] font-medium text-[var(--vk-emerald)] bg-emerald-50 px-2 py-1 rounded-full">${vkEscapeHtml(item.tag)}</span>` : ''}
-              <img src="icons/icon-share.svg" alt="" class="w-3.5 h-3.5 opacity-40" />
-            </span>
-          </a>
+          <a href="${vkEscapeHtml(item.url)}" target="_blank" rel="noopener" class="vk-link-btn vk-tap">${vkEscapeHtml(item.label)}</a>
         `).join('');
 
         section.innerHTML = `
-          <p class="text-[11px] font-semibold tracking-wide uppercase text-slate-400 mb-2">${vkEscapeHtml(group.group)}</p>
-          <div class="space-y-2">${itemsHtml}</div>
+          <p class="vk-link-group-title">${vkEscapeHtml(group.group)}</p>
+          <div class="vk-link-grid">${itemsHtml}</div>
         `;
         groupsWrap.appendChild(section);
       });
-
-      tipWrap.innerHTML = `<p class="text-[12px] leading-snug text-emerald-800">${vkEscapeHtml(VK_DATA.links.tip)}</p>`;
     })();
 
     // -----------------------------------------------------------------
-    // 4. SNAP CHART (pure Canvas bar chart, zero external libs)
+    // 4. SNAP CHART (Race Lanes · Big Stat · Waffle — pure Canvas, zero external libs)
     // -----------------------------------------------------------------
     (function () {
       const canvas = document.getElementById('chart-canvas');
-      if (!canvas) return;
+      if (!canvas || !window.VK_DATA) return;
       const ctx = canvas.getContext('2d');
+      const $ = (id) => document.getElementById(id);
 
-      const titleEl = document.getElementById('chart-title');
-      const sourceEl = document.getElementById('chart-source');
-      const regEl = document.getElementById('chart-registered');
-      const accEl = document.getElementById('chart-accredited');
-      const marginEl = document.getElementById('chart-margin');
-      const cancelEl = document.getElementById('chart-cancelled');
-      const fieldsTurnout = document.getElementById('chart-fields-turnout');
-      const fieldsMargin = document.getElementById('chart-fields-margin');
-      const templateBtns = document.querySelectorAll('.chart-template-btn');
-      const downloadBtn = document.getElementById('chart-download-btn');
+      const CFG = VK_DATA.snapChart || {};
+      const PARTIES = Array.isArray(CFG.parties) ? CFG.parties : [];
+      const PRESETS = Array.isArray(CFG.presets) ? CFG.presets : [];
+      const ACCENTS = CFG.accents || { dark: [], light: [] };
+      const PARTY_MAP = {};
+      PARTIES.forEach((p) => { PARTY_MAP[p.code] = p; });
 
-      let template = 'turnout';
+      // ---------------------------------------------------------------
+      // CONSTANTS
+      // ---------------------------------------------------------------
+      const M = 72;
+      const SIZES = { '4:5': [1080, 1350], '1:1': [1080, 1080], '9:16': [1080, 1920] };
+      const THEMES = {
+        dark: {
+          bg: '#0B3D2E', text: '#F8FAFC', muted: '#CBD5E1',
+          divider: 'rgba(255,255,255,0.16)', track: 'rgba(255,255,255,0.14)',
+          surface: 'rgba(255,255,255,0.10)', outline: 'rgba(255,255,255,0.38)',
+          toward: '#FFFFFF', ink: '#E2E8F0'
+        },
+        light: {
+          bg: '#F8FAFC', text: '#0F172A', muted: '#475569',
+          divider: 'rgba(15,23,42,0.12)', track: 'rgba(15,23,42,0.10)',
+          surface: 'rgba(15,23,42,0.06)', outline: 'rgba(15,23,42,0.34)',
+          toward: '#0F172A', ink: '#0F172A'
+        }
+      };
+      const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const FONT_TITLE = "'Space Grotesk', 'Inter', sans-serif";
+      const FONT_NUM = "'Oswald', 'Space Grotesk', sans-serif";
+      const FONT_UI = "'Inter', system-ui, sans-serif";
 
-      function num(el) {
-        const v = parseFloat(el.value);
-        return isNaN(v) ? 0 : v;
+      // Inline glyph paths (from icons/icon-person.svg and icons/icon-vote.svg) so they can be tinted offline.
+      const PERSON = {
+        path: new Path2D('M18 30h-4a2 2 0 0 1-2-2v-7a2 2 0 0 1-2-2v-6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v6a2 2 0 0 1-2 2v7a2 2 0 0 1-2 2m-5-18a.94.94 0 0 0-1 1v6h2v9h4v-9h2v-6a.94.94 0 0 0-1-1Zm3-3a4 4 0 1 1 4-4a4 4 0 0 1-4 4m0-6a2 2 0 1 0 2 2a2 2 0 0 0-2-2'),
+        x: 10, y: 1, w: 12, h: 29
+      };
+      const VOTE = {
+        path: new Path2D('M20.498 15.5H3.5v5h16.998zm1.447-1.028l.021.062l.023.1l.01.1v6.516a.75.75 0 0 1-.65.743l-.1.007H2.75a.75.75 0 0 1-.743-.648L2 21.25v-6.5l.002-.052l.01-.086a1 1 0 0 1 .047-.153l2.76-6.019a.75.75 0 0 1 .573-.43l.108-.007l2.54-.001l-.79 1.37l-.067.13H5.98L3.918 14H20.07l-2.027-4.346l.862-1.497q.101.076.172.184l.053.095zm-8.58-12.416l.092.045l5.188 3.003c.328.19.458.591.319.933l-.045.092L16.112 11h1.138a.75.75 0 0 1 .102 1.494l-.102.007l-2.002-.001v.003h-4.079l-.003-.003H6.75a.75.75 0 0 1-.102-1.492l.102-.007L8.573 11l-.182-.105a.75.75 0 0 1-.318-.933l.044-.092l4.317-7.496c.19-.329.59-.46.931-.32m-.01 1.72L9.789 9.97L11.567 11h2.817l2.865-4.973z'),
+        x: 2, y: 2, w: 20, h: 20
+      };
+
+      // ---------------------------------------------------------------
+      // STATE
+      // ---------------------------------------------------------------
+      function mkItem(code) {
+        return { name: '', party: code, color: '#94A3B8', score: 0, portrait: null, portraitUrl: '' };
+      }
+      const defaultCodes = [0, 1, 2].map((i) => (PARTIES[i] ? PARTIES[i].code : 'CUSTOM'));
+      const S = {
+        template: 'lanes',
+        aspect: '4:5',
+        theme: 'dark',
+        status: 'none',
+        stamp: false,
+        title: '',
+        subtitle: '',
+        source: '',
+        accentIdx: 0,
+        accentCustom: '',
+        lanes: { count: 2, style: 'blocks', target: '', total: '', items: defaultCodes.map(mkItem) },
+        stat: { value: '', label: '', backdrop: 'map' },
+        waffle: { part: '', total: '', label: '' }
+      };
+
+      // ---------------------------------------------------------------
+      // HELPERS
+      // ---------------------------------------------------------------
+      const num = (v) => { const n = parseFloat(v); return isNaN(n) ? 0 : n; };
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const fmtNum = (n) => Number(n).toLocaleString('en-NG');
+      const pad2 = (n) => (n < 10 ? '0' : '') + n;
+      const fmtStamp = (d) => `${pad2(d.getHours())}:${pad2(d.getMinutes())}, ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+
+      function hexToRgb(hex) {
+        let h = String(hex).replace('#', '');
+        if (h.length === 3) h = h.split('').map((ch) => ch + ch).join('');
+        const n = parseInt(h, 16) || 0;
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+      }
+      function toHex(rgb) {
+        return '#' + rgb.map((v) => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('');
+      }
+      function rgba(hex, a) {
+        const c = hexToRgb(hex);
+        return `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+      }
+      function lum(hex) {
+        const c = hexToRgb(hex).map((v) => {
+          const s = v / 255;
+          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+      }
+      function contrast(a, b) {
+        const la = lum(a);
+        const lb = lum(b);
+        return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+      }
+      function mixHex(a, b, t) {
+        const A = hexToRgb(a);
+        const B = hexToRgb(b);
+        return toHex(A.map((v, i) => v + (B[i] - v) * t));
+      }
+      // Nudge a colour toward white (Dark) / slate (Light) until it reaches the contrast floor on the background.
+      function ensureContrast(hex, bg, min, toward) {
+        let c = hex;
+        for (let i = 0; i < 24 && contrast(c, bg) < min; i++) c = mixHex(c, toward, 0.12);
+        return c;
+      }
+      // Text colour that is always readable on a filled shape.
+      function onColor(bg) {
+        return contrast(bg, '#F8FAFC') >= contrast(bg, '#0F172A') ? '#F8FAFC' : '#0F172A';
       }
 
-      function wrapText(context, text, maxWidth) {
+      function rr(c, x, y, w, h, r) {
+        r = Math.max(0, Math.min(r, w / 2, h / 2));
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.arcTo(x + w, y, x + w, y + h, r);
+        c.arcTo(x + w, y + h, x, y + h, r);
+        c.arcTo(x, y + h, x, y, r);
+        c.arcTo(x, y, x + w, y, r);
+        c.closePath();
+      }
+      function setLS(c, v) { if ('letterSpacing' in c) c.letterSpacing = v; }
+
+      function wrapLines(c, text, maxW) {
         const words = String(text).split(/\s+/).filter(Boolean);
         const lines = [];
         let line = '';
         words.forEach((word) => {
           const test = line ? `${line} ${word}` : word;
-          if (context.measureText(test).width > maxWidth && line) {
+          if (c.measureText(test).width > maxW && line) {
             lines.push(line);
             line = word;
           } else {
@@ -2190,156 +2855,956 @@
         if (line) lines.push(line);
         return lines;
       }
+      function fitText(c, text, maxW) {
+        let t = String(text);
+        if (c.measureText(t).width <= maxW) return t;
+        while (t.length > 1 && c.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+        return t.replace(/\s+$/, '') + '…';
+      }
+      function fitLines(c, text, maxW, maxLines) {
+        let lines = wrapLines(c, text, maxW);
+        if (lines.length > maxLines) {
+          const kept = lines.slice(0, maxLines - 1);
+          kept.push(lines.slice(maxLines - 1).join(' '));
+          lines = kept;
+        }
+        return lines.map((l) => fitText(c, l, maxW));
+      }
 
-      function draw() {
+      function drawGlyph(c, glyph, cx, cy, h) {
+        const k = h / glyph.h;
+        c.save();
+        c.translate(cx - (glyph.x + glyph.w / 2) * k, cy - (glyph.y + glyph.h / 2) * k);
+        c.scale(k, k);
+        c.fill(glyph.path);
+        c.restore();
+      }
+
+      // ---------------------------------------------------------------
+      // FONTS + MAP ASSET
+      // ---------------------------------------------------------------
+      let fontsReady = false;
+      function ensureFonts() {
+        if (!document.fonts || !document.fonts.load) { fontsReady = true; return Promise.resolve(); }
+        const specs = ["700 40px 'Oswald'", "700 40px 'Space Grotesk'", "500 24px 'Inter'", "700 24px 'Inter'"];
+        return Promise.all(specs.map((f) => document.fonts.load(f).catch(() => [])))
+          .then(() => document.fonts.ready)
+          .then(() => { fontsReady = true; })
+          .catch(() => { fontsReady = true; });
+      }
+
+      // Nigeria outline: state paths are read once from the cached icons/icon-ng-map.svg (never drawn with its dot markers).
+      let mapPaths = null;
+      let mapLoading = false;
+      function ensureMap() {
+        if (mapPaths || mapLoading) return;
+        mapLoading = true;
+        fetch('./icons/icon-ng-map.svg')
+          .then((r) => (r.ok ? r.text() : Promise.reject(new Error('map fetch failed'))))
+          .then((txt) => {
+            const doc = new DOMParser().parseFromString(txt, 'image/svg+xml');
+            mapPaths = Array.from(doc.querySelectorAll('#features path'))
+              .map((p) => new Path2D(p.getAttribute('d') || ''));
+            redraw();
+          })
+          .catch(() => { mapPaths = []; redraw(); });
+      }
+
+      // ---------------------------------------------------------------
+      // THEME / ACCENT
+      // ---------------------------------------------------------------
+      function resolveAccent(T) {
+        const list = ACCENTS[S.theme] || [];
+        const fallback = S.theme === 'dark' ? '#F3D28B' : '#0B3D2E';
+        const raw = S.accentCustom || (list[S.accentIdx] && list[S.accentIdx].hex) || fallback;
+        const safe = ensureContrast(raw, T.bg, 3.0, T.toward);
+        return { hex: safe, raw, adjusted: safe.toLowerCase() !== raw.toLowerCase() };
+      }
+      function partyColor(it) {
+        if (it.party === 'CUSTOM') return it.color || '#94A3B8';
+        return (PARTY_MAP[it.party] && PARTY_MAP[it.party].color) || '#94A3B8';
+      }
+
+      // ---------------------------------------------------------------
+      // SHARED CHROME: background, status/time pills, 2-deck headline, footer
+      // ---------------------------------------------------------------
+      function drawChrome(c, W, H, T, A, now) {
+        c.setLineDash([]);
+        c.globalAlpha = 1;
+        c.fillStyle = T.bg;
+        c.fillRect(0, 0, W, H);
+        c.textAlign = 'left';
+        c.textBaseline = 'alphabetic';
+
+        const maxW = W - M * 2;
+        let y = M;
+        let hasHeader = false;
+
+        const hasStatus = S.status !== 'none';
+        if (hasStatus || S.stamp) {
+          const ph = 52;
+          let px = M;
+          c.textBaseline = 'middle';
+          if (hasStatus) {
+            const label = S.status === 'breaking' ? 'BREAKING' : 'UPDATE';
+            const pillBg = S.status === 'breaking' ? '#DC2626' : A;
+            c.font = `700 24px ${FONT_UI}`;
+            setLS(c, '1.9px');
+            const w = c.measureText(label).width + 60;
+            c.fillStyle = pillBg;
+            rr(c, px, y, w, ph, ph / 2);
+            c.fill();
+            c.fillStyle = onColor(pillBg);
+            c.fillText(label, px + 30, y + ph / 2 + 1);
+            setLS(c, '0px');
+            px += w + 8;
+          }
+          if (S.stamp) {
+            const label = fmtStamp(now);
+            c.font = `600 24px ${FONT_UI}`;
+            const w = c.measureText(label).width + 60;
+            c.lineWidth = 2;
+            c.strokeStyle = T.outline;
+            rr(c, px + 1, y + 1, w - 2, ph - 2, (ph - 2) / 2);
+            c.stroke();
+            c.fillStyle = T.text;
+            c.fillText(label, px + 30, y + ph / 2 + 1);
+          }
+          c.textBaseline = 'alphabetic';
+          y += ph + 34;
+          hasHeader = true;
+        }
+
+        // Headline: Oswald Bold, uppercase, ~7% of canvas width
+        const hs = Math.round(W * 0.07);
+        const title = S.title.trim().toUpperCase();
+        if (title) {
+          c.font = `700 ${hs}px ${FONT_NUM}`;
+          c.fillStyle = T.text;
+          const lines = fitLines(c, title, maxW, 2);
+          y += Math.round(hs * 0.8);
+          lines.forEach((ln, i) => {
+            c.fillText(ln, M, y);
+            if (i < lines.length - 1) y += Math.round(hs * 1.04);
+          });
+          y += 14;
+          hasHeader = true;
+        }
+        const sub = S.subtitle.trim();
+        if (sub) {
+          const ss = Math.round(W * 0.026);
+          c.font = `500 ${ss}px ${FONT_UI}`;
+          c.fillStyle = rgba(T.muted === '#CBD5E1' ? '#CBD5E1' : '#475569', 0.78);
+          const lines = fitLines(c, sub, maxW, 2);
+          y += Math.round(ss * 1.1);
+          lines.forEach((ln, i) => {
+            c.fillText(ln, M, y);
+            if (i < lines.length - 1) y += Math.round(ss * 1.36);
+          });
+          y += 12;
+          hasHeader = true;
+        }
+
+        // Footer: source / location left, VOTEKIT NG mark right
+        const fy = H - M;
+        c.fillStyle = T.divider;
+        c.fillRect(M, fy - 56, maxW, 2);
+        c.font = `700 22px ${FONT_UI}`;
+        setLS(c, '3px');
+        const brand = 'VOTEKIT NG';
+        const brandW = c.measureText(brand).width;
+        c.fillStyle = rgba(T.muted === '#CBD5E1' ? '#CBD5E1' : '#475569', 0.7);
+        c.textAlign = 'right';
+        c.fillText(brand, W - M, fy);
+        setLS(c, '0px');
+        c.textAlign = 'left';
+        const src = S.source.trim();
+        if (src) {
+          c.font = `500 26px ${FONT_UI}`;
+          c.fillStyle = T.muted;
+          c.fillText(fitText(c, src, maxW - brandW - 36), M, fy);
+        }
+
+        return { top: y + (hasHeader ? 30 : 12), bottom: fy - 56 - 30 };
+      }
+
+      // ---------------------------------------------------------------
+      // TEMPLATE 1: RACE LANES
+      // ---------------------------------------------------------------
+      function drawLanes(c, W, H, T, A, R) {
+        const L = S.lanes;
+        const N = L.count;
+        const items = L.items.slice(0, N);
+        const target = Math.max(0, num(L.target));
+        const total = Math.max(0, num(L.total));
+        const scores = items.map((it) => Math.max(0, num(it.score)));
+        const maxScore = Math.max.apply(null, scores);
+
+        let scaleMax;
+        if (total > 0) scaleMax = Math.max(total, maxScore, target);
+        else if (target > 0) scaleMax = Math.max(target * 1.2, maxScore * 1.05, 1);
+        else scaleMax = Math.max(maxScore, 1);
+        const units = Math.max(1, Math.ceil(scaleMax));
+        const useBlocks = L.style === 'blocks' && units <= 40;
+        const hint = $('sc-style-hint');
+        if (hint) hint.classList.toggle('sc-hide', !(L.style === 'blocks' && !useBlocks));
+
+        const labelRoom = target > 0 ? 56 : 0;
+        const top = R.top + labelRoom;
+        const bottom = R.bottom;
+        const pitch = Math.min((bottom - top) / N, 430);
+        const blockTop = top + ((bottom - top) - pitch * N) / 2;
+        const sh = clamp(pitch / 250, 0.62, 1.45);
+        const sv = clamp(pitch / 250, 0.62, 2.0);
+
+        // Compact badge: ~10% of canvas width, leaves maximum room for bars
+        const D = Math.round(W * 0.1);
+        const gap = 22 * sh;
+        let scoreFont = 118 * sh;
+        const maxScoreW = (W - M * 2) * 0.26;
+        function measureScores() {
+          c.font = `700 ${scoreFont}px ${FONT_NUM}`;
+          return Math.max.apply(null, scores.map((s) => c.measureText(fmtNum(s)).width));
+        }
+        let scoreW = measureScores();
+        while (scoreW > maxScoreW && scoreFont > 40) {
+          scoreFont -= 6;
+          scoreW = measureScores();
+        }
+
+        const colX = M + D + gap;
+        const colEnd = W - M - scoreW - gap;
+        const colW = Math.max(120, colEnd - colX);
+        const barT = 46 * sv;
+        const nameSize = 38 * sh;
+        const rowGap = 20 * ((sh + sv) / 2);
+        const contentH = nameSize + rowGap + barT;
+        const gapB = units > 1 ? (units > 25 ? 2.5 : 3) : 0;
+        const unitW = (colW - gapB * (units - 1)) / units;
+        let lastBarBottom = blockTop;
+
+        items.forEach((it, i) => {
+          const cy = blockTop + pitch * i + pitch / 2;
+          const col = ensureContrast(partyColor(it), T.bg, 3.0, T.toward);
+
+          // Badge: portrait > solid party disc > outlined person (blank / no-party slot only)
+          const bx = M + D / 2;
+          if (it.portrait && it.portrait.naturalWidth) {
+            const iw = it.portrait.naturalWidth;
+            const ih = it.portrait.naturalHeight;
+            const sq = Math.min(iw, ih);
+            c.save();
+            c.beginPath();
+            c.arc(bx, cy, D / 2, 0, Math.PI * 2);
+            c.clip();
+            c.drawImage(it.portrait, (iw - sq) / 2, (ih - sq) / 2, sq, sq, bx - D / 2, cy - D / 2, D, D);
+            c.restore();
+          } else if (it.party === 'CUSTOM' || !it.party) {
+            c.fillStyle = T.surface;
+            c.beginPath();
+            c.arc(bx, cy, D / 2, 0, Math.PI * 2);
+            c.fill();
+            c.strokeStyle = T.outline;
+            c.lineWidth = 2;
+            c.beginPath();
+            c.arc(bx, cy, D / 2 - 1, 0, Math.PI * 2);
+            c.stroke();
+            c.fillStyle = T.muted;
+            drawGlyph(c, PERSON, bx, cy, D * 0.5);
+          } else {
+            c.fillStyle = col;
+            c.beginPath();
+            c.arc(bx, cy, D / 2, 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = onColor(col);
+            c.font = `700 ${Math.round(D * 0.28)}px ${FONT_UI}`;
+            c.textAlign = 'center';
+            c.textBaseline = 'middle';
+            c.fillText(it.party, bx, cy + 1);
+            c.textAlign = 'left';
+            c.textBaseline = 'alphabetic';
+          }
+
+          // Name + party badge
+          const typed = it.name.trim();
+          const custom = it.party === 'CUSTOM';
+          const label = typed || (custom ? `Contender ${i + 1}` : it.party);
+          const showBadge = !!typed && !custom;
+          const rowTop = cy - contentH / 2;
+          let badgeW = 0;
+          const badgeFont = `700 ${20 * sh}px ${FONT_UI}`;
+          if (showBadge) {
+            c.font = badgeFont;
+            badgeW = c.measureText(it.party).width + 26 * sh;
+          }
+          c.font = `700 ${nameSize}px ${FONT_TITLE}`;
+          c.fillStyle = T.text;
+          c.textAlign = 'left';
+          c.textBaseline = 'alphabetic';
+          const nm = fitText(c, label, colW - (showBadge ? badgeW + 14 : 0));
+          const baseY = rowTop + nameSize * 0.82;
+          c.fillText(nm, colX, baseY);
+          if (showBadge) {
+            const bw = badgeW;
+            const bh = 34 * sh;
+            const bxp = colX + c.measureText(nm).width + 14;
+            const byp = baseY - nameSize * 0.3 - bh / 2;
+            c.fillStyle = col;
+            rr(c, bxp, byp, bw, bh, bh / 2);
+            c.fill();
+            c.font = badgeFont;
+            c.fillStyle = onColor(col);
+            c.textAlign = 'center';
+            c.textBaseline = 'middle';
+            c.fillText(it.party, bxp + bw / 2, byp + bh / 2 + 1);
+            c.textAlign = 'left';
+            c.textBaseline = 'alphabetic';
+          }
+
+          // Bar
+          const barY = rowTop + nameSize + rowGap;
+          const sc = scores[i];
+          if (useBlocks) {
+            const filled = Math.min(units, Math.round(sc));
+            const br = Math.min(4, unitW / 3);
+            for (let u = 0; u < units; u++) {
+              c.fillStyle = u < filled ? col : T.track;
+              rr(c, colX + u * (unitW + gapB), barY, unitW, barT, br);
+              c.fill();
+            }
+          } else {
+            c.fillStyle = T.track;
+            rr(c, colX, barY, colW, barT, barT / 2);
+            c.fill();
+            if (sc > 0) {
+              const fw = Math.max(barT, (sc / scaleMax) * colW);
+              c.fillStyle = col;
+              rr(c, colX, barY, Math.min(colW, fw), barT, barT / 2);
+              c.fill();
+            }
+          }
+          lastBarBottom = Math.max(lastBarBottom, barY + barT);
+
+          // Score
+          c.font = `700 ${scoreFont}px ${FONT_NUM}`;
+          c.fillStyle = T.text;
+          c.textAlign = 'right';
+          c.textBaseline = 'alphabetic';
+          const st = fmtNum(sc);
+          const asc = c.measureText(st).actualBoundingBoxAscent || scoreFont * 0.72;
+          c.fillText(st, W - M, barY + barT / 2 + asc / 2);
+          c.textAlign = 'left';
+        });
+
+        // Dashed target line: runs from just above the top bar to just below the bottom bar (drawn after bars)
+        if (target > 0) {
+          const tx = useBlocks
+            ? colX + Math.min(target, units) * (unitW + gapB) - gapB / 2
+            : colX + Math.min(target / scaleMax, 1) * colW;
+          const firstBarY = blockTop + pitch / 2 - contentH / 2 + nameSize + rowGap;
+          const y0 = firstBarY - 8;
+          const y1 = lastBarBottom + 8;
+          c.lineCap = 'butt';
+          c.setLineDash([]);
+          c.strokeStyle = rgba(T.bg, 0.55);
+          c.lineWidth = 8;
+          c.beginPath(); c.moveTo(tx, y0); c.lineTo(tx, y1); c.stroke();
+          c.setLineDash([10, 8]);
+          c.strokeStyle = A;
+          c.lineWidth = 3;
+          c.beginPath(); c.moveTo(tx, y0); c.lineTo(tx, y1); c.stroke();
+          c.setLineDash([]);
+
+          // Pill label sits above the top lane only, with clearance from its name row
+          const tl = 'TARGET: ' + fmtNum(target);
+          c.font = `700 22px ${FONT_UI}`;
+          setLS(c, '1.5px');
+          const pillW = c.measureText(tl).width + 36;
+          setLS(c, '0px');
+          const pillH = 34;
+          const pillY = R.top + 12;
+          const lx = clamp(tx, M + pillW / 2, W - M - pillW / 2);
+          c.fillStyle = A;
+          rr(c, lx - pillW / 2, pillY, pillW, pillH, pillH / 2);
+          c.fill();
+          c.fillStyle = onColor(A);
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          setLS(c, '1.5px');
+          c.fillText(tl, lx, pillY + pillH / 2 + 1);
+          setLS(c, '0px');
+          c.textAlign = 'left';
+          c.textBaseline = 'alphabetic';
+        }
+      }
+
+      // ---------------------------------------------------------------
+      // TEMPLATE 2: BIG STAT (hero number over an offline backdrop)
+      // ---------------------------------------------------------------
+      function drawBackdrop(c, W, R, T) {
+        const dark = S.theme === 'dark';
+        const fillA = dark ? 0.12 : 0.085;
+        const strokeA = dark ? 0.26 : 0.21;
+        const rh = R.bottom - R.top;
+        let mode = S.stat.backdrop;
+
+        if (mode === 'map') {
+          if (!mapPaths) { ensureMap(); return; }
+          if (!mapPaths.length) mode = 'people';
+        }
+
+        c.save();
+        c.beginPath();
+        c.rect(0, R.top, W, rh);
+        c.clip();
+        c.fillStyle = T.ink;
+        c.strokeStyle = T.ink;
+
+        if (mode === 'map') {
+          const mw = 945;
+          const mh = 774;
+          const k = Math.min((W - M * 2) / mw, (rh * 0.96) / mh);
+          c.translate((W - mw * k) / 2 - 27 * k, R.top + (rh - mh * k) / 2 - 19 * k);
+          c.scale(k, k);
+          c.lineJoin = 'round';
+          c.lineWidth = 1.8 / k;
+          mapPaths.forEach((p) => {
+            c.globalAlpha = fillA;
+            c.fill(p);
+            c.globalAlpha = strokeA;
+            c.stroke(p);
+          });
+        } else {
+          const ballot = mode === 'ballot';
+          const glyph = ballot ? VOTE : PERSON;
+          const px = ballot ? 132 : 104;
+          const py = ballot ? 132 : 134;
+          const gh = ballot ? 78 : 98;
+          const cols = Math.floor(W / px) + 2;
+          const rows = Math.ceil(rh / py) + 1;
+          const x0 = W / 2 - ((cols - 1) * px) / 2;
+          c.globalAlpha = fillA;
+          for (let r = 0; r < rows; r++) {
+            for (let q = 0; q < cols; q++) {
+              const off = !ballot && r % 2 ? px / 2 : 0;
+              drawGlyph(c, glyph, x0 + q * px + off, R.top + py / 2 + r * py, gh);
+            }
+          }
+        }
+        c.restore();
+        c.globalAlpha = 1;
+      }
+
+      function drawStat(c, W, H, T, A, R) {
+        const rw = W - M * 2;
+        const rh = R.bottom - R.top;
+        const cx = W / 2;
+        const cy = R.top + rh / 2;
+
+        drawBackdrop(c, W, R, T);
+
+        // Readability halo behind the hero figure
+        const rad = Math.min(rw * 0.72, rh * 0.6);
+        const g = c.createRadialGradient(cx, cy, 0, cx, cy, rad);
+        g.addColorStop(0, rgba(T.bg, 0.65));
+        g.addColorStop(0.55, rgba(T.bg, 0.38));
+        g.addColorStop(1, rgba(T.bg, 0));
+        c.fillStyle = g;
+        c.fillRect(0, R.top, W, rh);
+
+        const value = S.stat.value.trim() || '—';
+        let size = Math.min(420, rh * 0.5);
+        c.font = `700 ${size}px ${FONT_NUM}`;
+        while (c.measureText(value).width > rw - 24 && size > 80) {
+          size -= 10;
+          c.font = `700 ${size}px ${FONT_NUM}`;
+        }
+        const asc = c.measureText(value).actualBoundingBoxAscent || size * 0.72;
+
+        c.font = `600 46px ${FONT_TITLE}`;
+        const label = S.stat.label.trim();
+        const lines = label ? fitLines(c, label, rw * 0.92, 2) : [];
+        const labelH = lines.length * 58;
+        const ruleH = 10;
+        const blockH = asc + 44 + ruleH + (lines.length ? 40 + labelH : 0);
+        const top0 = cy - blockH / 2;
+
+        c.font = `700 ${size}px ${FONT_NUM}`;
+        c.fillStyle = T.text;
+        c.textAlign = 'center';
+        c.textBaseline = 'alphabetic';
+        c.fillText(value, cx, top0 + asc);
+
+        c.fillStyle = A;
+        rr(c, cx - 70, top0 + asc + 44, 140, ruleH, ruleH / 2);
+        c.fill();
+
+        if (lines.length) {
+          c.font = `600 46px ${FONT_TITLE}`;
+          c.fillStyle = T.text;
+          lines.forEach((ln, i) => {
+            c.fillText(ln, cx, top0 + asc + 44 + ruleH + 40 + 42 + i * 58);
+          });
+        }
+        c.textAlign = 'left';
+      }
+
+      // ---------------------------------------------------------------
+      // TEMPLATE 3: WAFFLE (10x10 proportion grid)
+      // ---------------------------------------------------------------
+      function waffleStats() {
+        const part = Math.max(0, num(S.waffle.part));
+        const total = Math.max(0, num(S.waffle.total));
+        const pct = total > 0 ? Math.min(999, (part / total) * 100) : 0;
+        return { part, total, pct, text: String(Math.round(pct * 10) / 10) + '%' };
+      }
+
+      function drawWaffle(c, W, H, T, A, R) {
+        const st = waffleStats();
+        const rw = W - M * 2;
+        const rh = R.bottom - R.top;
+        const label = S.waffle.label.trim();
+        const foot = st.total > 0 ? `${fmtNum(st.part)} of ${fmtNum(st.total)}` : '';
+
+        c.font = `700 190px ${FONT_NUM}`;
+        const asc1 = c.measureText(st.text).actualBoundingBoxAscent || 190 * 0.72;
+        c.font = `600 40px ${FONT_TITLE}`;
+        const lines = label ? fitLines(c, label, rw * 0.94, 2) : [];
+
+        const g1 = 22;
+        const g2 = 40;
+        const g3 = 34;
+        const G = 800;
+        const h1 = asc1 + (lines.length ? g1 + lines.length * 52 : 0) + g2 + G + (foot ? g3 + 32 : 0);
+        const s = Math.min(1.1, rh / h1);
+        const top0 = R.top + (rh - h1 * s) / 2;
+
+        let font = 190 * s;
+        c.font = `700 ${font}px ${FONT_NUM}`;
+        while (c.measureText(st.text).width > rw && font > 60) {
+          font -= 8;
+          c.font = `700 ${font}px ${FONT_NUM}`;
+        }
+        let y = top0 + asc1 * s;
+        c.fillStyle = T.text;
+        c.textAlign = 'center';
+        c.textBaseline = 'alphabetic';
+        c.fillText(st.text, W / 2, y);
+
+        if (lines.length) {
+          c.font = `600 ${40 * s}px ${FONT_TITLE}`;
+          c.fillStyle = T.text;
+          y += g1 * s;
+          lines.forEach((ln, i) => {
+            c.fillText(ln, W / 2, y + 36 * s + i * 52 * s);
+          });
+          y += lines.length * 52 * s;
+        }
+
+        const side = G * s;
+        const gy = y + g2 * s;
+        const gx = (W - side) / 2;
+        const cell = side / 10;
+        const cgap = cell * 0.16;
+        const filled = Math.round(Math.min(st.pct, 100));
+        for (let i = 0; i < 100; i++) {
+          const row = 9 - Math.floor(i / 10);
+          const colI = i % 10;
+          c.fillStyle = i < filled ? A : T.track;
+          rr(c, gx + colI * cell + cgap / 2, gy + row * cell + cgap / 2, cell - cgap, cell - cgap, cell * 0.18);
+          c.fill();
+        }
+
+        if (foot) {
+          c.font = `600 ${30 * s}px ${FONT_UI}`;
+          c.fillStyle = T.muted;
+          c.fillText(foot, W / 2, gy + side + g3 * s + 26 * s);
+        }
+        c.textAlign = 'left';
+      }
+
+      // ---------------------------------------------------------------
+      // RENDER PIPELINE
+      // ---------------------------------------------------------------
+      function draw(now) {
+        const dims = SIZES[S.aspect] || SIZES['4:5'];
+        if (canvas.width !== dims[0] || canvas.height !== dims[1]) {
+          canvas.width = dims[0];
+          canvas.height = dims[1];
+        }
         const W = canvas.width;
         const H = canvas.height;
-        ctx.clearRect(0, 0, W, H);
+        const T = THEMES[S.theme];
+        const acc = resolveAccent(T);
+        const R = drawChrome(ctx, W, H, T, acc.hex, now || new Date());
+        if (S.template === 'lanes') drawLanes(ctx, W, H, T, acc.hex, R);
+        else if (S.template === 'stat') drawStat(ctx, W, H, T, acc.hex, R);
+        else drawWaffle(ctx, W, H, T, acc.hex, R);
 
-        // Background
-        ctx.fillStyle = '#F8FAFC';
-        ctx.fillRect(0, 0, W, H);
-
-        const margin = 72;
-        const title = titleEl.value || (template === 'turnout' ? 'Turnout vs. 2023' : 'Margin of Lead vs. Cancelled Votes');
-        const source = sourceEl.value || '';
-
-        // Title
-        ctx.fillStyle = '#0F172A';
-        ctx.font = "700 44px 'Inter', sans-serif";
-        ctx.textBaseline = 'alphabetic';
-        ctx.textAlign = 'left';
-        const titleLines = wrapText(ctx, title, W - margin * 2);
-        let cursorY = margin + 44;
-        titleLines.slice(0, 2).forEach((line) => {
-          ctx.fillText(line, margin, cursorY);
-          cursorY += 52;
-        });
-
-        // Bars
-        let labelA, valueA, labelB, valueB, colorA, colorB, extra;
-        if (template === 'turnout') {
-          labelA = 'Registered Voters';
-          valueA = num(regEl);
-          labelB = 'Accredited (BVAS)';
-          valueB = num(accEl);
-          colorA = '#CBD5E1';
-          colorB = '#0B3D2E';
-          const pct = valueA > 0 ? ((valueB / valueA) * 100).toFixed(1) : '0.0';
-          extra = `Turnout: ${pct}%`;
-        } else {
-          labelA = 'Margin of Lead';
-          valueA = num(marginEl);
-          labelB = 'Cancelled Votes';
-          valueB = num(cancelEl);
-          colorA = '#0B3D2E';
-          colorB = '#B91C1C';
-          extra = valueB > valueA ? `Cancelled exceeds Margin by ${valueB - valueA}` : 'Margin holds above Cancelled';
+        const note = $('sc-accent-note');
+        if (note) {
+          note.textContent = S.accentCustom && acc.adjusted ? 'Custom colour adjusted for readability on this theme.' : '';
+          note.classList.toggle('sc-hide', !(S.accentCustom && acc.adjusted));
         }
-
-        const chartTop = cursorY + 36;
-        const chartBottom = H - 190;
-        const chartHeight = chartBottom - chartTop;
-        const maxVal = Math.max(valueA, valueB, 1);
-        const barWidth = (W - margin * 2 - 60) / 2;
-
-        function drawBar(x, value, color, label) {
-          const h = Math.max(6, (value / maxVal) * chartHeight);
-          const y = chartBottom - h;
-          ctx.fillStyle = color;
-          ctx.beginPath();
-          const r = 10;
-          ctx.moveTo(x, y + r);
-          ctx.arcTo(x, y, x + r, y, r);
-          ctx.lineTo(x + barWidth - r, y);
-          ctx.arcTo(x + barWidth, y, x + barWidth, y + r, r);
-          ctx.lineTo(x + barWidth, chartBottom);
-          ctx.lineTo(x, chartBottom);
-          ctx.closePath();
-          ctx.fill();
-
-          ctx.fillStyle = '#0F172A';
-          ctx.font = "700 36px 'Inter', sans-serif";
-          ctx.textAlign = 'center';
-          ctx.fillText(String(Math.round(value)), x + barWidth / 2, y - 16);
-
-          ctx.fillStyle = '#475569';
-          ctx.font = "600 24px 'Inter', sans-serif";
-          ctx.fillText(label, x + barWidth / 2, chartBottom + 36);
-        }
-
-        // Baseline
-        ctx.strokeStyle = '#E2E8F0';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(margin, chartBottom);
-        ctx.lineTo(W - margin, chartBottom);
-        ctx.stroke();
-
-        drawBar(margin, valueA, colorA, labelA);
-        drawBar(margin + barWidth + 60, valueB, colorB, labelB);
-
-        // Extra label (% or diff)
-        ctx.textAlign = 'left';
-        ctx.fillStyle = '#0B3D2E';
-        ctx.font = "700 30px 'Inter', sans-serif";
-        ctx.fillText(extra, margin, chartBottom + 90);
-
-        // Source line
-        if (source) {
-          ctx.fillStyle = '#94A3B8';
-          ctx.font = "500 22px 'Inter', sans-serif";
-          ctx.fillText(source, margin, H - margin + 10);
-        }
-
-        // Footer brand
-        ctx.fillStyle = '#CBD5E1';
-        ctx.font = "600 20px 'Inter', sans-serif";
-        ctx.textAlign = 'right';
-        ctx.fillText('VoteKit NG', W - margin, H - margin + 10);
       }
 
+      let rafId = 0;
       function redraw() {
-        if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(draw).catch(draw);
-        } else {
-          draw();
-        }
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          if (fontsReady) draw(new Date());
+          else ensureFonts().then(() => draw(new Date()));
+        });
       }
 
-      templateBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          template = btn.getAttribute('data-template');
-          templateBtns.forEach((b) => b.classList.toggle('active', b === btn));
-          fieldsTurnout.classList.toggle('hidden', template !== 'turnout');
-          fieldsMargin.classList.toggle('hidden', template !== 'margin');
-          redraw();
+      // ---------------------------------------------------------------
+      // CONTROLS
+      // ---------------------------------------------------------------
+      const tplBtns = document.querySelectorAll('.chart-template-btn');
+      const statusBtns = document.querySelectorAll('.sc-status-btn');
+      const themeBtns = document.querySelectorAll('.sc-theme-btn');
+      const aspectBtns = document.querySelectorAll('.sc-aspect-btn');
+      const countBtns = document.querySelectorAll('.sc-count-btn');
+      const styleBtns = document.querySelectorAll('.sc-style-btn');
+      const backdropBtns = document.querySelectorAll('.sc-backdrop-btn');
+      const stampEl = $('chart-stamp');
+      const titleEl = $('chart-title');
+      const subtitleEl = $('chart-subtitle');
+      const sourceEl = $('chart-source');
+      const targetEl = $('chart-target');
+      const totalEl = $('chart-total');
+      const statValEl = $('chart-stat-value');
+      const statLabelEl = $('chart-stat-label');
+      const wPartEl = $('chart-w-part');
+      const wTotalEl = $('chart-w-total');
+      const wLabelEl = $('chart-w-label');
+      const wReadout = $('chart-w-readout');
+      const swatchWrap = $('sc-accent-swatches');
+      const customEl = $('chart-accent-custom');
+      const editors = $('sc-lane-editors');
+      const presetsEl = $('sc-presets');
+      const panels = { lanes: $('chart-fields-lanes'), stat: $('chart-fields-stat'), waffle: $('chart-fields-waffle') };
+
+      function setActive(btns, pred) {
+        btns.forEach((b) => {
+          const on = pred(b);
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
+      }
+
+      function renderSwatches() {
+        const list = ACCENTS[S.theme] || [];
+        swatchWrap.innerHTML = '';
+        list.forEach((a, i) => {
+          const btn = document.createElement('button');
+          const on = !S.accentCustom && i === S.accentIdx;
+          btn.type = 'button';
+          btn.className = 'sc-acc-dot' + (on ? ' active' : '');
+          btn.style.background = a.hex;
+          btn.title = a.label;
+          btn.setAttribute('aria-label', a.label + ' accent');
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          btn.addEventListener('click', () => {
+            S.accentIdx = i;
+            S.accentCustom = '';
+            customEl.value = a.hex;
+            renderSwatches();
+            redraw();
+          });
+          swatchWrap.appendChild(btn);
+        });
+      }
+
+      function syncPanels() {
+        Object.keys(panels).forEach((k) => panels[k].classList.toggle('sc-hide', k !== S.template));
+        setActive(tplBtns, (b) => b.getAttribute('data-template') === S.template);
+      }
+
+      function syncLaneEditors() {
+        editors.querySelectorAll('.sc-lane-card').forEach((card) => {
+          const i = parseInt(card.getAttribute('data-i'), 10);
+          const it = S.lanes.items[i];
+          card.classList.toggle('sc-hide', i >= S.lanes.count);
+          card.querySelector('.sc-name').value = it.name;
+          card.querySelector('.sc-party').value = it.party;
+          const colorEl = card.querySelector('.sc-color');
+          colorEl.value = it.color;
+          colorEl.classList.toggle('sc-hide', it.party !== 'CUSTOM');
+          card.querySelector('.sc-score').value = it.score === 0 ? '' : it.score;
+          card.querySelector('.sc-portrait-clear').classList.toggle('sc-hide', !it.portrait);
+          card.querySelector('.sc-portrait-btn').textContent = it.portrait ? 'Change portrait' : 'Add portrait';
+        });
+      }
+
+      function updateWaffleReadout() {
+        const st = waffleStats();
+        wReadout.textContent = st.total > 0 ? `= ${st.text}` : '—';
+      }
+
+      function syncAll() {
+        syncPanels();
+        setActive(statusBtns, (b) => b.getAttribute('data-status') === S.status);
+        setActive(themeBtns, (b) => b.getAttribute('data-theme') === S.theme);
+        setActive(aspectBtns, (b) => b.getAttribute('data-aspect') === S.aspect);
+        setActive(countBtns, (b) => parseInt(b.getAttribute('data-count'), 10) === S.lanes.count);
+        setActive(styleBtns, (b) => b.getAttribute('data-style') === S.lanes.style);
+        setActive(backdropBtns, (b) => b.getAttribute('data-backdrop') === S.stat.backdrop);
+        stampEl.checked = S.stamp;
+        titleEl.value = S.title;
+        subtitleEl.value = S.subtitle;
+        sourceEl.value = S.source;
+        targetEl.value = S.lanes.target;
+        totalEl.value = S.lanes.total;
+        statValEl.value = S.stat.value;
+        statLabelEl.value = S.stat.label;
+        wPartEl.value = S.waffle.part;
+        wTotalEl.value = S.waffle.total;
+        wLabelEl.value = S.waffle.label;
+        updateWaffleReadout();
+        renderSwatches();
+        syncLaneEditors();
+      }
+
+      function buildLaneEditors() {
+        const partyOpts = PARTIES.map((p) => `<option value="${vkEscapeHtml(p.code)}">${vkEscapeHtml(p.code)}</option>`).join('')
+          + '<option value="CUSTOM">Custom</option>';
+        editors.innerHTML = S.lanes.items.map((it, i) => `
+          <div class="sc-lane-card rounded-2xl border border-[var(--vk-border)] bg-white p-3" data-i="${i}">
+            <p class="text-[12px] font-semibold text-slate-600 mb-2">Contender ${i + 1}</p>
+            <div class="flex items-center gap-2">
+              <input type="text" class="sc-name flex-1 min-w-0 h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" placeholder="Name (optional)" maxlength="28" autocomplete="off" aria-label="Contender ${i + 1} name" />
+              <select class="sc-party h-11 px-2 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" style="width:92px" aria-label="Contender ${i + 1} party">${partyOpts}</select>
+              <input type="color" class="sc-color sc-color-input sc-hide" aria-label="Contender ${i + 1} custom colour" />
+            </div>
+            <div class="flex items-center gap-2 mt-2">
+              <button type="button" class="sc-portrait-btn sc-chip">Add portrait</button>
+              <button type="button" class="sc-portrait-clear sc-chip sc-hide">Remove</button>
+              <input type="file" accept="image/*" class="sc-file sc-hide" aria-label="Contender ${i + 1} portrait" />
+              <div class="ml-auto flex items-center gap-1.5">
+                <button type="button" class="sc-step-btn sc-minus" aria-label="Decrease score">&minus;</button>
+                <input type="number" inputmode="numeric" min="0" class="sc-score vk-no-spin h-11 text-center rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" style="width:68px" placeholder="0" aria-label="Contender ${i + 1} score" />
+                <button type="button" class="sc-step-btn sc-plus" aria-label="Increase score">+</button>
+              </div>
+            </div>
+          </div>`).join('');
+      }
+
+      function buildPresets() {
+        presetsEl.innerHTML = PRESETS.map((p) =>
+          `<button type="button" class="sc-chip" data-preset="${vkEscapeHtml(p.id)}">${vkEscapeHtml(p.label)}</button>`
+        ).join('');
+        presetsEl.parentElement.classList.toggle('sc-hide', !PRESETS.length);
+      }
+
+      function applyPreset(p) {
+        S.lanes.count = clamp(parseInt(p.count, 10) || 2, 1, 3);
+        S.lanes.target = p.target ? String(p.target) : '';
+        S.lanes.total = p.total ? String(p.total) : '';
+        S.lanes.items.forEach((it) => { it.score = 0; });
+        if (p.title != null) S.title = p.title;
+        if (p.subtitle != null) S.subtitle = p.subtitle;
+        syncAll();
+        redraw();
+      }
+
+      // ---- Bindings: template, status, theme, aspect ----
+      tplBtns.forEach((b) => b.addEventListener('click', () => {
+        S.template = b.getAttribute('data-template');
+        syncPanels();
+        redraw();
+      }));
+      statusBtns.forEach((b) => b.addEventListener('click', () => {
+        S.status = b.getAttribute('data-status');
+        setActive(statusBtns, (x) => x === b);
+        redraw();
+      }));
+      themeBtns.forEach((b) => b.addEventListener('click', () => {
+        S.theme = b.getAttribute('data-theme');
+        setActive(themeBtns, (x) => x === b);
+        renderSwatches();
+        redraw();
+      }));
+      aspectBtns.forEach((b) => b.addEventListener('click', () => {
+        S.aspect = b.getAttribute('data-aspect');
+        setActive(aspectBtns, (x) => x === b);
+        redraw();
+      }));
+      countBtns.forEach((b) => b.addEventListener('click', () => {
+        S.lanes.count = parseInt(b.getAttribute('data-count'), 10);
+        setActive(countBtns, (x) => x === b);
+        syncLaneEditors();
+        redraw();
+      }));
+      styleBtns.forEach((b) => b.addEventListener('click', () => {
+        S.lanes.style = b.getAttribute('data-style');
+        setActive(styleBtns, (x) => x === b);
+        redraw();
+      }));
+      backdropBtns.forEach((b) => b.addEventListener('click', () => {
+        S.stat.backdrop = b.getAttribute('data-backdrop');
+        setActive(backdropBtns, (x) => x === b);
+        redraw();
+      }));
+
+      stampEl.addEventListener('change', () => { S.stamp = stampEl.checked; redraw(); });
+      customEl.addEventListener('input', () => {
+        S.accentCustom = customEl.value;
+        renderSwatches();
+        redraw();
       });
 
-      [titleEl, sourceEl, regEl, accEl, marginEl, cancelEl].forEach((el) => {
-        el.addEventListener('input', redraw);
+      const textBind = [
+        [titleEl, (v) => { S.title = v; }],
+        [subtitleEl, (v) => { S.subtitle = v; }],
+        [sourceEl, (v) => { S.source = v; }],
+        [targetEl, (v) => { S.lanes.target = v; }],
+        [totalEl, (v) => { S.lanes.total = v; }],
+        [statValEl, (v) => { S.stat.value = v; }],
+        [statLabelEl, (v) => { S.stat.label = v; }],
+        [wPartEl, (v) => { S.waffle.part = v; updateWaffleReadout(); }],
+        [wTotalEl, (v) => { S.waffle.total = v; updateWaffleReadout(); }],
+        [wLabelEl, (v) => { S.waffle.label = v; }]
+      ];
+      textBind.forEach(([el, fn]) => el.addEventListener('input', () => { fn(el.value); redraw(); }));
+
+      presetsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-preset]');
+        if (!btn) return;
+        const p = PRESETS.find((x) => x.id === btn.getAttribute('data-preset'));
+        if (p) applyPreset(p);
       });
 
-      downloadBtn.addEventListener('click', () => {
-        canvas.toBlob((blob) => {
-          if (!blob) return;
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `snap-chart-${Date.now()}.png`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(url), 2000);
-          vkToast('Chart downloaded');
-        }, 'image/png');
+      // ---- Contender editors (delegated) ----
+      function cardOf(el) {
+        const card = el.closest('.sc-lane-card');
+        return card ? { card, it: S.lanes.items[parseInt(card.getAttribute('data-i'), 10)] } : null;
+      }
+      editors.addEventListener('input', (e) => {
+        const ref = cardOf(e.target);
+        if (!ref) return;
+        if (e.target.classList.contains('sc-name')) ref.it.name = e.target.value;
+        else if (e.target.classList.contains('sc-score')) ref.it.score = Math.max(0, num(e.target.value));
+        else if (e.target.classList.contains('sc-color')) ref.it.color = e.target.value;
+        else return;
+        redraw();
+      });
+      editors.addEventListener('change', (e) => {
+        const ref = cardOf(e.target);
+        if (!ref) return;
+        if (e.target.classList.contains('sc-party')) {
+          ref.it.party = e.target.value;
+          ref.card.querySelector('.sc-color').classList.toggle('sc-hide', ref.it.party !== 'CUSTOM');
+          redraw();
+        } else if (e.target.classList.contains('sc-file')) {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const url = URL.createObjectURL(f);
+          const img = new Image();
+          img.onload = () => {
+            if (ref.it.portraitUrl) URL.revokeObjectURL(ref.it.portraitUrl);
+            ref.it.portrait = img;
+            ref.it.portraitUrl = url;
+            syncLaneEditors();
+            redraw();
+          };
+          img.onerror = () => { URL.revokeObjectURL(url); vkToast('Could not load that image'); };
+          img.src = url;
+          e.target.value = '';
+        }
+      });
+      editors.addEventListener('click', (e) => {
+        const ref = cardOf(e.target);
+        if (!ref) return;
+        const t = e.target;
+        if (t.closest('.sc-minus')) {
+          ref.it.score = Math.max(0, Math.round(ref.it.score) - 1);
+        } else if (t.closest('.sc-plus')) {
+          ref.it.score = Math.round(ref.it.score) + 1;
+        } else if (t.closest('.sc-portrait-btn')) {
+          ref.card.querySelector('.sc-file').click();
+          return;
+        } else if (t.closest('.sc-portrait-clear')) {
+          if (ref.it.portraitUrl) URL.revokeObjectURL(ref.it.portraitUrl);
+          ref.it.portrait = null;
+          ref.it.portraitUrl = '';
+        } else {
+          return;
+        }
+        syncLaneEditors();
+        redraw();
       });
 
+      // ---------------------------------------------------------------
+      // EXPORT (timestamp refreshes to the moment of Download / Copy)
+      // ---------------------------------------------------------------
+      function exportBlob() {
+        return ensureFonts().then(() => {
+          draw(new Date());
+          return new Promise((resolve, reject) => {
+            canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png');
+          });
+        });
+      }
+      function saveBlob(blob) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `snap-chart-${S.template}-${Date.now()}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      }
+
+      $('chart-download-btn').addEventListener('click', () => {
+        exportBlob().then((blob) => {
+          saveBlob(blob);
+          vkToast('Downloaded');
+        }).catch(() => vkToast('Could not export image'));
+      });
+
+      $('chart-copy-btn').addEventListener('click', async () => {
+        // The promise is handed to ClipboardItem synchronously so iOS Safari keeps the user gesture.
+        const pending = exportBlob();
+        if (navigator.clipboard && window.ClipboardItem) {
+          try {
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': pending })]);
+            vkToast('Copied!');
+            return;
+          } catch (err) { /* fall through to download */ }
+        }
+        try {
+          const blob = await pending;
+          saveBlob(blob);
+          vkToast('Copy unsupported — downloaded instead');
+        } catch (err) {
+          vkToast('Could not export image');
+        }
+      });
+
+      // ---------------------------------------------------------------
+      // INIT
+      // ---------------------------------------------------------------
+      buildLaneEditors();
+      buildPresets();
+      customEl.value = ((ACCENTS.dark || [])[0] || {}).hex || '#F3D28B';
+      // Live-looking demo on open: 21 and 14 of 37, target 25
+      if (PRESETS[0]) applyPreset(PRESETS[0]);
+      S.lanes.items[0].score = 21;
+      S.lanes.items[1].score = 14;
+      syncAll();
       redraw();
+
+      const drawerEl = $('drawer-chart');
       document.addEventListener('vk:drawer-open', (e) => {
         if (e.detail && e.detail.id === 'drawer-chart') redraw();
       });
+      // Keep the preview timestamp current while the drawer is open
+      setInterval(() => {
+        if (S.stamp && drawerEl && drawerEl.classList.contains('vk-open')) redraw();
+      }, 30000);
     })();
 
     // -----------------------------------------------------------------
@@ -2348,81 +3813,120 @@
     (function () {
       const canvas = document.getElementById('qc-canvas');
       if (!canvas) return;
-      const ctx = canvas.getContext('2d');
+      let ctx = canvas.getContext('2d');
 
       const quoteEl = document.getElementById('qc-quote');
       const sourceEl = document.getElementById('qc-source');
       const footerEl = document.getElementById('qc-footer');
       const themeEl = document.getElementById('qc-theme');
+      const markerEl = document.getElementById('qc-marker');
       const paletteGrid = document.getElementById('qc-palette-grid');
-      const paletteShuffleBtn = document.getElementById('qc-palette-shuffle');
+      const gradBtns = document.querySelectorAll('.qc-grad-btn');
       const aspectBtns = document.querySelectorAll('.qc-aspect-btn');
-      const marksBtns = document.querySelectorAll('.qc-marks-btn');
       const shuffleBtn = document.getElementById('qc-shuffle-btn');
-      const saveLookBtn = document.getElementById('qc-save-look-btn');
+      const saveBtn = document.getElementById('qc-save-card-btn');
       const copyBtn = document.getElementById('qc-copy-btn');
       const downloadBtn = document.getElementById('qc-download-btn');
-      const savedWrap = document.getElementById('qc-saved-looks-wrap');
-      const savedStrip = document.getElementById('qc-saved-looks');
+      const savedWrap = document.getElementById('qc-saved-cards-wrap');
+      const savedStrip = document.getElementById('qc-saved-cards');
       const downloadAllBtn = document.getElementById('qc-download-all-btn');
 
       // ---------------------------------------------------------------
-      // PALETTES
+      // PALETTES (bg, grad = gradient end stop, ink = text, accent)
       // ---------------------------------------------------------------
       const PALETTES = [
-        { id: 'alabaster', label: 'Alabaster & Charcoal', bg: '#F7F5F0', text: '#1C1C1C', accent: '#8C8275' },
-        { id: 'sage', label: 'Sage Mist & Forest', bg: '#E3EAE2', text: '#1B362D', accent: '#C46D5E' },
-        { id: 'blush', label: 'Blush Clay & Burgundy', bg: '#F3E2DF', text: '#4A1525', accent: '#B88A44' },
-        { id: 'cobalt', label: 'Cobalt Electric & Cream', bg: '#FAF6EE', text: '#173F9C', accent: '#F25C3B' },
-        { id: 'obsidian', label: 'Obsidian & Acid Lime', bg: '#121316', text: '#D4F238', accent: '#9CA3AF' },
-        { id: 'lavender', label: 'Lavender Dusk & Plum', bg: '#EAE4F2', text: '#2B193D', accent: '#7C6BA8' },
-        { id: 'asorock', label: 'Aso Rock Sunset', gradient: ['#0B3D2E', '#C88A2E'], text: '#FAF6EE', accent: '#F3D28B' },
-        { id: 'midnight', label: 'Midnight Ballot', gradient: ['#0F172A', '#1E3A8A'], text: '#F8FAFC', accent: '#FB7185' },
+        { id: 'urgent', label: 'Urgent', bg: '#7F1D1D', grad: '#450A0A', ink: '#FAF6F0', accent: '#F59E0B' },
+        { id: 'midnight', label: 'Midnight', bg: '#0F172A', grad: '#1E3A8A', ink: '#F8FAFC', accent: '#60A5FA' },
+        { id: 'mono', label: 'Mono', bg: '#111214', grad: '#27272A', ink: '#F8FAFC', accent: '#D4D4D8' },
+        { id: 'cool', label: 'Cool', bg: '#E0F2FE', grad: '#BAE6FD', ink: '#0C2A44', accent: '#0369A1' },
+        { id: 'delta', label: 'Delta', bg: '#0B3D2E', grad: '#06241B', ink: '#FAF6EE', accent: '#C88A2E' },
+        { id: 'natural', label: 'Natural', bg: '#F7F5F0', grad: '#EAE5DB', ink: '#1C1C1C', accent: '#0B3D2E', gradMix: 0.6 },
       ];
+      const PAL = {};
+      PALETTES.forEach((p) => { PAL[p.id] = p; });
 
-      function randomPalette() {
-        const bgs = ['#FDF6EC', '#EFF6F5', '#F5EEF8', '#FFF1E6', '#0D0D0D', '#141414'];
-        const bg = bgs[Math.floor(Math.random() * bgs.length)];
-        const isDark = bg === '#0D0D0D' || bg === '#141414';
-        const text = isDark ? '#F5F5F0' : '#161616';
-        const accentHues = ['#C46D5E', '#7C6BA8', '#F25C3B', '#B88A44', '#1E3A8A', '#D4F238'];
-        const accent = accentHues[Math.floor(Math.random() * accentHues.length)];
-        return { id: 'mix', label: 'Mix It Up', bg, text, accent };
+      function mixHex(a, b, t) {
+        const pa = parseInt(a.slice(1), 16);
+        const pb = parseInt(b.slice(1), 16);
+        const ch = (s) => Math.round(((pa >> s) & 255) * (1 - t) + ((pb >> s) & 255) * t);
+        return '#' + [16, 8, 0].map((s) => ch(s).toString(16).padStart(2, '0')).join('');
+      }
+      function gradStop(p) {
+        return p.gradMix ? mixHex(p.bg, p.grad, p.gradMix) : p.grad;
+      }
+      function inkOn(hex) {
+        const n = parseInt(hex.slice(1), 16);
+        const lum = 0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
+        return lum > 150 ? '#0F172A' : '#FFFFFF';
       }
 
       // ---------------------------------------------------------------
-      // THEMES — font pairing + default styling cues
+      // THEMES
       // ---------------------------------------------------------------
       const THEMES = {
-        editorial: { quoteFont: 'Newsreader', authorFont: 'Inter', align: 'left', uppercaseAuthor: false },
-        bold: { quoteFont: 'Syne', authorFont: 'Space Grotesk', align: 'left', uppercaseAuthor: true },
-        glossy: { quoteFont: 'Playfair Display', authorFont: 'Montserrat', align: 'center', uppercaseAuthor: true },
-        literary: { quoteFont: 'Cormorant Garamond', authorFont: 'Libre Baskerville', align: 'center', uppercaseAuthor: false },
-        minimal: { quoteFont: 'Space Grotesk', authorFont: 'Inter', align: 'left', uppercaseAuthor: false },
-        vintage: { quoteFont: 'Libre Baskerville', authorFont: 'Oswald', align: 'center', uppercaseAuthor: true },
+        impact: {
+          lead: 'Oswald', leadWeight: 700, leadFallback: 'sans-serif', leadTrack: -0.01, lh: 1.14,
+          attr: 'Space Grotesk', attrWeight: 700, attrTrack: 0.18, mark: 'blocks',
+        },
+        classic: {
+          lead: 'Playfair Display', leadWeight: 700, leadFallback: 'serif', leadTrack: 0, lh: 1.22,
+          attr: 'Inter', attrWeight: 600, attrTrack: 0.16, mark: 'curl',
+        },
+        modern: {
+          lead: 'Space Grotesk', leadWeight: 500, leadFallback: 'sans-serif', leadTrack: -0.005, lh: 1.2,
+          attr: 'Montserrat', attrWeight: 700, attrTrack: 0.16, mark: 'slash',
+        },
       };
+      // Impact: alternate sentence case and ALL CAPS across the 6 layouts
+      const IMPACT_CAPS = [false, true, false, true, false, true];
+      const LAYOUT_COUNT = 6;
+      const MARKERS = ['quote-large', 'quote-medium', 'quote-small', 'tag-breaking', 'tag-result', 'tag-update', 'off'];
+      const RATIOS = ['4:5', '1:1', '9:16'];
 
-      const LAYOUTS = ['asymmetric', 'classic', 'fullbleed', 'broadsheet', 'framed'];
+      const FONT_LOADS = [
+        '700 60px "Oswald"', '700 60px "Space Grotesk"', '500 60px "Space Grotesk"',
+        '700 60px "Playfair Display"', '600 60px "Inter"', '700 60px "Montserrat"',
+      ];
+
+      const SAVED_KEY = 'vk_quote_saved_cards';
+      const MAX_SAVED = 12;
+      try { localStorage.removeItem('vk_quote_saved_looks'); } catch (e) { /* ignore */ }
 
       // ---------------------------------------------------------------
       // STATE
       // ---------------------------------------------------------------
       const state = {
-        aspect: '4:5',
-        theme: 'editorial',
-        palette: PALETTES[0],
-        marks: 'large',
-        layout: 'classic',
+        ratio: '4:5',
+        theme: 'impact',
+        palette: 'delta',
+        gradient: false,
+        marker: 'quote-large',
+        layoutIndex: 0,
       };
 
-      const SAVED_KEY = 'vk_quote_saved_looks';
-
-      function dims() {
-        if (state.aspect === '1:1') return { w: 1080, h: 1080 };
-        if (state.aspect === '9:16') return { w: 1080, h: 1920 };
+      function dimsFor(ratio) {
+        if (ratio === '1:1') return { w: 1080, h: 1080 };
+        if (ratio === '9:16') return { w: 1080, h: 1920 };
         return { w: 1080, h: 1350 };
       }
 
+      function currentRecipe() {
+        return {
+          text: quoteEl.value,
+          source: sourceEl.value,
+          footer: footerEl.value,
+          theme: state.theme,
+          palette: state.palette,
+          gradient: state.gradient,
+          marker: state.marker,
+          ratio: state.ratio,
+          layoutIndex: state.layoutIndex,
+        };
+      }
+
+      // ---------------------------------------------------------------
+      // PALETTE GRID (split swatches, labels beneath)
+      // ---------------------------------------------------------------
       function buildPaletteGrid() {
         paletteGrid.innerHTML = '';
         PALETTES.forEach((p) => {
@@ -2430,89 +3934,122 @@
           btn.type = 'button';
           btn.className = 'vk-swatch-btn';
           btn.setAttribute('data-id', p.id);
-          const bgStyle = p.gradient
-            ? `linear-gradient(135deg, ${p.gradient[0]}, ${p.gradient[1]})`
-            : p.bg;
-          btn.style.background = bgStyle;
-          btn.innerHTML = `<span class="vk-swatch-label">${vkEscapeHtml(p.label)}</span>`;
+          btn.setAttribute('aria-label', p.label + ' palette');
+          const chip = document.createElement('span');
+          chip.className = 'vk-swatch-chip';
+          const mid = state.gradient ? gradStop(p) : p.bg;
+          chip.style.background = `linear-gradient(135deg, ${p.bg} 0%, ${mid} 58%, ${p.accent} 58%, ${p.accent} 100%)`;
+          const dot = document.createElement('span');
+          dot.className = 'vk-swatch-dot';
+          dot.style.background = p.ink;
+          chip.appendChild(dot);
+          const label = document.createElement('span');
+          label.className = 'vk-swatch-label';
+          label.textContent = p.label;
+          btn.appendChild(chip);
+          btn.appendChild(label);
           btn.addEventListener('click', () => {
-            state.palette = p;
+            state.palette = p.id;
             highlightPalette();
             redraw();
           });
           paletteGrid.appendChild(btn);
         });
+        highlightPalette();
       }
 
       function highlightPalette() {
         paletteGrid.querySelectorAll('.vk-swatch-btn').forEach((btn) => {
-          btn.classList.toggle('active', btn.getAttribute('data-id') === state.palette.id);
+          const on = btn.getAttribute('data-id') === state.palette;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
       }
 
       // ---------------------------------------------------------------
-      // TEXTURES (procedural, Canvas-only)
+      // QUOTE MARK GEOMETRY (vector, exact bounding boxes)
       // ---------------------------------------------------------------
-      function drawTexture(W, H, theme) {
-        ctx.save();
-        if (theme === 'vintage') {
-          // paper grain
-          ctx.globalAlpha = 0.05;
-          for (let i = 0; i < 2600; i++) {
-            const x = Math.random() * W;
-            const y = Math.random() * H;
-            ctx.fillStyle = Math.random() > 0.5 ? '#000' : '#fff';
-            ctx.fillRect(x, y, 1.4, 1.4);
-          }
-        } else if (theme === 'glossy') {
-          // halftone dots bottom corner
-          ctx.globalAlpha = 0.07;
-          const spacing = 18;
-          for (let y = H * 0.7; y < H; y += spacing) {
-            for (let x = 0; x < W; x += spacing) {
-              ctx.beginPath();
-              ctx.fillStyle = state.palette.text || '#000';
-              ctx.arc(x, y, 3, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
-        } else if (theme === 'literary' || theme === 'editorial') {
-          // linen weave (very subtle)
-          ctx.globalAlpha = 0.035;
-          ctx.strokeStyle = state.palette.text || '#000';
-          ctx.lineWidth = 1;
-          for (let x = -H; x < W; x += 6) {
-            ctx.beginPath();
-            ctx.moveTo(x, 0);
-            ctx.lineTo(x + H, H);
-            ctx.stroke();
-          }
-        } else if (theme === 'minimal' || theme === 'bold') {
-          // no texture — keep flat & clean
+      // Quote-mark artwork from icons/icon-quote-{impact,classic,modern}.svg.
+      // Keys match THEMES[].mark: blocks = Impact, curl = Classic, slash = Modern.
+      // Each entry keeps the SVG viewBox [minX, minY, w, h] and its path data.
+      const QM = {
+        blocks: {
+          vb: [8, 20, 84, 59],
+          rule: 'nonzero',
+          paths: [new Path2D('M38.86,22.34H17c-3.87,0-7,3.13-7,7v21.87c0,3.86,3.13,6.99,6.99,6.99h13.33c0.31,2.2,0.57,6.09-0.76,10.63c-0.72,2.46-1.73,4.53-2.77,6.2c-0.88,1.42,0.6,3.14,2.13,2.48c3.38-1.46,5.66-3.23,6.94-4.36c7.95-7.01,9.36-17.21,9.8-20.35c0.09-0.68,0.15-1.24,0.19-1.6V29.33C45.85,25.47,42.72,22.34,38.86,22.34z'),
+                 new Path2D('M83,22.34H61.15c-3.87,0-7,3.13-7,7v21.87c0,3.86,3.13,6.99,6.99,6.99h13.33c0.31,2.2,0.57,6.09-0.76,10.63c-0.72,2.46-1.73,4.53-2.77,6.2c-0.88,1.42,0.6,3.14,2.13,2.48c3.38-1.46,5.66-3.23,6.94-4.36c7.95-7.01,9.36-17.21,9.8-20.35c0.09-0.68,0.15-1.24,0.19-1.6V29.34C90,25.47,86.87,22.34,83,22.34z')]
+        },
+        curl: {
+          vb: [488, 688, 1025, 727],
+          rule: 'nonzero',
+          paths: [new Path2D('M734.158,708.475c-60.485,0-117.35,23.554-160.12,66.323c-42.77,42.77-66.324,99.635-66.324,160.12c0,31.1,5.157,60.515,15.329,87.428c10.501,27.784,26.091,52.222,46.337,72.635c43.073,43.428,105.152,66.382,179.523,66.382c0.568,0,1,0.033,1.314,0.073c2.256,6.135-0.094,32.452-27.313,76.305c-28.536,45.974-71.639,90.162-118.256,121.232c-7.334,4.889-10.604,14.002-8.05,22.438c2.553,8.436,10.328,14.205,19.142,14.205c38.52,0,124.233-26.035,202.487-97.761c64.951-59.532,142.375-168.265,142.375-348.19c0-68.013-23.462-129.82-66.063-174.037C852.816,732.323,795.858,708.475,734.158,708.475z'),
+                 new Path2D('M1426.223,775.627c-41.722-43.304-98.679-67.152-160.38-67.152c-60.485,0-117.351,23.554-160.12,66.323c-42.77,42.77-66.324,99.635-66.324,160.12c0,31.1,5.157,60.515,15.329,87.428c10.501,27.784,26.091,52.222,46.337,72.635c43.073,43.428,105.152,66.382,179.524,66.382c0.568,0,1,0.033,1.313,0.073c2.256,6.135-0.094,32.452-27.313,76.305c-28.536,45.975-71.639,90.162-118.256,121.232c-7.334,4.889-10.604,14.002-8.05,22.438s10.329,14.205,19.142,14.205c38.52,0,124.233-26.035,202.487-97.761c64.951-59.532,142.375-168.265,142.375-348.19C1492.286,881.651,1468.824,819.844,1426.223,775.627z')]
+        },
+        slash: {
+          vb: [-1, 17, 102, 67],
+          rule: 'evenodd',
+          paths: [new Path2D('m23.684 18.688c6.2656 0 11.934 2.5391 16.039 6.6445 4.1055 4.1055 6.6445 9.7773 6.6445 16.039 0 5.6445-2.0625 10.812-5.4766 14.785l-16.672 24.172c-0.71875 1.0391-2.1445 1.3008-3.1836 0.58203-1.0391-0.71875-1.3008-2.1445-0.58203-3.1875l10.172-14.75c-2.1875 0.70312-4.5195 1.082-6.9375 1.082-6.2656 0-11.934-2.5391-16.039-6.6445-4.1055-4.1055-6.6445-9.7773-6.6445-16.039 0-6.2656 2.5391-11.934 6.6445-16.039 4.1055-4.1055 9.7773-6.6445 16.039-6.6445zm69.84 37.469-16.672 24.172c-0.71875 1.0391-2.1445 1.3008-3.1875 0.58203-1.0391-0.71875-1.3008-2.1445-0.58203-3.1875l10.172-14.75c-2.1875 0.70312-4.5195 1.082-6.9375 1.082-6.2617 0-11.934-2.5391-16.039-6.6445-4.1055-4.1055-6.6445-9.7773-6.6445-16.039 0-6.2656 2.5391-11.934 6.6445-16.039 4.1055-4.1055 9.7773-6.6445 16.039-6.6445 6.2656 0 11.934 2.5391 16.039 6.6445s6.6445 9.7773 6.6445 16.039c0 5.6445-2.0625 10.812-5.4766 14.785z')]
         }
+      };
+
+      // Mark width derived from each SVG's own aspect ratio.
+      function markWidth(style, h) {
+        const q = QM[style] || QM.slash;
+        return (q.vb[2] / q.vb[3]) * h;
+      }
+
+      // Draws a mark whose bounding box top-left is (x, y) and height h.
+      function drawMark(style, x, y, h) {
+        const q = QM[style] || QM.slash;
+        const s = h / q.vb[3];
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(s, s);
+        ctx.translate(-q.vb[0], -q.vb[1]);
+        q.paths.forEach((p) => ctx.fill(p, q.rule));
         ctx.restore();
       }
 
-      // ---------------------------------------------------------------
-      // FONT HELPERS
-      // ---------------------------------------------------------------
-      function quoteFontFamily() {
-        return THEMES[state.theme].quoteFont;
-      }
-      function authorFontFamily() {
-        return THEMES[state.theme].authorFont;
+      function pillPath(x, y, w, h) {
+        const r = h / 2;
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arc(x + w - r, y + r, r, -Math.PI / 2, Math.PI / 2);
+        ctx.arc(x + r, y + r, r, Math.PI / 2, Math.PI * 1.5);
+        ctx.closePath();
       }
 
-      function wrapLines(context, text, maxWidth) {
-        const paragraphs = String(text).split('\n');
+      // ---------------------------------------------------------------
+      // TEXT HELPERS
+      // ---------------------------------------------------------------
+      function setTrack(px) {
+        if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px';
+      }
+      function trackedWidth(str, tr) {
+        const chars = Array.from(str);
+        let w = 0;
+        chars.forEach((ch) => { w += ctx.measureText(ch).width + tr; });
+        return Math.max(0, w - tr);
+      }
+      function drawTracked(str, x, y, tr, align) {
+        const w = trackedWidth(str, tr);
+        let cx = align === 'center' ? x - w / 2 : (align === 'right' ? x - w : x);
+        ctx.textAlign = 'left';
+        Array.from(str).forEach((ch) => {
+          ctx.fillText(ch, cx, y);
+          cx += ctx.measureText(ch).width + tr;
+        });
+      }
+      function wrapText(measure, text, maxW, indent) {
         const lines = [];
-        paragraphs.forEach((para) => {
+        String(text).split('\n').forEach((para) => {
           const words = para.split(/\s+/).filter(Boolean);
-          if (words.length === 0) { lines.push(''); return; }
+          if (!words.length) { lines.push(''); return; }
           let line = '';
           words.forEach((word) => {
-            const test = line ? `${line} ${word}` : word;
-            if (context.measureText(test).width > maxWidth && line) {
+            const test = line ? line + ' ' + word : word;
+            const limit = lines.length === 0 ? maxW - (indent || 0) : maxW;
+            if (line && measure(test) > limit) {
               lines.push(line);
               line = word;
             } else {
@@ -2524,264 +4061,383 @@
         return lines;
       }
 
-      // ---------------------------------------------------------------
-      // MAIN DRAW
-      // ---------------------------------------------------------------
-      function draw() {
-        const { w: W, h: H } = dims();
-        if (canvas.width !== W || canvas.height !== H) {
-          canvas.width = W;
-          canvas.height = H;
-        }
-        ctx.clearRect(0, 0, W, H);
+      function parseMarker(v) {
+        if (v === 'quote-large') return { kind: 'large', mul: 4.2 };
+        if (v === 'quote-medium') return { kind: 'medium', mul: 2.4 };
+        if (v === 'quote-small') return { kind: 'small', mul: 1.2 };
+        if (typeof v === 'string' && v.indexOf('tag-') === 0) return { kind: 'tag', text: v.slice(4).toUpperCase() };
+        return { kind: 'off' };
+      }
 
-        const theme = THEMES[state.theme];
-        const align = theme.align;
-        const pal = state.palette;
-        const isFullbleed = state.layout === 'fullbleed';
-        const isFramed = state.layout === 'framed';
-        const isBroadsheet = state.layout === 'broadsheet';
-        const isAsymmetric = state.layout === 'asymmetric';
+      // ---------------------------------------------------------------
+      // LAYOUT CONFIG — 6 structural archetypes
+      //  0 Double Keyline Frame   1 Left Accent Bar   2 Attribution Rule
+      //  3 Corner Brackets        4 Short Accent Bar  5 Centered Poster
+      // ---------------------------------------------------------------
+      function layoutCfg(L, W, H, m) {
+        const c = { l: m, r: W - m, t: m, b: H - m, align: 'left', pin: false, start: 0.066, lhMul: 1, padV: 0, wrap: 1 };
+        if (L === 0) {
+          const o = m * 1.5;
+          Object.assign(c, { l: o, r: W - o, t: o, b: H - o, align: 'center' });
+        } else if (L === 1) {
+          c.barW = Math.max(6, Math.round(W * 0.0074));
+          c.l = m + c.barW + W * 0.035;
+        } else if (L === 2) {
+          // Attribution always sits directly under the quote; a short rule separates them.
+        } else if (L === 3) {
+          const o = m * 1.9;
+          Object.assign(c, { l: o, r: W - o, t: o, b: H - o, align: 'center', start: 0.06 });
+        } else if (L === 4) {
+          c.t = m * 1.3;
+          c.b = H - m * 1.3;
+          c.padV = W * 0.04;
+        } else {
+          Object.assign(c, { align: 'center', start: 0.098, lhMul: 0.93, wrap: 0.96 });
+        }
+        return c;
+      }
+
+      // ---------------------------------------------------------------
+      // MAIN RENDER (any canvas, any scale) — recipe in, pixels out
+      // ---------------------------------------------------------------
+      function renderCard(cv, rec, scale) {
+        const { w: W, h: H } = dimsFor(rec.ratio);
+        cv.width = Math.round(W * scale);
+        cv.height = Math.round(H * scale);
+        ctx = cv.getContext('2d');
+        ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+        ctx.textBaseline = 'alphabetic';
+        setTrack(0);
+
+        const th = THEMES[rec.theme] || THEMES.impact;
+        const pal = PAL[rec.palette] || PALETTES[0];
+        const L = ((rec.layoutIndex % LAYOUT_COUNT) + LAYOUT_COUNT) % LAYOUT_COUNT;
+        const caps = th === THEMES.impact && IMPACT_CAPS[L];
+        const marker = parseMarker(rec.marker);
 
         // --- Background ---
-        if (pal.gradient) {
-          const grad = ctx.createLinearGradient(0, 0, W, H);
-          grad.addColorStop(0, pal.gradient[0]);
-          grad.addColorStop(1, pal.gradient[1]);
-          ctx.fillStyle = grad;
+        if (rec.gradient) {
+          const g = ctx.createLinearGradient(0, 0, W, H);
+          g.addColorStop(0, pal.bg);
+          g.addColorStop(1, gradStop(pal));
+          ctx.fillStyle = g;
         } else {
           ctx.fillStyle = pal.bg;
         }
         ctx.fillRect(0, 0, W, H);
 
-        drawTexture(W, H, state.theme);
+        const m = W * 0.08;
+        const fSize = Math.round(W * 0.022);
+        const quoteText = caps ? String(rec.text || '').toUpperCase() : String(rec.text || '');
+        const authorText = String(rec.source || '').trim().toUpperCase();
+        const footerText = String(rec.footer || '').trim();
 
-        // --- Full-bleed accent block (bold theme / layout) ---
-        if (isFullbleed) {
-          ctx.fillStyle = pal.accent;
-          ctx.globalAlpha = 0.14;
-          ctx.fillRect(0, H * 0.08, W, H * 0.1);
-          ctx.globalAlpha = 1;
-        }
+        const c = layoutCfg(L, W, H, m);
+        c.origB = c.b;
+        if (footerText) c.b -= fSize * 2.4;
+        const maxW = (c.r - c.l) * c.wrap;
+        const center = c.align === 'center';
+        const ax = center ? (c.l + c.r) / 2 : c.l;
 
-        const margin = Math.round(W * 0.09);
-        let innerLeft = margin;
-        let innerRight = W - margin;
-        let innerTop = margin;
-        let innerBottom = H - margin;
+        const leadFont = (q) => `${th.leadWeight} ${q}px '${th.lead}', ${th.leadFallback}`;
+        const attrFont = (s) => `${th.attrWeight} ${s}px '${th.attr}', sans-serif`;
 
-        // --- Framed layout: double border ---
-        if (isFramed) {
-          ctx.strokeStyle = pal.text;
-          ctx.globalAlpha = 0.9;
-          ctx.lineWidth = 3;
-          ctx.strokeRect(margin * 0.45, margin * 0.45, W - margin * 0.9, H - margin * 0.9);
-          ctx.lineWidth = 1;
-          ctx.strokeRect(margin * 0.6, margin * 0.6, W - margin * 1.2, H - margin * 1.2);
-          ctx.globalAlpha = 1;
-          innerLeft = margin * 1.15;
-          innerRight = W - margin * 1.15;
-          innerTop = margin * 1.15;
-          innerBottom = H - margin * 1.15;
-        }
+        // --- Measure the text block for lead size q ---
+        function measureBlock(q) {
+          const M = { q };
+          ctx.font = leadFont(q);
+          setTrack(th.leadTrack * q);
+          M.capH = ctx.measureText('H').actualBoundingBoxAscent || q * 0.72;
+          M.lh = q * th.lh * c.lhMul;
+          M.gap = q * 0.62; // space between marker (quote mark or tag) and the text top
 
-        const innerWidth = innerRight - innerLeft;
-        const textAlign = align === 'center' ? 'center' : (align === 'right' ? 'right' : 'left');
-        const anchorX = textAlign === 'center' ? (innerLeft + innerRight) / 2 : (textAlign === 'right' ? innerRight : innerLeft);
-
-        const quoteText = quoteEl.value || '';
-        const authorText = sourceEl.value || '';
-        const footerText = footerEl.value || '';
-
-        // --- Auto-scaling typography ---
-        let quoteSize = Math.round(W * 0.062);
-        const minQuoteSize = Math.round(W * 0.028);
-        const maxWrapWidth = (align === 'center' && theme.uppercaseAuthor) ? innerWidth * 0.88 : innerWidth;
-
-        let quoteLines = [];
-        let authorLines = [];
-        let lineHeight = 0;
-        let authorLineHeight = 0;
-
-        function measureAll(size) {
-          ctx.font = `600 ${size}px '${quoteFontFamily()}', serif`;
-          lineHeight = size * 1.22;
-          quoteLines = wrapLines(ctx, quoteText, maxWrapWidth);
-
-          const aSize = Math.max(16, Math.round(size * 0.34));
-          ctx.font = `${theme.uppercaseAuthor ? '700' : '500'} ${aSize}px '${authorFontFamily()}', sans-serif`;
-          authorLineHeight = aSize * 1.4;
-          const authorDisplay = theme.uppercaseAuthor ? authorText.toUpperCase() : authorText;
-          authorLines = wrapLines(ctx, authorDisplay, maxWrapWidth);
-
-          const marksAllowance = state.marks === 'large' ? size * 4
-            : state.marks === 'medium' ? size * 2.5 : 0;
-
-          const footerAllowance = footerText ? (isFramed ? 90 : 60) : 0;
-          const totalHeight = marksAllowance
-            + quoteLines.length * lineHeight
-            + 28
-            + authorLines.length * authorLineHeight
-            + footerAllowance;
-
-          return totalHeight;
-        }
-
-        let fits = measureAll(quoteSize);
-        let guard = 0;
-        while (fits > (innerBottom - innerTop) && quoteSize > minQuoteSize && guard < 40) {
-          quoteSize -= 2;
-          fits = measureAll(quoteSize);
-          guard++;
-        }
-
-        // --- Vertical placement ---
-        const blockHeight = fits;
-        let cursorY;
-        if (isBroadsheet) {
-          cursorY = innerBottom - blockHeight + (state.marks === 'large' ? quoteSize * 4 : state.marks === 'medium' ? quoteSize * 2.5 : 0);
-        } else {
-          cursorY = innerTop + (innerBottom - innerTop - blockHeight) / 2 + (state.marks !== 'off' ? (state.marks === 'large' ? quoteSize * 4 : quoteSize * 2.5) : 0);
-        }
-        if (cursorY < innerTop + 20) cursorY = innerTop + 20;
-
-        // --- Quote marks (large/medium above block) ---
-        ctx.fillStyle = pal.accent;
-        ctx.textAlign = textAlign;
-        if (state.marks === 'large' || state.marks === 'medium') {
-          const markSize = state.marks === 'large' ? quoteSize * 4 : quoteSize * 2.5;
-          ctx.font = `700 ${markSize}px '${quoteFontFamily()}', serif`;
-          const markY = cursorY - lineHeight * 0.1;
-          ctx.fillText('\u201C', anchorX, markY);
-        }
-
-        // --- Quote text ---
-        ctx.fillStyle = pal.text;
-        ctx.font = `600 ${quoteSize}px '${quoteFontFamily()}', serif`;
-        quoteLines.forEach((line, idx) => {
-          let text = line;
-          if (idx === 0 && state.marks === 'small') {
-            const smallMarkSize = Math.round(quoteSize * 1.5);
-            ctx.save();
-            ctx.font = `700 ${smallMarkSize}px '${quoteFontFamily()}', serif`;
-            ctx.fillStyle = pal.accent;
-            const markStr = '\u201C';
-            const markWidth = ctx.measureText(markStr).width;
-            let markX = anchorX;
-            if (textAlign === 'left') {
-              ctx.textAlign = 'left';
-              ctx.fillText(markStr, innerLeft, cursorY + lineHeight * 0.75);
-              ctx.restore();
-              ctx.font = `600 ${quoteSize}px '${quoteFontFamily()}', serif`;
-              ctx.fillStyle = pal.text;
-              ctx.textAlign = 'left';
-              ctx.fillText(line, innerLeft + markWidth + 6, cursorY + lineHeight * 0.75);
-            } else {
-              ctx.restore();
-              ctx.font = `600 ${quoteSize}px '${quoteFontFamily()}', serif`;
-              ctx.fillStyle = pal.text;
-              ctx.fillText(line, anchorX, cursorY + lineHeight * 0.75);
-            }
-          } else {
-            ctx.fillText(text, anchorX, cursorY + lineHeight * 0.75);
+          M.markH = 0;
+          M.indent = 0;
+          M.topH = 0;
+          if (marker.kind === 'large' || marker.kind === 'medium' || marker.kind === 'small') {
+            M.markH = 0.3 * marker.mul * q;
+            if (marker.kind === 'small') M.indent = markWidth(th.mark, M.markH) + q * 0.18;
+            else M.topH = M.markH + M.gap;
+          } else if (marker.kind === 'tag') {
+            M.pFS = Math.max(22, q * 0.34);
+            setTrack(0);
+            ctx.font = attrFont(M.pFS);
+            M.pPad = M.pFS * 1.1;
+            M.pW = trackedWidth(marker.text, M.pFS * 0.14) + M.pPad * 2;
+            M.pH = M.pFS * 2.6;
+            M.topH = M.pH + M.gap;
+            ctx.font = leadFont(q);
+            setTrack(th.leadTrack * q);
           }
-          cursorY += lineHeight;
-        });
 
-        cursorY += 28;
+          M.lines = wrapText((s) => ctx.measureText(s).width, quoteText, maxW, M.indent);
+          const n = M.lines.length;
+          M.firstBase = M.topH + M.capH;
+          M.lastBase = M.firstBase + (n - 1) * M.lh;
 
-        // --- Author ---
-        const aSize = Math.max(16, Math.round(quoteSize * 0.34));
-        ctx.font = `${theme.uppercaseAuthor ? '700' : '500'} ${aSize}px '${authorFontFamily()}', sans-serif`;
-        ctx.fillStyle = pal.accent;
-        const dash = theme.uppercaseAuthor ? '' : '\u2014 ';
-        authorLines.forEach((line, idx) => {
-          const prefix = idx === 0 ? dash : '';
-          ctx.fillText(prefix + line, anchorX, cursorY + authorLineHeight * 0.75);
-          cursorY += authorLineHeight;
+          // attribution
+          setTrack(0);
+          M.aSize = Math.max(18, Math.round(q * 0.3));
+          M.aTr = M.aSize * th.attrTrack;
+          M.aLH = M.aSize * 1.5;
+          ctx.font = attrFont(M.aSize);
+          M.aLines = authorText ? wrapText((s) => trackedWidth(s, M.aTr), authorText, maxW, 0) : [];
+          const aN = M.aLines.length;
+
+          const attrGap = Math.max(q * (L === 5 ? 0.5 : 0.6), M.aSize * 2.3);
+          M.ruleY = M.lastBase + attrGap * 0.5;
+          if (aN) {
+            M.attrBase1 = M.lastBase + attrGap;
+            M.blockH = M.attrBase1 + (aN - 1) * M.aLH + M.aSize * 0.25;
+          } else {
+            M.blockH = M.lastBase + q * 0.22;
+          }
+          setTrack(0);
+          return M;
+        }
+
+        // --- Fit ---
+        let q = Math.round(W * c.start);
+        const minQ = Math.round(W * 0.03);
+        let M = measureBlock(q);
+        let guard = 0;
+        for (;;) {
+          const avail = c.b - c.t - 2 * c.padV;
+          if (M.blockH <= avail || q <= minQ || guard++ > 120) break;
+          q -= 2;
+          M = measureBlock(q);
+        }
+
+        // --- Placement ---
+        const blockTop = c.t + c.padV + Math.max(0, (c.b - c.t - 2 * c.padV - M.blockH) / 2);
+
+        // --- Decorations ---
+        ctx.save();
+        if (L === 0) {
+          ctx.strokeStyle = pal.accent;
+          ctx.lineWidth = Math.max(1.5, W * 0.0018);
+          const o1 = m * 0.5;
+          const o2 = o1 + W * 0.016;
+          ctx.strokeRect(o1, o1, W - 2 * o1, H - 2 * o1);
+          ctx.strokeRect(o2, o2, W - 2 * o2, H - 2 * o2);
+        } else if (L === 1) {
+          ctx.fillStyle = pal.accent;
+          ctx.fillRect(m, blockTop, c.barW, M.blockH);
+        } else if (L === 2) {
+          if (M.aLines.length) {
+            ctx.fillStyle = pal.accent;
+            ctx.fillRect(c.l, blockTop + M.ruleY, W * 0.1, Math.max(3, W * 0.0028));
+          }
+        } else if (L === 3) {
+          const i = m * 0.9;
+          const arm = W * 0.11;
+          ctx.strokeStyle = pal.accent;
+          ctx.lineWidth = Math.max(4, W * 0.006);
+          ctx.lineCap = 'butt';
+          ctx.lineJoin = 'miter';
+          ctx.beginPath();
+          ctx.moveTo(i + arm, i);
+          ctx.lineTo(i, i);
+          ctx.lineTo(i, i + arm);
+          ctx.moveTo(W - i - arm, H - i);
+          ctx.lineTo(W - i, H - i);
+          ctx.lineTo(W - i, H - i - arm);
+          ctx.stroke();
+        } else if (L === 4) {
+          ctx.fillStyle = pal.accent;
+          ctx.fillRect(c.l, blockTop - W * 0.035, W * 0.08, Math.max(5, W * 0.0056));
+        }
+        ctx.restore();
+
+        // --- Marker above the text block ---
+        if (marker.kind === 'large' || marker.kind === 'medium') {
+          const mw = markWidth(th.mark, M.markH);
+          ctx.fillStyle = pal.accent;
+          drawMark(th.mark, center ? ax - mw / 2 : ax, blockTop, M.markH);
+        } else if (marker.kind === 'tag') {
+          const px = center ? ax - M.pW / 2 : ax;
+          ctx.fillStyle = pal.accent;
+          pillPath(px, blockTop, M.pW, M.pH);
+          ctx.fill();
+          ctx.fillStyle = inkOn(pal.accent);
+          ctx.font = attrFont(M.pFS);
+          setTrack(0);
+          drawTracked(marker.text, px + M.pPad, blockTop + M.pH / 2 + M.pFS * 0.36, M.pFS * 0.14, 'left');
+        }
+
+        // --- Quote lines ---
+        ctx.font = leadFont(M.q);
+        setTrack(th.leadTrack * M.q);
+        ctx.fillStyle = pal.ink;
+        M.lines.forEach((line, idx) => {
+          const base = blockTop + M.firstBase + idx * M.lh;
+          if (idx === 0 && marker.kind === 'small') {
+            const total = M.indent + ctx.measureText(line).width;
+            const sx = center ? ax - total / 2 : ax;
+            ctx.fillStyle = pal.accent;
+            drawMark(th.mark, sx, base - M.capH, M.markH);
+            ctx.fillStyle = pal.ink;
+            ctx.textAlign = 'left';
+            ctx.fillText(line, sx + M.indent, base);
+          } else {
+            ctx.textAlign = center ? 'center' : 'left';
+            ctx.fillText(line, ax, base);
+          }
         });
+        setTrack(0);
+
+        // --- Attribution ---
+        if (M.aLines.length) {
+          ctx.font = attrFont(M.aSize);
+          ctx.fillStyle = pal.accent;
+          const first = blockTop + M.attrBase1;
+          M.aLines.forEach((line, idx) => {
+            drawTracked(line, ax, first + idx * M.aLH, M.aTr, center ? 'center' : 'left');
+          });
+        }
 
         // --- Footer ---
         if (footerText) {
-          ctx.font = `600 ${Math.round(W * 0.022)}px 'Inter', sans-serif`;
-          ctx.fillStyle = pal.text;
+          ctx.font = `600 ${fSize}px 'Inter', sans-serif`;
+          ctx.fillStyle = pal.ink;
           ctx.globalAlpha = 0.65;
-          ctx.textAlign = textAlign;
-          const footerY = innerBottom - (isFramed ? 34 : 10);
-          ctx.fillText(footerText, anchorX, footerY);
+          ctx.textAlign = center ? 'center' : 'left';
+          ctx.fillText(footerText, ax, c.origB);
           ctx.globalAlpha = 1;
         }
       }
 
+      // ---------------------------------------------------------------
+      // FONT-GATED REDRAW
+      // ---------------------------------------------------------------
+      function ensureFonts() {
+        const ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+        return ready
+          .then(() => Promise.all(FONT_LOADS.map((f) => document.fonts.load(f).catch(() => null))))
+          .catch(() => null);
+      }
+
+      let drawToken = 0;
       function redraw() {
-        if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(() => {
-            // Explicit font status checks before measuring/rasterizing
-            const families = ['Newsreader', 'Playfair Display', 'Syne', 'Oswald', 'Space Grotesk', 'Cormorant Garamond', 'Montserrat', 'Libre Baskerville', 'Inter'];
-            Promise.all(families.map((f) => document.fonts.load(`700 60px "${f}"`).catch(() => null)))
-              .then(draw)
-              .catch(draw);
-          }).catch(draw);
-        } else {
-          draw();
-        }
+        const tok = ++drawToken;
+        ensureFonts().then(() => {
+          if (tok !== drawToken) return;
+          renderCard(canvas, currentRecipe(), 1);
+        });
       }
 
       // ---------------------------------------------------------------
-      // SAVED LOOKS
+      // SAVED CARDS — lightweight JSON recipes in localStorage
       // ---------------------------------------------------------------
-      function getSavedLooks() {
+      function sanitize(r) {
+        if (!r || typeof r !== 'object') return null;
+        const li = Number.isInteger(r.layoutIndex) ? ((r.layoutIndex % LAYOUT_COUNT) + LAYOUT_COUNT) % LAYOUT_COUNT : 0;
+        return {
+          id: String(r.id || ('qc-' + Date.now().toString(36))),
+          text: String(r.text || ''),
+          source: String(r.source || ''),
+          footer: String(r.footer || ''),
+          theme: THEMES[r.theme] ? r.theme : 'impact',
+          palette: PAL[r.palette] ? r.palette : PALETTES[0].id,
+          gradient: !!r.gradient,
+          marker: MARKERS.indexOf(r.marker) >= 0 ? r.marker : 'quote-large',
+          ratio: RATIOS.indexOf(r.ratio) >= 0 ? r.ratio : '4:5',
+          layoutIndex: li,
+          savedAt: Number(r.savedAt) || Date.now(),
+        };
+      }
+      function getSaved() {
         try {
-          return JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
+          const arr = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
+          return Array.isArray(arr) ? arr.map(sanitize).filter(Boolean) : [];
         } catch (e) {
           return [];
         }
       }
-      function setSavedLooks(arr) {
-        localStorage.setItem(SAVED_KEY, JSON.stringify(arr));
+      function setSaved(arr) {
+        try {
+          localStorage.setItem(SAVED_KEY, JSON.stringify(arr));
+          return true;
+        } catch (e) {
+          return false;
+        }
       }
 
-      function renderSavedLooks() {
-        const looks = getSavedLooks();
-        savedWrap.classList.toggle('hidden', looks.length === 0);
-        downloadAllBtn.classList.toggle('hidden', looks.length < 2);
+      function applyRecipe(r) {
+        state.ratio = r.ratio;
+        state.theme = r.theme;
+        state.palette = r.palette;
+        state.gradient = r.gradient;
+        state.marker = r.marker;
+        state.layoutIndex = r.layoutIndex;
+        quoteEl.value = r.text;
+        sourceEl.value = r.source;
+        footerEl.value = r.footer;
+        syncControls();
+        redraw();
+      }
+
+      function renderSaved() {
+        const cards = getSaved();
+        savedWrap.classList.toggle('hidden', cards.length === 0);
+        downloadAllBtn.classList.toggle('hidden', cards.length < 2);
         savedStrip.innerHTML = '';
-        looks.forEach((look, idx) => {
-          const thumb = document.createElement('div');
-          thumb.className = 'vk-saved-look';
-          thumb.innerHTML = `
-            <img src="${look.thumb}" alt="Saved look ${idx + 1}" />
-            <button type="button" class="vk-saved-delete" data-idx="${idx}" aria-label="Delete saved look">&times;</button>
-          `;
-          thumb.querySelector('img').addEventListener('click', () => {
-            state.aspect = look.state.aspect;
-            state.theme = look.state.theme;
-            state.palette = look.state.palette;
-            state.marks = look.state.marks;
-            state.layout = look.state.layout;
-            quoteEl.value = look.state.quote;
-            sourceEl.value = look.state.source;
-            footerEl.value = look.state.footer;
-            syncControlsFromState();
-            redraw();
-            vkToast('Look restored');
+        if (!cards.length) return;
+        ensureFonts().then(() => {
+          savedStrip.innerHTML = '';
+          cards.forEach((rec, idx) => {
+            const tile = document.createElement('div');
+            tile.className = 'vk-saved-look';
+            const open = document.createElement('button');
+            open.type = 'button';
+            open.className = 'vk-saved-open';
+            open.setAttribute('aria-label', 'Restore saved card ' + (idx + 1));
+            const thumb = document.createElement('canvas');
+            renderCard(thumb, rec, 0.12);
+            open.appendChild(thumb);
+            open.addEventListener('click', () => {
+              applyRecipe(rec);
+              vkToast('Card restored');
+            });
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'vk-saved-delete';
+            del.setAttribute('aria-label', 'Delete saved card ' + (idx + 1));
+            del.innerHTML = '&times;';
+            del.addEventListener('click', (e) => {
+              e.stopPropagation();
+              setSaved(getSaved().filter((c2) => c2.id !== rec.id));
+              renderSaved();
+            });
+            tile.appendChild(open);
+            tile.appendChild(del);
+            savedStrip.appendChild(tile);
           });
-          thumb.querySelector('.vk-saved-delete').addEventListener('click', (e) => {
-            e.stopPropagation();
-            const all = getSavedLooks();
-            all.splice(idx, 1);
-            setSavedLooks(all);
-            renderSavedLooks();
-          });
-          savedStrip.appendChild(thumb);
+          // keep main canvas intact after thumbnail renders (they use their own canvases)
         });
       }
 
-      function syncControlsFromState() {
-        aspectBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-aspect') === state.aspect));
-        marksBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-marks') === state.marks));
+      function syncControls() {
+        aspectBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-aspect') === state.ratio));
+        gradBtns.forEach((b) => {
+          const on = (b.getAttribute('data-grad') === 'gradient') === state.gradient;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
         themeEl.value = state.theme;
-        highlightPalette();
+        markerEl.value = state.marker;
+        buildPaletteGrid();
+      }
+
+      function downloadBlob(blob, name) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
       }
 
       // ---------------------------------------------------------------
@@ -2789,16 +4445,16 @@
       // ---------------------------------------------------------------
       aspectBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.aspect = btn.getAttribute('data-aspect');
+          state.ratio = btn.getAttribute('data-aspect');
           aspectBtns.forEach((b) => b.classList.toggle('active', b === btn));
           redraw();
         });
       });
 
-      marksBtns.forEach((btn) => {
+      gradBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.marks = btn.getAttribute('data-marks');
-          marksBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          state.gradient = btn.getAttribute('data-grad') === 'gradient';
+          syncControls();
           redraw();
         });
       });
@@ -2807,10 +4463,8 @@
         state.theme = themeEl.value;
         redraw();
       });
-
-      paletteShuffleBtn.addEventListener('click', () => {
-        state.palette = randomPalette();
-        highlightPalette();
+      markerEl.addEventListener('change', () => {
+        state.marker = markerEl.value;
         redraw();
       });
 
@@ -2819,36 +4473,22 @@
       });
 
       shuffleBtn.addEventListener('click', () => {
-        let next = state.layout;
-        while (next === state.layout && LAYOUTS.length > 1) {
-          next = LAYOUTS[Math.floor(Math.random() * LAYOUTS.length)];
-        }
-        state.layout = next;
+        state.layoutIndex = (state.layoutIndex + 1) % LAYOUT_COUNT;
         redraw();
       });
 
-      saveLookBtn.addEventListener('click', () => {
-        const dataUrl = canvas.toDataURL('image/png');
-        const looks = getSavedLooks();
-        looks.unshift({
-          thumb: dataUrl,
-          state: {
-            aspect: state.aspect,
-            theme: state.theme,
-            palette: state.palette,
-            marks: state.marks,
-            layout: state.layout,
-            quote: quoteEl.value,
-            source: sourceEl.value,
-            footer: footerEl.value,
-          },
-        });
-        setSavedLooks(looks.slice(0, 12));
-        renderSavedLooks();
-        vkToast('Look saved');
+      saveBtn.addEventListener('click', () => {
+        const rec = sanitize(Object.assign({ id: 'qc-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), savedAt: Date.now() }, currentRecipe()));
+        const cards = [rec].concat(getSaved()).slice(0, MAX_SAVED);
+        if (setSaved(cards)) {
+          renderSaved();
+          vkToast('Card saved');
+        } else {
+          vkToast('Could not save — storage full');
+        }
       });
 
-      copyBtn.addEventListener('click', async () => {
+      copyBtn.addEventListener('click', () => {
         canvas.toBlob(async (blob) => {
           if (!blob) return;
           try {
@@ -2859,14 +4499,7 @@
               throw new Error('Clipboard image API unavailable');
             }
           } catch (err) {
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `quote-card-${Date.now()}.png`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 2000);
+            downloadBlob(blob, `quote-card-${Date.now()}.png`);
             vkToast('Copy unsupported — downloaded instead');
           }
         }, 'image/png');
@@ -2875,43 +4508,38 @@
       downloadBtn.addEventListener('click', () => {
         canvas.toBlob((blob) => {
           if (!blob) return;
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `quote-card-${Date.now()}.png`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(url), 2000);
+          downloadBlob(blob, `quote-card-${Date.now()}.png`);
           vkToast('Downloaded');
         }, 'image/png');
       });
 
       downloadAllBtn.addEventListener('click', () => {
-        const looks = getSavedLooks();
-        looks.forEach((look, idx) => {
-          setTimeout(() => {
-            const a = document.createElement('a');
-            a.href = look.thumb;
-            a.download = `quote-card-saved-${idx + 1}.png`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-          }, idx * 250);
+        const cards = getSaved();
+        ensureFonts().then(() => {
+          cards.forEach((rec, idx) => {
+            const cv = document.createElement('canvas');
+            renderCard(cv, rec, 1);
+            cv.toBlob((blob) => {
+              if (!blob) return;
+              setTimeout(() => downloadBlob(blob, `quote-card-saved-${idx + 1}.png`), idx * 300);
+            }, 'image/png');
+          });
+          vkToast('Downloading all saved cards…');
         });
-        vkToast('Downloading all saved looks…');
       });
 
       // ---------------------------------------------------------------
       // INIT
       // ---------------------------------------------------------------
-      buildPaletteGrid();
-      highlightPalette();
-      renderSavedLooks();
+      syncControls();
+      renderSaved();
       redraw();
 
       document.addEventListener('vk:drawer-open', (e) => {
-        if (e.detail && e.detail.id === 'drawer-quote') redraw();
+        if (e.detail && e.detail.id === 'drawer-quote') {
+          redraw();
+          renderSaved();
+        }
       });
     })();
 

@@ -1,7 +1,7 @@
 // VoteKit NG — Service Worker
 // Cache-first strategy for full offline operation (zero signal required).
 
-const CACHE_VERSION = 'votekit-ng-v5';
+const CACHE_VERSION = 'votekit-ng-v16';
 const CACHE_NAME = CACHE_VERSION;
 
 const APP_SHELL = [
@@ -42,17 +42,25 @@ const ICON_FILES = [
   './icons/icon-dispatch.svg',
   './icons/icon-download.svg',
   './icons/icon-ec8a.svg',
+  './icons/icon-edit.svg',
   './icons/icon-emergency.svg',
   './icons/icon-expand.svg',
   './icons/icon-law.svg',
   './icons/icon-more-tools.svg',
+  './icons/icon-new-note.svg',
+  './icons/icon-ng-map.svg',
+  './icons/icon-person.svg',
   './icons/icon-prompts.svg',
   './icons/icon-quote.svg',
+  './icons/icon-quote-impact.svg',
+  './icons/icon-quote-modern.svg',
+  './icons/icon-quote-classic.svg',
   './icons/icon-reset.svg',
   './icons/icon-search.svg',
   './icons/icon-share.svg',
   './icons/icon-smartphone.svg',
   './icons/icon-trash.svg',
+  './icons/icon-vote.svg',
   './icons/icon-whatsapp.svg',
 ];
 

@@ -37,17 +37,17 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
   - Quick Reference scenario accordions (one open at a time) with `s. 47 ›` pill chips that open an in-app section viewer sheet.
   - Act text regenerated via [`docs/build_act_js.py`](docs/build_act_js.py); pinned statutory verification disclaimer.
 - [x] **Drawer 2: EC8A Check** ([`index.html:1099`](index.html:1099))
-  - Real-time numeric recalculation for Registered, Accredited, Valid, and Rejected ballots.
-  - Collapsible Margin of Lead and Cancelled Votes section.
-  - Dynamic status banners: Green (Math Holds), Red (Over-Voting with excess vote counter), Amber (Inconclusive Risk with lead difference).
-  - Turnout percentage indicator.
-  - 1-tap "Copy Flag Summary to WhatsApp" clipboard formatter.
-- [x] **Drawer 5: Field Dispatch** ([`index.html:1213`](index.html:1213))
-  - Sticky location and Polling Unit inputs persisted to `localStorage`.
-  - Multi-select field status observation chips.
-  - Scratchpad with media and editor-call toggles.
-  - Formatted WhatsApp export (`wa.me/?text=...`) and direct copy.
-  - Timestamped offline log with "Clear Day's Log" management.
+  - Redesigned into two independent cards (Polling Unit Check + collapsible Inconclusive/Rerun Check), each with its own status banner and `Clear` button.
+  - Card 1: Registered/Accredited/Valid/Rejected inputs, inline turnout strip, banners for Math Holds / Impossible Accreditation / Over-Voting.
+  - Card 2: candidate name + vote inputs, auto Margin of Lead, cancelled votes, banners for Tie / Margin Calculated / Clear Lead / Inconclusive Risk.
+  - Optional Location / PU Code field (pre-filled from Field Dispatch) and 1-tap "Copy Flag Summary to WhatsApp" formatter.
+- [x] **Drawer 5: Notepad** (formerly Field Dispatch) ([`index.html:1169`](index.html:1169))
+  - Minimalist auto-growing notepad with draft auto-save to `localStorage`.
+  - Collapsible "Location (Optional)" dropdown (State / LGA / Ward, Polling Unit Code), sticky across sessions.
+  - Single action row: Copy Text, Send to WhatsApp, New Note (primary emerald).
+  - "New Note" commits the note to History and clears the pad; edits to a reopened note update in place.
+  - Collapsible History with reopen (tap or edit icon) and delete (trash icon) with Cancel/Delete confirm bar.
+  - Status chips, media and editor-call toggles removed.
 - [x] **Drawer 6: Contacts & Safety** ([`index.html:1360`](index.html:1360))
   - Editable newsroom contacts stored in `localStorage` with direct `tel:` and WhatsApp links.
   - Pre-loaded Nigerian emergency contacts (112, 767, NUJ Secretariat).
@@ -57,24 +57,24 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
   - Dynamic input form generation from prompt templates in [`data.js`](data.js).
   - Merged prompt copying with toast notification feedback.
   - Local processing privacy reassurance badge.
+  - Content update: 3 prompts only (Verification Check, Fact-Check Story, Social Topic Search for Meta AI). Supports `textarea` fields and `defaultValue` pre-fill; blank `material` falls back to an attach-media notice; raw `{{key}}` tokens are never copied. Cache bumped to `votekit-ng-v14`. Pending user check on device.
 - [x] **Drawer 8: Tools & Links** ([`index.html:1527`](index.html:1527))
   - Curated links for INEC portals, fact-checking desks, and transcription tools.
   - Practical mobile audio recording to NotebookLM workflow advice card.
 
 ### Milestone 3: Canvas Graphic Engines (COMPLETED)
-- [x] **Drawer 4: Snap Chart** ([`index.html:1557`](index.html:1557))
-  - Pure HTML5 Canvas rendering without external chart libraries.
-  - Turnout vs 2023 and Margin of Lead vs Cancelled Votes templates.
-  - Real-time redraw on numeric/text modification.
-  - High-res PNG export with timestamped filename.
+- [x] **Drawer 4: Snap Chart** (redesigned: Race Lanes · Big Stat · Waffle)
+  - Pure HTML5 Canvas; shared status pill, auto timestamp, 2-deck headline, source footer, Dark/Light theme, 3 aspect ratios, contrast-safe accents.
+  - Race Lanes (blocks/solid bar, target line, portraits, party colours), Big Stat (Nigeria map / people / ballot backdrops), Waffle (10x10 %).
+  - Party colours, presets and accents live in `VK_DATA.snapChart` ([`data.js`](data.js)); icons cached in [`sw.js`](sw.js) (`votekit-ng-v13`).
+  - Download PNG + Copy Image (ClipboardItem with download fallback).
 - [x] **Drawer 3: QuoteCard Express** ([`index.html:1751`](index.html:1751))
   - Pure HTML5 Canvas generator matching specification.
-  - 6 typographic themes and font pairings using decoded local fonts.
-  - 8 color palettes + 2 linear gradients ("Aso Rock Sunset", "Midnight Ballot") + "Mix It Up" generator.
-  - Aspect ratio switcher (4:5, 1:1, 9:16).
-  - Procedural canvas textures (paper grain, halftone dot grid, linen weave, borders).
-  - Scaled quote marks (`Large`, `Medium`, `Small`, `Off`).
-  - Saved Looks strip with snapshot thumbnails, recall, deletion, and batch download.
+  - Overhauled: 3 themes (Impact, Classic, Modern) with vector quote marks from `icons/icon-quote-*.svg`; 6 shuffle layouts; 6 election palettes + Solid/Gradient toggle.
+  - Increased quote-mark/tag-to-text spacing (equal gap) and enlarged alert pills.
+  - Combined Marker / Tag dropdown (Large/Medium/Small quotes, BREAKING/RESULT/UPDATE pills, Off), independent of palette.
+  - Aspect ratio switcher (4:5, 1:1, 9:16); sticky live preview; split palette swatches; button hierarchy.
+  - Saved Cards: lightweight JSON recipes in `localStorage` (no PNG data URLs), thumbnails re-rendered, recall, delete, batch download.
   - Asynchronous PNG clipboard copy and high-res PNG download.
   - `document.fonts.ready` synchronization guard.
 
