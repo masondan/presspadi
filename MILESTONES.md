@@ -50,8 +50,8 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
   - Status chips, media and editor-call toggles removed.
 - [x] **Drawer 6: Contacts & Safety** ([`index.html:1360`](index.html:1360))
   - Editable newsroom contacts stored in `localStorage` with direct `tel:` and WhatsApp links.
-  - Pre-loaded Nigerian emergency contacts (112, 767, NUJ Secretariat).
-  - 6-point field safety checklist.
+  - Pre-loaded Nigerian emergency contacts (112, 767) and INEC numbers (4632, +234 908 444 4333) with X, Facebook, Instagram and YouTube buttons.
+  - 8-point field safety checklist.
 - [x] **Drawer 7: Verify** ([`index.html:1477`](index.html:1477))
   - Dynamic input form generation from prompt templates in [`data.js`](data.js).
   - Merged prompt copying with toast notification feedback.

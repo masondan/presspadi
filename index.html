@@ -1514,11 +1514,22 @@
       <div>
         <p class="text-[13px] font-semibold text-slate-700 mb-2">Quick Contacts</p>
         <div id="contacts-personal" class="space-y-2"></div>
+        <div class="flex justify-center mt-3">
+          <button type="button" id="contacts-add-btn" class="vk-tap inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-xl border border-[var(--vk-border)] bg-white text-[var(--vk-emerald)] font-semibold text-[13px] active:bg-slate-50">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Contact
+          </button>
+        </div>
       </div>
 
       <div>
         <p class="text-[13px] font-semibold text-slate-700 mb-2">Emergency Numbers</p>
         <div id="contacts-emergency" class="space-y-2"></div>
+      </div>
+
+      <div>
+        <p class="text-[13px] font-semibold text-slate-700 mb-2">INEC</p>
+        <div id="contacts-inec" class="space-y-2"></div>
       </div>
 
       <div>
@@ -2646,18 +2657,21 @@
     (function () {
       const personalWrap = document.getElementById('contacts-personal');
       const emergencyWrap = document.getElementById('contacts-emergency');
+      const inecWrap = document.getElementById('contacts-inec');
       const checklistWrap = document.getElementById('contacts-checklist');
       if (!personalWrap || !window.VK_DATA) return;
 
-      const CONTACTS_KEY = 'vk_contacts_personal';
-      const defaultRoles = ['Editor / Newsdesk', 'Legal Desk', 'Safety Buddy', 'Local Police'];
+      const CONTACTS_KEY = 'vk_contacts_cards';
+      const addBtn = document.getElementById('contacts-add-btn');
 
       function loadContacts() {
         try {
           const saved = JSON.parse(localStorage.getItem(CONTACTS_KEY) || 'null');
-          if (saved && Array.isArray(saved) && saved.length === defaultRoles.length) return saved;
+          if (Array.isArray(saved) && saved.length) {
+            return saved.map((c) => ({ name: String(c.name || ''), phone: String(c.phone || '') }));
+          }
         } catch (e) { /* ignore */ }
-        return defaultRoles.map((role) => ({ role, name: '', phone: '' }));
+        return [{ name: '', phone: '' }];
       }
 
       function saveContacts(list) {
@@ -2678,13 +2692,18 @@
               <input type="tel" data-idx="${idx}" data-field="phone" value="${vkEscapeHtml(c.phone)}" placeholder="Number"
                 class="h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
             </div>
-            <div class="grid grid-cols-2 gap-2">
-              <a href="tel:${vkDigitsOnly(c.phone)}" class="contact-call vk-tap flex items-center justify-center gap-1.5 rounded-xl border border-[var(--vk-border)] text-slate-700 font-medium text-[13px] active:bg-slate-50">
-                <img src="icons/icon-smartphone.svg" alt="" class="w-4 h-4" /> Call
-              </a>
-              <a href="${vkWaLink(c.phone, '')}" target="_blank" rel="noopener" class="contact-wa vk-tap flex items-center justify-center gap-1.5 rounded-xl bg-[var(--vk-emerald)] text-white font-medium text-[13px] active:opacity-90">
-                <img src="icons/icon-whatsapp.svg" alt="" class="w-4 h-4 invert" /> WhatsApp
-              </a>
+            <div class="flex items-center gap-2">
+              <button type="button" class="contact-delete vk-tap shrink-0 w-11 h-11 flex items-center justify-center rounded-xl border border-[var(--vk-border)] bg-white active:bg-slate-50" data-idx="${idx}" aria-label="Delete contact">
+                <img src="icons/icon-trash.svg" alt="" class="w-4 h-4" />
+              </button>
+              <div class="flex-1 flex items-center justify-end gap-2">
+                <a href="${vkWaLink(c.phone, '')}" target="_blank" rel="noopener" class="contact-wa vk-tap w-24 shrink-0 h-11 flex items-center justify-center gap-1.5 rounded-xl bg-[var(--vk-emerald)] text-white font-medium text-[13px] active:opacity-90">
+                  <img src="icons/icon-whatsapp.svg" alt="" class="w-4 h-4 invert" /> WA
+                </a>
+                <a href="tel:${vkDigitsOnly(c.phone)}" class="contact-call vk-tap w-24 shrink-0 h-11 flex items-center justify-center gap-1.5 rounded-xl bg-[var(--vk-emerald)] text-white font-medium text-[13px] active:opacity-90">
+                  <img src="icons/icon-smartphone.svg" alt="" class="w-4 h-4 invert" /> Call
+                </a>
+              </div>
             </div>
           `;
           personalWrap.appendChild(card);
@@ -2703,20 +2722,67 @@
             if (waLink) waLink.setAttribute('href', vkWaLink(contacts[idx].phone, ''));
           });
         });
+
+        personalWrap.querySelectorAll('.contact-delete').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-idx'));
+            contacts.splice(idx, 1);
+            if (!contacts.length) contacts.push({ name: '', phone: '' });
+            saveContacts(contacts);
+            renderPersonal();
+          });
+        });
+      }
+
+      if (addBtn) {
+        addBtn.addEventListener('click', () => {
+          contacts.push({ name: '', phone: '' });
+          saveContacts(contacts);
+          renderPersonal();
+          const nameInputs = personalWrap.querySelectorAll('input[data-field="name"]');
+          const last = nameInputs[nameInputs.length - 1];
+          if (last) last.focus();
+        });
+      }
+
+      function renderInec() {
+        const inec = VK_DATA.emergency.inec;
+        if (!inec || !inecWrap) return;
+        inecWrap.innerHTML = '';
+        inec.numbers.forEach((n) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-stretch gap-2';
+          row.innerHTML = `
+            <div class="flex-1 min-w-0 h-11 px-3 flex items-center rounded-xl border border-[var(--vk-border)] bg-white">
+              <p class="text-[13px] font-semibold text-slate-800 truncate">${vkEscapeHtml(n.label)} <span class="font-normal text-slate-500">${vkEscapeHtml(n.number)}</span></p>
+            </div>
+            <a href="tel:${n.number.replace(/[^\d+]/g, '')}" class="vk-tap w-24 shrink-0 h-11 flex items-center justify-center gap-1.5 rounded-xl bg-[var(--vk-emerald)] text-white font-medium text-[13px] active:opacity-90">
+              <img src="icons/icon-smartphone.svg" alt="" class="w-4 h-4 invert" /> Call
+            </a>
+          `;
+          inecWrap.appendChild(row);
+        });
+        const social = document.createElement('div');
+        social.className = 'flex items-center justify-center gap-2 pt-1';
+        social.innerHTML = inec.social.map((s) => `
+          <a href="${vkEscapeHtml(s.url)}" target="_blank" rel="noopener" aria-label="INEC on ${vkEscapeHtml(s.label)}" class="vk-tap w-11 h-11 flex items-center justify-center rounded-xl border border-[var(--vk-border)] bg-white active:bg-slate-50">
+            <img src="${vkEscapeHtml(s.icon)}" alt="" class="w-5 h-5" />
+          </a>
+        `).join('');
+        inecWrap.appendChild(social);
       }
 
       function renderEmergency() {
         emergencyWrap.innerHTML = '';
         VK_DATA.emergency.nationalNumbers.forEach((n) => {
           const row = document.createElement('div');
-          row.className = 'rounded-2xl border border-[var(--vk-border)] bg-white px-4 py-3 flex items-center justify-between';
+          row.className = 'flex items-stretch gap-2';
           row.innerHTML = `
-            <div>
-              <p class="text-[13px] font-semibold text-slate-800">${vkEscapeHtml(n.label)}</p>
-              <p class="text-[12px] text-slate-500">${vkEscapeHtml(n.number)}</p>
+            <div class="flex-1 min-w-0 h-11 px-3 flex items-center rounded-xl border border-[var(--vk-border)] bg-white">
+              <p class="text-[13px] font-semibold text-slate-800 truncate">${vkEscapeHtml(n.label)} <span class="font-normal text-slate-500">${vkEscapeHtml(n.number)}</span></p>
             </div>
-            <a href="tel:${vkDigitsOnly(n.number)}" class="vk-tap px-4 flex items-center justify-center gap-1.5 rounded-xl bg-[var(--vk-emerald)] text-white font-medium text-[12px] active:opacity-90">
-              <img src="icons/icon-smartphone.svg" alt="" class="w-3.5 h-3.5 invert" /> Call
+            <a href="tel:${vkDigitsOnly(n.number)}" class="vk-tap w-24 shrink-0 h-11 flex items-center justify-center gap-1.5 rounded-xl bg-[var(--vk-emerald)] text-white font-medium text-[13px] active:opacity-90">
+              <img src="icons/icon-smartphone.svg" alt="" class="w-4 h-4 invert" /> Call
             </a>
           `;
           emergencyWrap.appendChild(row);
@@ -2738,6 +2804,7 @@
 
       renderPersonal();
       renderEmergency();
+      renderInec();
       renderChecklist();
     })();
 
@@ -2766,7 +2833,7 @@
                 class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />`;
           return `
           <label class="block">
-            <span class="text-[12px] font-medium text-slate-500">${vkEscapeHtml(f.label)}</span>
+            ${f.label ? `<span class="text-[12px] font-medium text-slate-500">${vkEscapeHtml(f.label)}</span>` : ''}
             ${control}
           </label>`;
         }).join('');

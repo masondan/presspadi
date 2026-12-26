@@ -108,15 +108,17 @@ PressPadi is a lean, mobile-first, offline-ready Progressive Web App (PWA) built
   - Chronological history of day dispatches with individual review and "Clear Day's Log" option.
 
 ### Drawer 6: Contacts & Safety
-- **Personal Contact Slots (`localStorage`):**
-  - Slots for Editor/Newsdesk, Legal Desk, Safety Buddy, Local Police.
-  - 1-tap `tel:` call button and 1-tap `https://wa.me/` WhatsApp button per contact.
+- **Quick Contacts (`localStorage`):**
+  - Starts with one Name/Number card; "Add Contact" (centred below the cards) adds more.
+  - Each card row: trash button on the left; then, right-aligned, WhatsApp (`https://wa.me/`, labelled "WA") and Call (`tel:`) buttons, both 96px wide to match the Emergency and INEC Call buttons.
 - **Pre-Loaded National Emergency Contacts (from `VK_DATA.emergency` in [`data.js`](data.js)):**
-  - Nigeria Emergency (`112`)
-  - Lagos Emergency (`767`)
-  - NUJ National Secretariat (`+234 803 257 7444`)
+  - Nigeria (`112`)
+  - Lagos (`767`)
+- **INEC Numbers (from `VK_DATA.emergency.inec` in [`data.js`](data.js)):**
+  - Toll-free `4632` and Direct `+234 908 444 4333`, each with its own Call button.
+  - Row of four social icon buttons (X, Facebook, Instagram, YouTube) opening INEC's official pages in a new tab.
 - **Field Safety Checklist:**
-  - Static 6-point protocol: Live Location, Battery Strategy, Press ID, Back Up Media, Neutral Safe Space, Ballot Secrecy.
+  - Static 8-point protocol (bookmark-icon list): INEC accreditation & Press ID, power bank & airtime, back up media, emergency contacts saved, neutral clothing, live location + check-ins, exit route & safe space, no filming inside booths or of Register/ballot boxes/result sheets without consent.
 
 ### Drawer 7: Verify (Copy-to-Clipboard Prompt Builders)
 - **Data Source:** Read from `VK_DATA.prompts` in [`data.js`](data.js). Three prompts only: `verification-check`, `fact-check-story`, `meta-ai-topic-search`.

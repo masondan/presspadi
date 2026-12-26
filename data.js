@@ -163,28 +163,28 @@ const VK_DATA = {
     {
       id: "verification-check",
       title: "Verification Check",
-      description: "Checks if a URL, claim, screenshot, or video is credible before you report it. Paste into Gemini, ChatGPT, or Claude (attach images separately).",
+      description: "Checks for credibility of a URL, claim, screenshot, or video. Paste into AI (attach images separately). Use for reference only. AI can make mistakes.",
       template: "Act as a verification advisor for journalists covering Nigeria's 2027 General Elections on deadline. Assess whether the provided material (URL, text, screenshot, image, or video) is credible. Do not write a news story, headlines, or replacement copy.\n\nMATERIAL TO CHECK:\n{{material}}\n\nINSTRUCTIONS:\n- Research thoroughly: check existing fact-checks (Dubawa, Africa Check, AFP Fact Check), official INEC channels (inecnigeria.org, @INECnigeria, IReV), the Electoral Act 2026, wire services, and credible Nigerian outlets. Do not guess or rely on memory.\n- Never verify unconfirmed election results, declare a winner, or treat a screenshot as authentic without matching the original source.\n- Separate your analysis into Text, Media, and Source.\n- Text: Assess the main claims or quotes (up to five). Watch for altered quotes and fabricated newspaper front pages.\n- Media: Check images and video—could they be AI-generated, manipulated, old Nigerian footage, or taken in another country? Note landmarks, number plates, clothing, weather, and spoken languages. Note earliest appearance and reverse-image clues.\n\nFollow this structure:\n\n## Overview & Risk Rating\n- **Material Checked:** [1–2 sentences detailing what was reviewed]\n- **Overall Status:** [🟢 Looks OK | 🟡 Some Concerns | 🔴 Red Flag | ⚪ Unverified]\n\n## Text\n- **What was checked:** [Key claim or quote]\n- **Verdict & Evidence:** [Status + 2–3 lines of factual backing, contradiction, or date/context check]\n- **Links:** [Working link or 'link unverified']\n\n## Media (Images / Video)\n- **What was checked:** [Embedded or uploaded visual asset, or 'No media provided']\n- **Verdict & Evidence:** [Status + 2–3 lines on visual forensics, earliest appearance, location clues, or AI signals]\n- **Links:** [Working link or 'link unverified']\n\n## Source\n- **Publisher / Account:** [Name of outlet or account]\n- **Verdict & Evidence:** [Status + 2–3 lines on reputation, history, or signs of impersonation/parody]\n\n## Final Word\n[One short paragraph with the overall view, risk of harm/incitement if published prematurely, and specific manual checks still required before publishing.]",
       fields: [
         {
           key: "material",
-          label: "URL or Pasted Claim (leave blank if attaching only an image/video)",
+          label: "",
           type: "textarea",
-          placeholder: "Paste link, WhatsApp forward, or claim text here..."
+          placeholder: "Paste link, text or claim"
         }
       ]
     },
     {
       id: "fact-check-story",
       title: "Fact-Check Story",
-      description: "Drafts a structured, evidence-based fact-check article from a claim, link, or screenshot. Paste into Gemini, ChatGPT, or Claude.",
+      description: "Drafts a fact-check article from a claim, link or screenshot. Paste into AI (attach images separately). Use for reference only. AI can make mistakes.",
       template: "Act as an experienced fact-checking journalist covering Nigeria's 2027 General Elections. Draft a concise, evidence-based fact-check article based on the provided material:\n\n{{material}}\n\nGUIDELINES:\n- **Prioritise Evidence:** Search reliable sources before writing—official INEC records (inecnigeria.org, @INECnigeria, IReV), the Electoral Act 2026, established fact-checkers (Dubawa, Africa Check, AFP Fact Check), wire services, and credible Nigerian newsrooms. Do not work from memory. Weigh evidence fairly on both sides.\n- **Strict Accuracy & Election Safety:** Never invent facts, quotes, statistics, or links. Never verify unconfirmed polling unit results or declare a winner. If evidence is lacking, rate the claim 'Unproven'—do not guess.\n- **Tone & Style:** Plain English, British spelling, objective, and clear. Lead with what is true. Keep language calm and non-inflammatory.\n\nOUTPUT FORMAT:\n\n## Headlines\nProvide 5 headline options that include 'Fact Check', balance impact with accuracy, and reflect your verdicts.\n\n## Summary\nA news-style summary of around 50 words including the overall finding.\n\n## Fact Check: Key Claims\nBreak down up to five main claims from the material, most important first, using this structure per claim:\n- **Claim [X]:** [Short, neutral summary of the claim]\n- **Evidence:** [2–3 paragraphs detailing what the evidence shows, citing sources, and noting any missing context, date issues, or altered quotes. Lead with what is true.]\n- **Verdict:** [Supported / Partly Supported / Misleading / Contradicted / Unproven] — [1 sentence of reasoning]\n\n## Sources Used\nList outlets, titles, and clean links to every source consulted.\n\n## Editor's Notes\nBrief notes for the journalist: what you could not access, what requires manual verification (e.g. reverse image searches, checking the original Form EC8A/IReV, contacting primary sources), and any red flags to double-check before publishing.",
       fields: [
         {
           key: "material",
-          label: "URL, Claim, or Pasted Text",
+          label: "",
           type: "textarea",
-          placeholder: "e.g. Viral post claiming INEC cancelled voting in 5 LGAs..."
+          placeholder: "Paste link, text or claim"
         }
       ]
     },
@@ -197,7 +197,7 @@ const VK_DATA = {
           key: "topic",
           label: "Election Topic / Keyword",
           type: "text",
-          placeholder: "e.g. BVAS failure Lagos OR vote buying Kano"
+          placeholder: "Write here ..."
         },
         {
           key: "locationLanguages",
@@ -274,17 +274,30 @@ const VK_DATA = {
   // ---------------------------------------------------------------------
   emergency: {
     nationalNumbers: [
-      { label: "Nigeria Emergency", number: "112" },
-      { label: "Lagos Emergency", number: "767" },
-      { label: "NUJ National Secretariat", number: "+2348032577444" }
+      { label: "Nigeria", number: "112" },
+      { label: "Lagos", number: "767" }
     ],
+    inec: {
+      numbers: [
+        { label: "Toll-free", number: "4632" },
+        { label: "Direct", number: "+234 908 444 4333" }
+      ],
+      social: [
+        { label: "X", url: "https://x.com/inecnigeria", icon: "icons/icon-x-fill.svg" },
+        { label: "Facebook", url: "https://www.facebook.com/inecnigeria", icon: "icons/icon-facebook-fill.svg" },
+        { label: "Instagram", url: "https://www.instagram.com/inecnigeria", icon: "icons/icon-instagram-fill.svg" },
+        { label: "YouTube", url: "https://www.youtube.com/@inecnigeria", icon: "icons/icon-youtube-fill.svg" }
+      ]
+    },
     safetyChecklist: [
-      "Live Location shared with newsdesk",
-      "Battery Strategy: power bank charged & ready",
-      "Press ID visible and accessible",
-      "Back Up Media: footage/notes duplicated off-device",
-      "Neutral Safe Space identified near the polling unit",
-      "Ballot Secrecy respected at all times — no filming inside the booth"
+      "INEC accreditation tag & Press ID visible and accessible",
+      "Power bank charged & airtime loaded",
+      "Back up media",
+      "Emergency contacts saved",
+      "Neutral clothing (no party colours or logos)",
+      "Live location shared with newsdesk + check-ins",
+      "Exit route, safe space identified",
+      "No filming inside booths, voters marking ballots, or Register without consent. Don't touch ballot boxes, papers & result sheets"
     ]
   },
 
