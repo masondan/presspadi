@@ -78,53 +78,19 @@ PressPadi is a lean, mobile-first, offline-ready Progressive Web App (PWA) built
 - **Disclaimer:**
   - *"Checks arithmetic consistency only — always verify against the physical Form EC8A and IReV portal."*
 
-### Drawer 3: QuoteCard Express (HTML5 Canvas Social Graphic Engine)
-- **Standalone Engine:** Pure HTML5 Canvas graphic generator complying with [`quote-card-prompt.md`](quote-card-prompt.md).
-- **Default State on Load:**
-  - Quote Text: `Every vote must count, and every count must be seen to be transparent.`
-  - Source / Author: `INEC Observer Briefing`
-  - Footer Text: Empty with placeholder `'Brand, Name or Tag'`
-- **Mobile-First Layout:**
-  - Live Canvas preview sticky-pinned at the top of the drawer (max 34vh tall), with compact controls stacked beneath so updates are visible without continuous vertical scrolling.
-  - Desktop studio layout: Controls on the left, canvas preview on the right.
-- **Controls & Options:**
-  - Multi-line Quote Text input.
-  - Auto-growing Source/Author textarea (preserves manual Return line breaks).
-  - Optional Footer input.
-  - Aspect Ratio: `4:5` (Social Portrait, default 1080×1350), `1:1` (Square 1080×1080), `9:16` (Story 1080×1920).
-  - 3 Themes (lead / attribution fonts, quote mark):
-    - `Impact`: Oswald 700 / Space Grotesk 700 wide-tracked caps; quote mark from [`icons/icon-quote-impact.svg`](icons/icon-quote-impact.svg) as a `Path2D`. Lead text alternates sentence case and ALL CAPS across the 6 layouts.
-    - `Classic`: Playfair Display 700 / Inter 600 tracked caps; quote mark from [`icons/icon-quote-classic.svg`](icons/icon-quote-classic.svg) as a `Path2D`.
-    - `Modern`: Space Grotesk 500 / Montserrat 700 tracked caps; quote mark from [`icons/icon-quote-modern.svg`](icons/icon-quote-modern.svg) as a `Path2D` (evenodd fill).
-  - 6 Palettes (bg → gradient stop | ink | accent) plus a `Solid | Gradient` pill toggle on the Palette row (135° two-stop; `Natural` gradient is mixed down to stay barely perceptible):
-    - *Urgent:* `#7F1D1D` → `#450A0A` | `#FAF6F0` | `#F59E0B`
-    - *Midnight:* `#0F172A` → `#1E3A8A` | `#F8FAFC` | `#60A5FA`
-    - *Mono:* `#111214` → `#27272A` | `#F8FAFC` | `#D4D4D8`
-    - *Cool:* `#E0F2FE` → `#BAE6FD` | `#0C2A44` | `#0369A1`
-    - *Delta:* `#0B3D2E` → `#06241B` | `#FAF6EE` | `#C88A2E`
-    - *Natural:* `#F7F5F0` → `#EAE5DB` | `#1C1C1C` | `#0B3D2E`
-    - Swatches are a 3×2 grid of split chips (bg / accent + ink dot) with labels beneath.
-  - Marker / Tag `<select>` (beside Theme, independent of palette — never changes the selected palette): `Large Quote` (4.2× lead size), `Medium Quote` (2.4×), `Small Quote` (1.2×, inline, cap-height aligned on line 1), alert pills `BREAKING` / `RESULT` / `UPDATE` (accent-colored, enlarged: 2.6× font-height pill), `Off`. Large/Medium quote marks and alert pills sit above the first line with the same gap of 0.62× lead size from the text block's top edge.
-- **Typography & Canvas Logic:**
-  - Zero filler metadata (no faux issue numbers, volume markers, dates). No top band.
-  - `Shuffle` cycles deterministically through 6 layouts: Double Keyline Frame, Left Accent Bar, Attribution Rule, Corner Brackets, Short Accent Bar, Centered Poster.
-  - Attribution always sits directly beneath the quote (never pinned to the canvas bottom). Layouts use no full-width double rules.
-  - Responsive auto-scaling typography and line wrapping preventing edge clipping. All Canvas draws are gated behind `document.fonts.ready`.
-- **Action Suite & Saved Cards:**
-  - Button layout (2×2 grid below canvas): Row 1 `Shuffle Style` + `Save Card`; Row 2 `Copy Image` + `Download PNG`. `Download PNG` is the solid Deep Emerald primary button; the other three are outlined secondary buttons.
-  - `Save Card`: persists a JSON recipe `{ id, text, source, footer, theme, palette, gradient, marker, ratio, layoutIndex, savedAt }` in `localStorage` (`vk_quote_saved_cards`, max 12, <1KB each — no PNG data URLs). Thumbnails are re-rendered from recipes; tapping restores, × deletes, `Download All Saved` renders each recipe to PNG when 2+ exist.
-  - "Copy Image": Asynchronous `navigator.clipboard.write([new ClipboardItem({'image/png': blob})])` with toast confirmation.
-  - "Download PNG": High-resolution PNG file download.
-
-### Drawer 4: Snap Chart (HTML5 Canvas Graphic Maker)
-- **Engine:** 100% zero-dependency HTML5 Canvas rendering. Drawing is gated on `document.fonts.load` (Oswald, Space Grotesk, Inter) so offline fonts are decoded first.
-- **Shell:** Header "Snap Chart"; pinned live preview (4:5 default, 1:1, 9:16) with a 3-way template toggle directly beneath it: `Race Lanes | Big Stat | Waffle`. Pinned footer: `Copy Image` (secondary) and `Download PNG` (primary).
-- **Shared controls (same order for every template):** Status pill (None / UPDATE / BREAKING, plain text), Auto timestamp toggle (`HH:MM, DD MMM` outlined pill, set at export time), Headline + Sub-headline, Source/Location line (footer left, `PRESSPADI` footer right), Theme (Dark `#0B3D2E` / Light `#F8FAFC`), Aspect ratio, Accent swatches + custom colour.
-- **Contrast:** Dark theme offers luminous accents (Gold, Acid Lime, Sky, Coral, Cream); Light theme offers rich dark accents (Emerald, Cobalt, Burgundy, Amber-Bronze, Slate). Any accent or party colour below 3.0:1 against the background is nudged automatically; pill/badge text colour is chosen by luminance.
-- **Race Lanes:** 1-3 contenders; quick presets (from `VK_DATA.snapChart.presets`); Segmented Blocks (<=40 units) or Solid Bar; optional dashed `TARGET: X` line and total units. Per contender: name, party (APC, NDC, ADC, PDP, LP, NNPP, APM or Custom colour), optional circular portrait (falls back to `icon-person`), `-`/`+` score steppers. Layout scales vertically to fill 4:5 and 9:16.
-- **Big Stat:** Hero value + short label over a low-opacity backdrop (Nigeria Map from `icons/icon-ng-map.svg`, People Grid, Ballot Grid) with a radial scrim behind the number.
-- **Waffle:** Part/Total inputs with live % readout, short label, centred big %, 10x10 grid filled bottom-up in the accent colour, footnote `X of Y`.
-- **Export:** PNG download, or `ClipboardItem` copy with download fallback and toast.
+### Drawer 3: Graphic Studio (HTML5 Canvas Graphic Maker: Quote · Race · Stat · Waffle)
+- **Engine:** 100% zero-dependency HTML5 Canvas. Replaces the former Quote Card and Snap Chart drawers (both removed; their saved-card storage `vk_quote_saved_cards` is deleted, not migrated). Drawing is gated on `document.fonts.load` (Oswald, Space Grotesk, Playfair Display, Inter, Montserrat) plus loading of the icon SVGs, so offline fonts and glyphs are ready first.
+- **Shell:** One home card "Graphic Studio" (`drawer-graphic`). Sticky live preview (max 31vh, expandable to 68vh via the expand button or a double-tap/double-click on the canvas) with a 4-way mode toggle beneath it: `Quote | Race | Stat | Waffle`. Action row: `Shuffle Style` (Quote and Stat only) and `Add to Gallery` (all modes). Pinned bottom bar: `Copy`, `Share`, `Download` (Notepad button style; Download is the emerald primary).
+- **Shared controls (identical order for every mode, below the mode fields):** Status Flag (`None | Update | Breaking | Custom` with a free-text field for Custom), Auto timestamp toggle (`HH:MM, DD MMM`, set at export time), Footer Text (optional, no PRESSPADI watermark anywhere), Aspect Ratio (`4:5` 1080×1350 default, `1:1` 1080×1080, `9:16` 1080×1920), Theme, Palette.
+- **Themes:** `Impact` (Oswald / Space Grotesk), `Classic` (Playfair Display / Inter), `Modern` (Space Grotesk / Montserrat). Quote marks are drawn as vector marks per theme (blocks, curl, slash).
+- **Palettes (from `VK_DATA.graphicStudio.palettes`):** `Urgent`, `Night`, `Mono`, `Cool`, `Eco`, `Ruby`, shown as compact buttons with overlapping bg/accent dots, plus a `Solid | Gradient` toggle. Tapping the active palette again swaps its background and accent colours (shown with [`icons/icon-cycle.svg`](icons/icon-cycle.svg)).
+- **Quote:** Quote Text (word-count hint, soft warning over 45 words), Source / Author, Quote Size (`Large | Medium | Small | Off`). `Shuffle Style` cycles the layouts available for the theme. Defaults: `Every vote must count, and every count must be seen to be transparent.` / `Election Observer Briefing`.
+- **Race:** Headline, optional Subtitle, bar style (Segmented Blocks, auto-switch to Solid above 40 units, or Solid Bar), optional Target line and Total units, 1-4 contenders (name, party code, colour, optional portrait photo with person-icon fallback, score steppers), Background (`None | Map | People | Ballot`). Party colours come from the 22 registered parties in `VK_DATA.graphicStudio.parties`; a custom colour overrides them.
+- **Stat:** Headline, Number, Subtitle, Background (`None | Map | People | Ballot`); `Shuffle Style` cycles four number styles (solid, shadow, outline, offset).
+- **Waffle:** Headline, Part and Total with a live percentage readout, Subtitle; 10×10 grid.
+- **Backdrop glyphs:** Map, People and Ballot backdrops and the default contender avatar are drawn from [`icons/icon-ng-map.svg`](icons/icon-ng-map.svg), [`icons/icon-person.svg`](icons/icon-person.svg) and [`icons/icon-ballot.svg`](icons/icon-ballot.svg), tinted to the palette; no inline Path2D glyphs.
+- **Gallery:** `Add to Gallery` stores a JSON recipe (no PNG data URLs, portraits are not stored) in `localStorage` key `vk_graphic_studio_gallery`, max 12. Thumbnails are re-rendered from recipes; tap restores, × deletes, `Download All` appears when 2+ items exist.
+- **Export:** `Copy` uses async `ClipboardItem` with download fallback; `Share` uses the Web Share API with files, falling back to download; `Download` saves a PNG. The timestamp is generated fresh at export.
 
 ### Drawer 5: Field Dispatch (Structured Field Notes → WhatsApp)
 - **Persistent Location Context:**

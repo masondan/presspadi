@@ -36,7 +36,7 @@ presspadi/
 ├── sw.js                 # Service worker with cache-first strategy for app shell, fonts, and icons
 ├── AGENTS.md             # Agent principles, constraints, workflow rules, and file map
 ├── MILESTONES.md         # Project implementation status, completed features, and next tasks
-├── quote-card-prompt.md  # Detailed prompt specification for QuoteCard Express canvas tool
+├── quote-card-prompt.md  # Original prompt specification for the Graphic Studio quote mode
 ├── docs/
 │   └── spec.md           # Exhaustive feature specifications for all 8 drawers & safeguards
 ├── fonts/                # 15 local variable TTF font files (Inter, Cormorant, Newsreader, etc.)
@@ -46,8 +46,7 @@ presspadi/
 ## The 8 Interactive Drawers (Overview)
 1. **Pocket Law:** Electoral Act 2026 scenario accordions with keyword search (reads from [`data.js`](data.js)).
 2. **EC8A Check:** Form EC8A arithmetic calculator flagging over-voting, turnout, and inconclusive lead risk.
-3. **Quote Card:** High-resolution standalone Canvas social quote card generator with 3 themes, 6 shuffle layouts and 6 palettes.
-4. **Snap Chart:** Pure HTML5 Canvas graphic maker with 3 templates (Race Lanes, Big Stat, Waffle), Dark/Light themes, contrast-safe accents + PNG download/copy.
+3. **Graphic Studio:** Unified Canvas graphic maker with 4 modes (Quote, Race, Stat, Waffle), 3 themes, 3 aspect ratios, 6 palettes, status flag, auto timestamp, gallery + PNG copy/share/download.
 5. **Field Dispatch:** Polling unit notepad with quick status chips, localStorage persistence, and WhatsApp export.
 6. **Contacts & Safety:** Editable newsroom contacts, Nigerian emergency hotlines, and 6-point safety checklist.
 7. **Verify:** Structured election reporting AI prompt builders with 1-tap copy (zero data sent to server).

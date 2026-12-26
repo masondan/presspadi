@@ -12,7 +12,7 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
 |---|---|---|
 | **Milestone 1: Foundation & Core Shell** | Completed | App shell, PWA manifest, service worker caching, local fonts, civic theme |
 | **Milestone 2: Field Tools (Drawers 1, 2, 5, 6, 7, 8)** | Completed | Pocket Law, EC8A Check, Field Dispatch, Contacts, Verify, Links |
-| **Milestone 3: Canvas Graphic Engines (Drawers 3 & 4)** | Completed | Snap Chart and QuoteCard Express Canvas generators with export pipelines |
+| **Milestone 3: Canvas Graphic Engines (Drawer 3)** | Completed | Unified Graphic Studio (Quote, Race, Stat, Waffle) Canvas generator with export pipeline |
 | **Milestone 4: Offline Verification, Accessibility & Deployment** | In Progress | Full offline audit, Tailwind CDN independence, mobile device testing, deploy |
 
 ---
@@ -63,27 +63,21 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
   - Practical mobile audio recording to NotebookLM workflow advice card.
 
 ### Milestone 3: Canvas Graphic Engines (COMPLETED)
-- [x] **Drawer 4: Snap Chart** (redesigned: Race Lanes · Big Stat · Waffle)
-  - Pure HTML5 Canvas; shared status pill, auto timestamp, 2-deck headline, source footer, Dark/Light theme, 3 aspect ratios, contrast-safe accents.
-  - Race Lanes (blocks/solid bar, target line, portraits, party colours), Big Stat (Nigeria map / people / ballot backdrops), Waffle (10x10 %).
-  - Party colours, presets and accents live in `VK_DATA.snapChart` ([`data.js`](data.js)); icons cached in [`sw.js`](sw.js) (`presspadi-v13`).
-  - Download PNG + Copy Image (ClipboardItem with download fallback).
-- [x] **Drawer 3: QuoteCard Express** ([`index.html:1751`](index.html:1751))
-  - Pure HTML5 Canvas generator matching specification.
-  - Overhauled: 3 themes (Impact, Classic, Modern) with vector quote marks from `icons/icon-quote-*.svg`; 6 shuffle layouts; 6 election palettes + Solid/Gradient toggle.
-  - Increased quote-mark/tag-to-text spacing (equal gap) and enlarged alert pills.
-  - Combined Marker / Tag dropdown (Large/Medium/Small quotes, BREAKING/RESULT/UPDATE pills, Off), independent of palette.
-  - Aspect ratio switcher (4:5, 1:1, 9:16); sticky live preview; split palette swatches; button hierarchy.
-  - Saved Cards: lightweight JSON recipes in `localStorage` (no PNG data URLs), thumbnails re-rendered, recall, delete, batch download.
-  - Asynchronous PNG clipboard copy and high-res PNG download.
-  - `document.fonts.ready` synchronization guard.
+- [x] **Drawer 3: Graphic Studio** (merged Quote Card + Snap Chart; replaces the old Quote Card and Snap Chart drawers, which are removed)
+  - One drawer, four modes (Quote · Race · Stat · Waffle) on pure HTML5 Canvas; sticky live preview with expand button and double-tap expand; 3 themes (Impact, Classic, Modern); 3 aspect ratios (4:5, 1:1, 9:16).
+  - Shared controls in one order for every mode: Status Flag (None / Update / Breaking / Custom), Auto timestamp, Footer Text, Aspect Ratio, Theme, Palette (Urgent, Night, Mono, Cool, Eco, Ruby; Solid/Gradient; tap the active palette again to swap its colours, shown with `icons/icon-cycle.svg`). No PRESSPADI watermark.
+  - Race: 1-4 contenders, 22 registered parties, blocks/solid bar, target line, portraits. Stat: big number with 4 number styles and Map/People/Ballot backdrops. Waffle: 10x10 share grid.
+  - Backdrop and avatar glyphs load from `icons/icon-ng-map.svg`, `icon-ballot.svg`, `icon-person.svg` before drawing; no inline Path2D glyphs.
+  - Parties and palettes live in `VK_DATA.graphicStudio` ([`data.js`](data.js)); icons cached in [`sw.js`](sw.js) (`presspadi-v55`).
+  - Gallery: JSON recipes in `localStorage` (`vk_graphic_studio_gallery`, max 12), thumbnails re-rendered, restore, delete, Download All. Old `vk_quote_saved_cards` data is deleted, not migrated.
+  - Copy Image (ClipboardItem with download fallback), Share (Web Share files with download fallback), Download PNG. All drawing gated behind `document.fonts` load + icon load.
 
 ---
 
 ## What Is Next (Milestone 4: Offline Verification, Hardening & Deployment)
 
 1. **Tailwind Offline Fallback Hardening:**
-   - The app currently references `<script src="https://cdn.tailwindcss.com"></script>`. On devices with zero initial cache, the Tailwind CDN JIT compiler will not load. Ensure all critical layout and drawer utility classes are fully mirrored in the local `<style>` block in [`index.html`](index.html) so the app renders cleanly even if the CDN script fails completely.
+   - The app currently references `<script src="https://cdn.tailwindcss.com"></script>`. On devices with zero initial cache, the Tailwind CDN JIT compiler will not load. Ensure all critical layout and drawer utility classes are fully mirrored in the local `<style>` block in [`index.html`](index.html) so the app renders cleanly even if the CDN script fails completely. The Graphic Studio merge deliberately kept the CDN and its existing Tailwind classes; its removal is this task, and the Graphic Studio drawer must be included in the audit.
 2. **Offline PWA Installation & Service Worker Lifecycle QA:**
    - Validate service worker installation and precaching behavior across diverse browsers (Chrome Android, Safari iOS, desktop).
    - Test offline startup in airplane mode after initial install.

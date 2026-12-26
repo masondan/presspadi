@@ -289,39 +289,41 @@ const VK_DATA = {
   },
 
   // ---------------------------------------------------------------------
-  // SNAP CHART — party colours, Race Lanes presets, theme-safe accents
+  // GRAPHIC STUDIO — party colours and palettes (Quote, Race, Stat, Waffle)
   // ---------------------------------------------------------------------
-  snapChart: {
+  graphicStudio: {
     parties: [
-      { code: "APC",  color: "#1F5FBF" },
-      { code: "NDC",  color: "#0E9F8E" },
-      { code: "ADC",  color: "#2E7D32" },
-      { code: "PDP",  color: "#D32F2F" },
-      { code: "LP",   color: "#16A34A" },
-      { code: "NNPP", color: "#F97316" },
-      { code: "APM",  color: "#7C3AED" }
+      { code: "A",    name: "Accord",                          color: "#1E9E4A" },
+      { code: "AA",   name: "Action Alliance",                 color: "#2E8B3E" },
+      { code: "AAC",  name: "African Action Congress",         color: "#D62828" },
+      { code: "ADC",  name: "African Democratic Congress",     color: "#1F4E9C" },
+      { code: "ADP",  name: "Action Democratic Party",         color: "#1F5FBF" },
+      { code: "APC",  name: "All Progressives Congress",       color: "#1A6BB5" },
+      { code: "APGA", name: "All Progressives Grand Alliance", color: "#0B8A3C" },
+      { code: "APM",  name: "Allied Peoples Movement",         color: "#2E9E4F" },
+      { code: "APP",  name: "Action Peoples Party",            color: "#D9262C" },
+      { code: "BP",   name: "Boot Party",                      color: "#222222" },
+      { code: "DLA",  name: "Democratic Leadership Alliance",  color: "#1B6EC2" },
+      { code: "LP",   name: "Labour Party",                    color: "#C8102E" },
+      { code: "NDP",  name: "National Democratic Party",       color: "#FF8C00" },
+      { code: "NRM",  name: "National Rescue Movement",        color: "#2A8C3F" },
+      { code: "NNPP", name: "New Nigeria Peoples Party",       color: "#049603" },
+      { code: "NDC",  name: "Nigeria Democratic Congress",     color: "#3E4095" },
+      { code: "PDP",  name: "Peoples Democratic Party",        color: "#0B8F3A" },
+      { code: "PRP",  name: "Peoples Redemption Party",        color: "#D62828" },
+      { code: "SDP",  name: "Social Democratic Party",         color: "#1B5FAA" },
+      { code: "YP",   name: "Youth Party",                     color: "#2E9E4F" },
+      { code: "YPP",  name: "Young Progressives Party",        color: "#C8102E" },
+      { code: "ZLP",  name: "Zenith Labour Party",             color: "#1F8A4C" }
     ],
-    presets: [
-      { id: "pres-spread", label: "Presidential Spread (25/37)", count: 2, target: 25, total: 37, title: "Presidential spread", subtitle: "States where the 25% threshold is met" },
-      { id: "gov-lga",     label: "Gov LGA Spread",              count: 2, target: 0,  total: 0,  title: "LGAs won",            subtitle: "" },
-      { id: "pu-report",   label: "PU Reporting",                count: 2, target: 0,  total: 0,  title: "Polling units reporting", subtitle: "" }
-    ],
-    accents: {
-      dark: [
-        { label: "Gold",      hex: "#F3D28B" },
-        { label: "Acid Lime", hex: "#D4F238" },
-        { label: "Sky",       hex: "#7DD3FC" },
-        { label: "Coral",     hex: "#FB7185" },
-        { label: "Cream",     hex: "#FAF6EE" }
-      ],
-      light: [
-        { label: "Emerald",      hex: "#0B3D2E" },
-        { label: "Cobalt",       hex: "#173F9C" },
-        { label: "Burgundy",     hex: "#6B1D33" },
-        { label: "Amber-Bronze", hex: "#9A5B13" },
-        { label: "Slate",        hex: "#1E293B" }
-      ]
-    }
+    palettes: [
+      { id: "urgent",   label: "Urgent", bg: "#991B1B", grad: "#5C0B0B", ink: "#FFFBF2", accent: "#FACC15", dark: true },
+      { id: "midnight", label: "Night",  bg: "#102A56", grad: "#0A1931", ink: "#F8FAFC", accent: "#60A5FA", dark: true },
+      { id: "mono",     label: "Mono",   bg: "#111214", grad: "#27272A", ink: "#F8FAFC", accent: "#F4F4F5", dark: true },
+      { id: "cool",     label: "Cool",   bg: "#E0F2FE", grad: "#BAE6FD", ink: "#0C2A44", accent: "#0369A1", dark: false },
+      { id: "delta",    label: "Eco",    bg: "#0B3D2E", grad: "#06241B", ink: "#FAF6EE", accent: "#E2AC55", dark: true },
+      { id: "natural",  label: "Ruby",   bg: "#F7F5F0", grad: "#EAE5DB", ink: "#1C1C1C", accent: "#7F1D1D", dark: false, gradMix: 0.6 }
+    ]
   }
 };
 
