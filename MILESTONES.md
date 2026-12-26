@@ -44,7 +44,7 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
 - [x] **Drawer 5: Notepad** (formerly Field Dispatch) ([`index.html:1169`](index.html:1169))
   - Minimalist auto-growing notepad with draft auto-save to `localStorage`.
   - Collapsible "Location (Optional)" dropdown (State / LGA / Ward, Polling Unit Code), sticky across sessions.
-  - Single action row: Copy Text, Send to WhatsApp, New Note (primary emerald).
+  - Four-button action row: Copy, Share, Export (.txt with preserved line breaks, download icon), New (primary emerald).
   - "New Note" commits the note to History and clears the pad; edits to a reopened note update in place.
   - Collapsible History with reopen (tap or edit icon) and delete (trash icon) with Cancel/Delete confirm bar.
   - Status chips, media and editor-call toggles removed.

@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+<title>PressPadi · Graphic Studio</title>
+<meta name="theme-color" content="#0B3D2E" />
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Preview-only Google Fonts fallback matching PressPadi's local ./fonts/ families.
+     In VSC, replace this link with your existing local @font-face declarations. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&family=Oswald:wght@600;700&family=Playfair+Display:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --vk-emerald: #0B3D2E;
+    --vk-emerald-dark: #082C21;
+    --vk-slate: #0F172A;
+    --vk-bg: #F8FAFC;
+    --vk-border: #E2E8F0;
+    --vk-red: #DC2626;
+    --vk-amber: #B45309;
+  }
+
+  * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #E2E8F0;
+    color: var(--vk-slate);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    height: 100%;
+  }
+
+  /* 480px mobile studio column on desktop, full width on mobile */
+  .gs-shell {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--vk-bg);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 0 0 1px rgba(15,23,42,0.06), 0 10px 40px rgba(15,23,42,0.14);
+  }
+
+  .gs-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--vk-emerald);
+    color: #fff;
+    min-height: 56px;
+  }
+
+  .gs-body {
+    flex: 1 1 auto;
+    padding: 0 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Sticky Preview Container */
+  .gs-sticky-preview {
+    position: sticky;
+    top: 56px;
+    z-index: 15;
+    margin: 0 -16px;
+    padding: 12px 16px 10px;
+    background: var(--vk-bg);
+    border-bottom: 1px solid var(--vk-border);
+  }
+
+  .gs-canvas-wrap {
+    position: relative;
+    background: #E2E8F0;
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--vk-border);
+    cursor: pointer;
+    user-select: none;
+    transition: padding 200ms ease;
+  }
+
+  .gs-canvas-wrap canvas {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 31vh;
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(15,23,42,0.14);
+    transition: max-height 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gs-canvas-wrap.is-expanded canvas {
+    max-height: 68vh;
+  }
+
+  .gs-expand-btn {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.72);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+    cursor: pointer;
+  }
+  .gs-expand-btn:active { transform: scale(0.94); }
+
+  /* Segmented Control (shared rounded rectangle) */
+  .vk-segmented {
+    display: flex;
+    background: #fff;
+    border: 1px solid var(--vk-border);
+    border-radius: 12px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .vk-seg-btn {
+    flex: 1 1 0;
+    min-height: 38px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #475569;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+  .vk-seg-btn.active {
+    background: var(--vk-emerald);
+    color: #fff;
+  }
+
+  /* Buttons */
+  .vk-tap { min-height: 44px; cursor: pointer; }
+  .vk-btn-primary {
+    background: var(--vk-emerald);
+    color: #fff;
+    border: 1px solid var(--vk-emerald);
+  }
+  .vk-btn-primary:active { opacity: 0.9; }
+  .vk-btn-secondary {
+    background: #fff;
+    color: var(--vk-emerald);
+    border: 1.5px solid var(--vk-emerald);
+  }
+  .vk-btn-secondary:active { background: #ECFDF5; }
+
+  /* Compact Palette Buttons: [overlapping circles] Label */
+  .gs-palette-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 10px;
+    border-radius: 12px;
+    border: 1.5px solid var(--vk-border);
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 120ms ease, background-color 120ms ease;
+  }
+  .gs-palette-btn.active {
+    border-color: var(--vk-emerald);
+    background: #ECFDF5;
+  }
+  .gs-pal-dots {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .gs-pal-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(15,23,42,0.18);
+  }
+  .gs-pal-dot + .gs-pal-dot {
+    margin-left: -7px;
+  }
+  .gs-pal-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--vk-slate);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .gs-palette-btn.active .gs-pal-label {
+    color: var(--vk-emerald);
+    font-weight: 700;
+  }
+  .gs-pal-cycle {
+    width: 13px;
+    height: 13px;
+    margin-left: auto;
+    color: var(--vk-emerald);
+    opacity: 0.72;
+    flex-shrink: 0;
+  }
+  input.vk-switch {
+    -webkit-appearance: none;
+    appearance: none;
+    position: relative;
+    width: 46px;
+    height: 28px;
+    border-radius: 9999px;
+    background: #CBD5E1;
+    border: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 150ms ease;
+  }
+  input.vk-switch::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+    transition: transform 150ms ease;
+  }
+  input.vk-switch:checked { background: var(--vk-emerald); }
+  input.vk-switch:checked::before { transform: translateX(18px); }
+
+  /* Hide number spinners */
+  .vk-no-spin { -moz-appearance: textfield; appearance: textfield; }
+  .vk-no-spin::-webkit-outer-spin-button,
+  .vk-no-spin::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+  /* Stepper & chips */
+  .sc-step-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid var(--vk-border);
+    background: #fff;
+    color: var(--vk-emerald);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .sc-step-btn:active { background: #ECFDF5; }
+
+  .sc-color-btn {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 2px solid var(--vk-border);
+    overflow: hidden;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .sc-color-btn input[type="color"] {
+    position: absolute;
+    inset: -6px;
+    width: calc(100% + 12px);
+    height: calc(100% + 12px);
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    opacity: 0;
+  }
+
+  /* Saved Gallery Strip */
+  .vk-saved-look {
+    position: relative;
+    flex: 0 0 auto;
+    width: 64px;
+    height: 80px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid var(--vk-border);
+    background: #fff;
+  }
+  .vk-saved-look .vk-saved-open {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .vk-saved-look canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .vk-saved-look .vk-saved-badge {
+    position: absolute;
+    left: 2px;
+    bottom: 2px;
+    font-size: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: rgba(15,23,42,0.78);
+    color: #fff;
+    pointer-events: none;
+  }
+  .vk-saved-look .vk-saved-delete {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    border: 0;
+    background: rgba(15,23,42,0.78);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  /* Sticky Bottom Action Bar (Copy | Share | Download) */
+  .gs-footer-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    background: var(--vk-bg);
+    border-top: 1px solid var(--vk-border);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  /* Toast */
+  #vk-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 78px;
+    transform: translateX(-50%) translateY(10px);
+    background: var(--vk-slate);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 18px;
+    border-radius: 9999px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+    transition: opacity 180ms ease, transform 180ms ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  }
+  #vk-toast.vk-show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .gs-hide { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="gs-shell" role="dialog" aria-label="Graphic Studio">
+
+  <!-- Header -->
+  <header class="gs-topbar">
+    <div class="flex items-center gap-2">
+      <svg class="w-5 h-5 text-emerald-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <path d="M7 14l3-3 4 4 3-5" />
+      </svg>
+      <h1 class="font-semibold text-[16px] tracking-tight">Graphic Studio</h1>
+    </div>
+  </header>
+
+  <main class="gs-body">
+
+    <!-- Sticky Preview + 4-Way Mode Toggle -->
+    <div class="gs-sticky-preview">
+      <div class="gs-canvas-wrap" id="gs-canvas-wrap" title="Double-tap to expand or collapse">
+        <canvas id="gs-canvas" width="1080" height="1350"></canvas>
+        <button type="button" id="gs-expand-btn" class="gs-expand-btn" aria-label="Expand preview" title="Expand preview">
+          <svg id="gs-expand-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9" />
+            <polyline points="9 21 3 21 3 15" />
+            <line x1="21" y1="3" x2="14" y2="10" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="vk-segmented mt-2.5" role="group" aria-label="Graphic mode">
+        <button type="button" class="vk-seg-btn gs-mode-btn active" data-mode="quote">Quote</button>
+        <button type="button" class="vk-seg-btn gs-mode-btn" data-mode="race">Race</button>
+        <button type="button" class="vk-seg-btn gs-mode-btn" data-mode="stat">Stat</button>
+        <button type="button" class="vk-seg-btn gs-mode-btn" data-mode="waffle">Waffle</button>
+      </div>
+    </div>
+
+    <!-- Action Row: Shuffle Style (Quote only) + Add to Gallery (all modes) -->
+    <div class="flex gap-2">
+      <button type="button" id="gs-shuffle-btn" class="vk-btn-secondary vk-tap flex-1 flex items-center justify-center gap-1.5 rounded-xl font-semibold text-[13px]">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        Shuffle Style
+      </button>
+      <button type="button" id="gs-save-btn" class="vk-btn-secondary vk-tap flex-1 flex items-center justify-center gap-1.5 rounded-xl font-semibold text-[13px]">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        Add to Gallery
+      </button>
+    </div>
+
+    <!-- Unified Saved Gallery Strip -->
+    <div id="gs-gallery-wrap" class="gs-hide">
+      <div class="flex items-center justify-between mb-1.5">
+        <p class="text-[12px] font-semibold text-slate-600">Gallery</p>
+        <button type="button" id="gs-download-all-btn" class="gs-hide text-[11px] font-semibold text-[var(--vk-emerald)] px-2 py-1">Download All</button>
+      </div>
+      <div id="gs-gallery" class="flex gap-2 overflow-x-auto pb-1"></div>
+    </div>
+
+    <!-- ================================================================
+         MODE-SPECIFIC INPUTS
+         ================================================================ -->
+
+    <!-- 1. QUOTE FIELDS -->
+    <section id="gs-fields-quote" class="space-y-2.5">
+      <label class="block">
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] font-medium text-slate-500">Quote Text</span>
+          <span id="gs-word-count" class="text-[11px] font-medium text-slate-400">12 words</span>
+        </div>
+        <textarea id="gs-quote-text" rows="3" placeholder="Enter a verified quote..."
+          class="mt-1 w-full px-3 py-2 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-none">Every vote must count, and every count must be seen to be transparent.</textarea>
+        <p id="gs-word-warn" class="gs-hide mt-1 text-[11.5px] font-medium text-amber-700">Long quotes shrink on social cards — aim for under 45 words for best readability.</p>
+      </label>
+
+      <label class="block">
+        <span class="text-[12px] font-medium text-slate-500">Source / Author</span>
+        <textarea id="gs-quote-source" rows="1" placeholder="e.g. Observer Briefing"
+          class="mt-1 w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-none">Election Observer Briefing</textarea>
+      </label>
+
+      <label class="block">
+        <span class="text-[12px] font-medium text-slate-500">Quote Size</span>
+        <select id="gs-quote-marker" class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]">
+          <optgroup label="Quote Marks">
+            <option value="quote-large">Large Quote</option>
+            <option value="quote-medium">Medium Quote</option>
+            <option value="quote-small">Small Quote</option>
+          </optgroup>
+          <optgroup label="None">
+            <option value="off">Off</option>
+          </optgroup>
+        </select>
+      </label>
+    </section>
+
+    <!-- 2. RACE LANES FIELDS -->
+    <section id="gs-fields-race" class="gs-hide space-y-3">
+      <label class="block">
+        <span class="text-[12px] font-medium text-slate-500">Headline</span>
+        <input type="text" id="gs-race-headline" maxlength="80" placeholder="e.g. Election Results"
+          class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+      </label>
+      <label class="block">
+        <span class="text-[12px] font-medium text-slate-500">Subtitle (optional)</span>
+        <input type="text" id="gs-race-sub" maxlength="80" placeholder="e.g. States meeting the threshold"
+          class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+      </label>
+
+      <div>
+        <span class="text-[12px] font-medium text-slate-500">Bar style</span>
+        <div class="vk-segmented mt-1" role="group" aria-label="Bar style">
+          <button type="button" class="vk-seg-btn gs-barstyle-btn active" data-style="blocks">Segmented Blocks</button>
+          <button type="button" class="vk-seg-btn gs-barstyle-btn" data-style="solid">Solid Bar</button>
+        </div>
+        <p id="gs-style-hint" class="gs-hide mt-1 text-[11.5px] text-amber-700">Over 40 units — automatically switched to Solid Bar for clarity.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <label class="block">
+          <span class="text-[12px] font-medium text-slate-500">Target line (optional)</span>
+          <input type="number" inputmode="numeric" min="0" id="gs-race-target" placeholder="e.g. 25"
+            class="vk-no-spin mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[15px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+        </label>
+        <label class="block">
+          <span class="text-[12px] font-medium text-slate-500">Total units (optional)</span>
+          <input type="number" inputmode="numeric" min="0" id="gs-race-total" placeholder="e.g. 37"
+            class="vk-no-spin mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[15px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+        </label>
+      </div>
+
+      <div id="gs-lane-editors" class="space-y-2.5"></div>
+
+      <button type="button" id="gs-add-contender-btn" class="vk-btn-secondary vk-tap w-full flex items-center justify-center gap-1.5 rounded-xl font-semibold text-[13px] border-dashed">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Contender
+      </button>
+
+      <div>
+        <span class="text-[12px] font-medium text-slate-500">Background</span>
+        <div class="vk-segmented mt-1" role="group" aria-label="Background">
+          <button type="button" class="vk-seg-btn gs-race-bg-btn active" data-bg="none">None</button>
+          <button type="button" class="vk-seg-btn gs-race-bg-btn" data-bg="map">Map</button>
+          <button type="button" class="vk-seg-btn gs-race-bg-btn" data-bg="people">People</button>
+          <button type="button" class="vk-seg-btn gs-race-bg-btn" data-bg="ballot">Ballot</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BIG STAT FIELDS -->
+    <section id="gs-fields-stat" class="gs-hide space-y-2.5">
+      <label class="block">
+        <span class="text-[12px] font-medium text-slate-500">Headline</span>
+        <input type="text" id="gs-stat-headline" maxlength="80" placeholder="e.g. Polling Unit Update"
+          class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+      </label>
+      <label class="block">
+        <span class="text-[12px] font-medium text-slate-500">Number</span>
+        <input type="text" id="gs-stat-value" maxlength="16" placeholder="e.g. 64.2% or 2,000,000"
+          class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[15px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+      </label>
+      <label class="block">
+        <span class="text-[12px] font-medium text-slate-500">Subtitle</span>
+        <input type="text" id="gs-stat-label" maxlength="60" placeholder="e.g. accredited voters reported"
+          class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+      </label>
+      <div>
+        <span class="text-[12px] font-medium text-slate-500">Background</span>
+        <div class="vk-segmented mt-1" role="group" aria-label="Background">
+          <button type="button" class="vk-seg-btn gs-backdrop-btn" data-backdrop="none">None</button>
+          <button type="button" class="vk-seg-btn gs-backdrop-btn" data-backdrop="map">Map</button>
+          <button type="button" class="vk-seg-btn gs-backdrop-btn active" data-backdrop="people">People</button>
+          <button type="button" class="vk-seg-btn gs-backdrop-btn" data-backdrop="ballot">Ballot</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WAFFLE FIELDS -->
+    <section id="gs-fields-waffle" class="gs-hide space-y-2.5">
+      <label class="block">
+        <span class="text-[12px] font-medium text-slate-500">Headline</span>
+        <input type="text" id="gs-waffle-headline" maxlength="80" placeholder="e.g. Reporting Progress"
+          class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+      </label>
+      <div class="grid grid-cols-2 gap-2.5">
+        <label class="block">
+          <span class="text-[12px] font-medium text-slate-500">Part</span>
+          <input type="number" inputmode="decimal" min="0" id="gs-waffle-part" placeholder="0"
+            class="vk-no-spin mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[15px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+        </label>
+        <label class="block">
+          <span class="text-[12px] font-medium text-slate-500">Total</span>
+          <input type="number" inputmode="decimal" min="0" id="gs-waffle-total" placeholder="100"
+            class="vk-no-spin mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[15px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+        </label>
+      </div>
+      <p class="text-[13px] font-semibold text-slate-600">Share: <span id="gs-waffle-readout">—</span></p>
+      <label class="block">
+        <span class="text-[12px] font-medium text-slate-500">Subtitle</span>
+        <input type="text" id="gs-waffle-label" maxlength="60" placeholder="e.g. polling units uploaded"
+          class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+      </label>
+    </section>
+
+    <!-- ================================================================
+         SHARED CONTROLS (identical order across Quote, Race, Stat, Waffle)
+         ================================================================ -->
+    <section class="space-y-3 pt-3 border-t border-[var(--vk-border)]">
+
+      <!-- Status Flag -->
+      <div>
+        <span class="text-[12px] font-medium text-slate-500">Status Flag</span>
+        <div class="vk-segmented mt-1" role="group" aria-label="Status flag">
+          <button type="button" class="vk-seg-btn gs-status-btn active" data-status="none">None</button>
+          <button type="button" class="vk-seg-btn gs-status-btn" data-status="update">Update</button>
+          <button type="button" class="vk-seg-btn gs-status-btn" data-status="breaking">Breaking</button>
+          <button type="button" class="vk-seg-btn gs-status-btn" data-status="custom">Custom</button>
+        </div>
+        <input type="text" id="gs-status-custom" maxlength="24" placeholder="Add text"
+          class="gs-hide mt-2 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+      </div>
+
+      <!-- Auto Timestamp -->
+      <label class="flex items-center justify-between gap-3 min-h-[44px] rounded-xl border border-[var(--vk-border)] bg-white px-3 cursor-pointer">
+        <span class="text-[13px] font-semibold text-slate-700">Auto timestamp <span class="font-normal text-slate-400">(set at export)</span></span>
+        <input type="checkbox" id="gs-stamp" class="vk-switch" />
+      </label>
+
+      <!-- Footer Text -->
+      <label class="block">
+        <span class="text-[12px] font-medium text-slate-500">Footer Text (optional)</span>
+        <input type="text" id="gs-footer" maxlength="80" placeholder="Brand, Name or Tag"
+          class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+      </label>
+
+      <!-- Aspect Ratio -->
+      <div>
+        <span class="text-[12px] font-medium text-slate-500">Aspect Ratio</span>
+        <div class="vk-segmented mt-1" role="group" aria-label="Aspect ratio">
+          <button type="button" class="vk-seg-btn gs-aspect-btn active" data-aspect="4:5">4:5</button>
+          <button type="button" class="vk-seg-btn gs-aspect-btn" data-aspect="1:1">1:1</button>
+          <button type="button" class="vk-seg-btn gs-aspect-btn" data-aspect="9:16">9:16</button>
+        </div>
+      </div>
+
+      <!-- Theme -->
+      <div>
+        <span class="text-[12px] font-medium text-slate-500">Theme</span>
+        <div class="vk-segmented mt-1" role="group" aria-label="Theme">
+          <button type="button" class="vk-seg-btn gs-theme-btn active" data-theme="impact">Impact</button>
+          <button type="button" class="vk-seg-btn gs-theme-btn" data-theme="classic">Classic</button>
+          <button type="button" class="vk-seg-btn gs-theme-btn" data-theme="modern">Modern</button>
+        </div>
+      </div>
+
+      <!-- Palette + Solid/Gradient -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[12px] font-medium text-slate-500">Palette</span>
+          <div class="vk-segmented" style="width: 152px; padding: 2px;" role="group" aria-label="Background fill">
+            <button type="button" class="vk-seg-btn gs-grad-btn active" style="min-height: 30px; font-size: 11.5px;" data-grad="solid">Solid</button>
+            <button type="button" class="vk-seg-btn gs-grad-btn" style="min-height: 30px; font-size: 11.5px;" data-grad="gradient">Gradient</button>
+          </div>
+        </div>
+        <div id="gs-palette-grid" class="grid grid-cols-3 gap-2"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Sticky Bottom Action Bar: Copy | Share | Download -->
+  <footer class="gs-footer-bar">
+    <div class="grid grid-cols-3 gap-2">
+      <button type="button" id="gs-copy-btn" class="vk-btn-secondary vk-tap flex items-center justify-center gap-1.5 rounded-xl font-semibold text-[13px]">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy
+      </button>
+      <button type="button" id="gs-share-btn" class="vk-btn-secondary vk-tap flex items-center justify-center gap-1.5 rounded-xl font-semibold text-[13px]">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Share
+      </button>
+      <button type="button" id="gs-download-btn" class="vk-btn-primary vk-tap flex items-center justify-center gap-1.5 rounded-xl font-semibold text-[13px]">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download
+      </button>
+    </div>
+  </footer>
+
+</div>
+
+<div id="vk-toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  // =========================================================================
+  // DATA — Move PARTIES into VK_DATA.snapChart.parties in data.js for VSC
+  // =========================================================================
+  const PARTIES = [
+    { code: 'A',    name: 'Accord',                         color: '#1E9E4A' },
+    { code: 'AA',   name: 'Action Alliance',                color: '#2E8B3E' },
+    { code: 'AAC',  name: 'African Action Congress',        color: '#D62828' },
+    { code: 'ADC',  name: 'African Democratic Congress',    color: '#1F4E9C' },
+    { code: 'ADP',  name: 'Action Democratic Party',        color: '#1F5FBF' },
+    { code: 'APC',  name: 'All Progressives Congress',      color: '#1A6BB5' },
+    { code: 'APGA', name: 'All Progressives Grand Alliance',color: '#0B8A3C' },
+    { code: 'APM',  name: 'Allied Peoples Movement',        color: '#2E9E4F' },
+    { code: 'APP',  name: 'Action Peoples Party',           color: '#D9262C' },
+    { code: 'BP',   name: 'Boot Party',                     color: '#222222' },
+    { code: 'DLA',  name: 'Democratic Leadership Alliance', color: '#1B6EC2' },
+    { code: 'LP',   name: 'Labour Party',                   color: '#C8102E' },
+    { code: 'NDP',  name: 'National Democratic Party',      color: '#FF8C00' },
+    { code: 'NRM',  name: 'National Rescue Movement',       color: '#2A8C3F' },
+    { code: 'NNPP', name: 'New Nigeria Peoples Party',      color: '#049603' },
+    { code: 'NDC',  name: 'Nigeria Democratic Congress',    color: '#3E4095' },
+    { code: 'PDP',  name: 'Peoples Democratic Party',       color: '#0B8F3A' },
+    { code: 'PRP',  name: 'Peoples Redemption Party',       color: '#D62828' },
+    { code: 'SDP',  name: 'Social Democratic Party',        color: '#1B5FAA' },
+    { code: 'YP',   name: 'Youth Party',                    color: '#2E9E4F' },
+    { code: 'YPP',  name: 'Young Progressives Party',       color: '#C8102E' },
+    { code: 'ZLP',  name: 'Zenith Labour Party',            color: '#1F8A4C' }
+  ];
+  const PARTY_MAP = {};
+  PARTIES.forEach((p) => { PARTY_MAP[p.code] = p.color; });
+
+  const PALETTES = [
+    { id: 'urgent',   label: 'Urgent',   bg: '#991B1B', grad: '#5C0B0B', ink: '#FFFBF2', accent: '#FACC15', dark: true },
+    { id: 'midnight', label: 'Night',    bg: '#102A56', grad: '#0A1931', ink: '#F8FAFC', accent: '#60A5FA', dark: true },
+    { id: 'mono',     label: 'Mono',     bg: '#111214', grad: '#27272A', ink: '#F8FAFC', accent: '#F4F4F5', dark: true },
+    { id: 'cool',     label: 'Cool',     bg: '#E0F2FE', grad: '#BAE6FD', ink: '#0C2A44', accent: '#0369A1', dark: false },
+    { id: 'delta',    label: 'Eco',      bg: '#0B3D2E', grad: '#06241B', ink: '#FAF6EE', accent: '#E2AC55', dark: true },
+    { id: 'natural',  label: 'Ruby',     bg: '#F7F5F0', grad: '#EAE5DB', ink: '#1C1C1C', accent: '#7F1D1D', dark: false, gradMix: 0.6 }
+  ];
+  const PAL_MAP = {};
+  PALETTES.forEach((p) => { PAL_MAP[p.id] = p; });
+
+  const THEMES = {
+    impact: {
+      lead: 'Oswald', leadWeight: 700, leadFallback: 'sans-serif', leadTrack: -0.01, lh: 1.12,
+      attr: 'Space Grotesk', attrWeight: 700, attrTrack: 0.16, mark: 'blocks',
+      radius: 4, chartHead: 'Oswald', chartNum: 'Oswald', statNum: 'Oswald', capsHead: false
+    },
+    classic: {
+      lead: 'Playfair Display', leadWeight: 700, leadFallback: 'serif', leadTrack: 0, lh: 1.2,
+      attr: 'Inter', attrWeight: 600, attrTrack: 0.15, mark: 'curl',
+      radius: 2, chartHead: 'Playfair Display', chartNum: 'Oswald', statNum: 'Playfair Display', capsHead: false
+    },
+    modern: {
+      lead: 'Space Grotesk', leadWeight: 600, leadFallback: 'sans-serif', leadTrack: -0.01, lh: 1.18,
+      attr: 'Montserrat', attrWeight: 700, attrTrack: 0.15, mark: 'slash',
+      radius: 14, chartHead: 'Space Grotesk', chartNum: 'Space Grotesk', statNum: 'Space Grotesk', capsHead: false
+    }
+  };
+
+  // Inline SVG paths for Quote Marks & Grid Backdrops
+  const QM = {
+    blocks: {
+      vb: [8, 20, 84, 59], rule: 'nonzero',
+      paths: [
+        new Path2D('M38.86,22.34H17c-3.87,0-7,3.13-7,7v21.87c0,3.86,3.13,6.99,6.99,6.99h13.33c0.31,2.2,0.57,6.09-0.76,10.63c-0.72,2.46-1.73,4.53-2.77,6.2c-0.88,1.42,0.6,3.14,2.13,2.48c3.38-1.46,5.66-3.23,6.94-4.36c7.95-7.01,9.36-17.21,9.8-20.35c0.09-0.68,0.15-1.24,0.19-1.6V29.33C45.85,25.47,42.72,22.34,38.86,22.34z'),
+        new Path2D('M83,22.34H61.15c-3.87,0-7,3.13-7,7v21.87c0,3.86,3.13,6.99,6.99,6.99h13.33c0.31,2.2,0.57,6.09-0.76,10.63c-0.72,2.46-1.73,4.53-2.77,6.2c-0.88,1.42,0.6,3.14,2.13,2.48c3.38-1.46,5.66-3.23,6.94-4.36c7.95-7.01,9.36-17.21,9.8-20.35c0.09-0.68,0.15-1.24,0.19-1.6V29.34C90,25.47,86.87,22.34,83,22.34z')
+      ]
+    },
+    curl: {
+      vb: [488, 688, 1025, 727], rule: 'nonzero',
+      paths: [
+        new Path2D('M734.158,708.475c-60.485,0-117.35,23.554-160.12,66.323c-42.77,42.77-66.324,99.635-66.324,160.12c0,31.1,5.157,60.515,15.329,87.428c10.501,27.784,26.091,52.222,46.337,72.635c43.073,43.428,105.152,66.382,179.523,66.382c0.568,0,1,0.033,1.314,0.073c2.256,6.135-0.094,32.452-27.313,76.305c-28.536,45.974-71.639,90.162-118.256,121.232c-7.334,4.889-10.604,14.002-8.05,22.438c2.553,8.436,10.328,14.205,19.142,14.205c38.52,0,124.233-26.035,202.487-97.761c64.951-59.532,142.375-168.265,142.375-348.19c0-68.013-23.462-129.82-66.063-174.037C852.816,732.323,795.858,708.475,734.158,708.475z'),
+        new Path2D('M1426.223,775.627c-41.722-43.304-98.679-67.152-160.38-67.152c-60.485,0-117.351,23.554-160.12,66.323c-42.77,42.77-66.324,99.635-66.324,160.12c0,31.1,5.157,60.515,15.329,87.428c10.501,27.784,26.091,52.222,46.337,72.635c43.073,43.428,105.152,66.382,179.524,66.382c0.568,0,1,0.033,1.313,0.073c2.256,6.135-0.094,32.452-27.313,76.305c-28.536,45.975-71.639,90.162-118.256,121.232c-7.334,4.889-10.604,14.002-8.05,22.438s10.329,14.205,19.142,14.205c38.52,0,124.233-26.035,202.487-97.761c64.951-59.532,142.375-168.265,142.375-348.19C1492.286,881.651,1468.824,819.844,1426.223,775.627z')
+      ]
+    },
+    slash: {
+      vb: [0, 0, 100, 72], rule: 'nonzero',
+      paths: [
+        new Path2D('M14 70 L34 2 H52 L32 70 Z'),
+        new Path2D('M50 70 L70 2 H88 L68 70 Z')
+      ]
+    }
+  };
+
+  const PERSON_GLYPH = {
+    x: 4, y: 2, w: 16, h: 20,
+    path: new Path2D('M12 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 10c4.42 0 8 2.24 8 5v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3c0-2.76 3.58-5 8-5z')
+  };
+  const BALLOT_GLYPH = {
+    x: 2, y: 2, w: 20, h: 20,
+    path: new Path2D('M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm6.4 13.8l6.7-6.7-1.4-1.4-5.3 5.3-2.5-2.5-1.4 1.4 3.9 3.9z')
+  };
+  const NG_MAP_GLYPH = {
+    x: 0, y: 0, w: 100, h: 82,
+    path: new Path2D('M14 14 L18 7 L26 4 L34 9 L44 6 L54 10 L66 7 L78 8 L86 4 L92 10 L96 18 L93 26 L88 31 L84 40 L79 48 L75 56 L68 61 L63 67 L56 66 L50 74 L42 78 L34 79 L26 75 L21 67 L14 63 L6 64 L4 52 L6 42 L10 34 L10 24 Z')
+  };
+
+  // Dynamic Quote layout definitions per theme
+  const BASE_LAYOUTS = [
+    { id: 'center',        caps: false },
+    { id: 'corner',        caps: false },
+    { id: 'frame',         caps: false },
+    { id: 'left-bar',      caps: false },
+    { id: 'top-bottom',    caps: false },
+    { id: 'left-clean',    caps: false },
+    { id: 'wm-top-left',   caps: false },
+    { id: 'wm-bot-right',  caps: false }
+  ];
+  function getLayoutsForTheme(themeId) {
+    const list = BASE_LAYOUTS.map((l) => Object.assign({}, l));
+    if (themeId === 'impact') {
+      list.splice(1, 0, { id: 'center', caps: true });
+    } else if (themeId === 'modern') {
+      list.splice(1, 0, { id: 'center', caps: true });
+      const li = list.findIndex((x) => x.id === 'left-clean');
+      list.splice(li + 1, 0, { id: 'left-clean', caps: true });
+    }
+    return list;
+  }
+  const SIZES = { '4:5': [1080, 1350], '1:1': [1080, 1080], '9:16': [1080, 1920] };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const SAVED_KEY = 'vk_graphic_studio_gallery';
+  const MAX_SAVED = 12;
+  const STAT_STYLES = ['solid', 'shadow', 'outline', 'offset'];
+
+  // =========================================================================
+  // STATE (starts neutral — zero party bias)
+  // =========================================================================
+  function createContender(idx) {
+    return {
+      name: '',
+      party: '',
+      color: '#64748B',
+      customColor: false,
+      score: idx === 0 ? 0 : 0,
+      portrait: null,
+      portraitUrl: ''
+    };
+  }
+
+  const state = {
+    mode: 'quote',       // 'quote' | 'race' | 'stat' | 'waffle'
+    aspect: '4:5',
+    theme: 'impact',     // 'impact' | 'classic' | 'modern'
+    palette: 'delta',
+    invertPalette: false,
+    gradient: false,
+    status: 'none',      // 'none' | 'update' | 'breaking' | 'custom'
+    statusCustom: '',
+    stamp: false,
+    footer: '',
+    quote: {
+      text: 'Every vote must count, and every count must be seen to be transparent.',
+      source: 'Election Observer Briefing',
+      marker: 'quote-large',
+      layoutIndex: 0
+    },
+    race: {
+      headline: 'Election Results',
+      sub: 'States meeting the threshold',
+      style: 'blocks',
+      target: '25',
+      total: '37',
+      background: 'none',
+      items: [createContender(0)] // Starts with 1 contender + "+ Add Contender" button
+    },
+    stat: {
+      headline: 'Polling Unit Update',
+      value: '64.2%',
+      label: 'accredited voters reported',
+      backdrop: 'people',
+      numStyle: 0
+    },
+    waffle: {
+      headline: 'Reporting Progress',
+      part: '42',
+      total: '100',
+      label: 'polling units uploaded'
+    }
+  };
+
+  // =========================================================================
+  // DOM & HELPERS
+  // =========================================================================
+  const $ = (id) => document.getElementById(id);
+  const canvas = $('gs-canvas');
+  const canvasWrap = $('gs-canvas-wrap');
+  const expandBtn = $('gs-expand-btn');
+  const expandIcon = $('gs-expand-icon');
+  const paletteGrid = $('gs-palette-grid');
+  const laneEditors = $('gs-lane-editors');
+  const addContenderBtn = $('gs-add-contender-btn');
+  const shuffleBtn = $('gs-shuffle-btn');
+  const saveBtn = $('gs-save-btn');
+  const galleryWrap = $('gs-gallery-wrap');
+  const galleryEl = $('gs-gallery');
+  const downloadAllBtn = $('gs-download-all-btn');
+  const toastEl = $('vk-toast');
+
+  let toastTimer = 0;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('vk-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('vk-show'), 2100);
+  }
+
+  function getEffectivePalette(rec) {
+    const base = PAL_MAP[rec.palette] || PALETTES[4];
+    if (!rec.invertPalette) return base;
+    const newBg = base.accent;
+    const newAccent = base.bg;
+    const newDark = lum(newBg) < 0.36;
+    const newInk = inkOn(newBg);
+    const newGrad = newDark ? mixHex(newBg, '#000000', 0.32) : mixHex(newBg, '#FFFFFF', 0.34);
+    return { id: base.id, label: base.label, bg: newBg, grad: newGrad, ink: newInk, accent: newAccent, dark: newDark };
+  }
+
+  function drawTopPills(c, W, M, topY, pal, rec, now) {
+    const rawCustom = String(rec.statusCustom || '').trim().toUpperCase();
+    const hasStatus = rec.status && rec.status !== 'none' && (rec.status !== 'custom' || rawCustom.length > 0);
+    const hasStamp = !!rec.stamp;
+    if (!hasStatus && !hasStamp) return topY;
+
+    const ph = 46;
+    const gap = 10;
+    let statusLabel = '';
+    let pillBg = pal.accent;
+    let statusW = 0;
+    let stampLabel = '';
+    let stampW = 0;
+
+    c.save();
+    if (hasStatus) {
+      statusLabel = rec.status === 'breaking' ? 'BREAKING' : (rec.status === 'custom' ? rawCustom : 'UPDATE');
+      pillBg = rec.status === 'breaking' ? '#DC2626' : pal.accent;
+      c.font = `700 22px 'Inter', sans-serif`;
+      setLS(c, 1.8);
+      statusW = c.measureText(statusLabel).width + 48;
+      setLS(c, 0);
+    }
+    if (hasStamp) {
+      stampLabel = fmtStamp(now);
+      c.font = `600 22px 'Inter', sans-serif`;
+      setLS(c, 0.3);
+      stampW = c.measureText(stampLabel).width + 44;
+      setLS(c, 0);
+    }
+
+    const totalW = statusW + stampW + (hasStatus && hasStamp ? gap : 0);
+    let px = (W - totalW) / 2;
+    c.textBaseline = 'middle';
+    c.textAlign = 'left';
+
+    if (hasStatus) {
+      c.font = `700 22px 'Inter', sans-serif`;
+      setLS(c, 1.8);
+      c.fillStyle = pillBg;
+      rr(c, px, topY, statusW, ph, Math.min(ph / 2, 10));
+      c.fill();
+      c.fillStyle = inkOn(pillBg);
+      c.fillText(statusLabel, px + 24, topY + ph / 2 + 1);
+      setLS(c, 0);
+      px += statusW + gap;
+    }
+
+    if (hasStamp) {
+      c.font = `600 22px 'Inter', sans-serif`;
+      setLS(c, 0.3);
+      c.strokeStyle = rgba(pal.ink, 0.36);
+      c.lineWidth = 2;
+      rr(c, px, topY, stampW, ph, Math.min(ph / 2, 10));
+      c.stroke();
+      c.fillStyle = pal.ink;
+      c.fillText(stampLabel, px + 22, topY + ph / 2 + 1);
+      setLS(c, 0);
+    }
+
+    c.restore();
+    return topY + ph + 44;
+  }
+
+  // Strictly NO hardcoded PRESSPADI watermark — only renders user Footer Text if supplied
+  function drawFooterText(c, W, H, M, pal, text, align, inkOverride, bottomYOverride) {
+    const clean = String(text || '').trim();
+    if (!clean) return 0;
+    const fSize = Math.round(W * 0.023);
+    c.save();
+    c.font = `600 ${fSize}px 'Inter', sans-serif`;
+    c.fillStyle = inkOverride || rgba(pal.ink, 0.68);
+    c.textBaseline = 'alphabetic';
+    c.textAlign = align || 'left';
+    const ax = align === 'center' ? W / 2 : (align === 'right' ? W - M : M);
+    const by = bottomYOverride !== undefined ? bottomYOverride : H - M;
+    c.fillText(fitText(c, clean, W - M * 2), ax, by);
+    c.restore();
+    return fSize * 2.2;
+  }
+
+  // =========================================================================
+  // RENDERER: QUOTE CARD (3 centered, 3 left-aligned, 2 effects)
+  // =========================================================================
+  function renderQuote(c, W, H, pal, th, rec, now) {
+    drawBackground(c, W, H, pal, rec.gradient);
+    const M = Math.round(W * 0.095); // slightly increased canvas padding
+    const layouts = getLayoutsForTheme(rec.theme);
+    const layout = layouts[((rec.quote.layoutIndex % layouts.length) + layouts.length) % layouts.length];
+    const L = layout.id;
+    const qTextRaw = String(rec.quote.text || '');
+    const wc = wordCount(qTextRaw);
+    const author = String(rec.quote.source || '').trim().toUpperCase();
+    const footer = String(rec.footer || '').trim();
+    const marker = rec.quote.marker || 'quote-large';
+    const qText = layout.caps ? qTextRaw.toUpperCase() : qTextRaw;
+
+    // Word-count driven base scale
+    let startRatio = 0.068;
+    if (wc <= 10) startRatio = 0.092;
+    else if (wc <= 18) startRatio = 0.075;
+    else if (wc <= 30) startRatio = 0.061;
+    else startRatio = 0.047;
+
+    const leadFont = (q) => `${th.leadWeight} ${q}px '${th.lead}', ${th.leadFallback}`;
+    const attrFont = (s) => `${th.attrWeight} ${s}px '${th.attr}', sans-serif`;
+
+    // Frame / corner spacing so pills and footer never collide
+    const isFrame = L === 'frame';
+    const isCorner = L === 'corner';
+    const frameInset = Math.round(W * 0.056);
+    const pillTopY = (isFrame || isCorner) ? frameInset + Math.round(W * 0.048) : M;
+    const topStart = drawTopPills(c, W, M, pillTopY, pal, rec, now);
+
+    const footerReserve = !footer ? 0 : Math.round(W * 0.058);
+    const footerBottomY = (isFrame || isCorner) ? H - frameInset - Math.round(W * 0.048) : H - M;
+    let safeTop = topStart;
+    let safeBottom = footerBottomY - footerReserve;
+    let safeL = M;
+    let safeR = W - M;
+    let align = 'left';
+
+    if (isFrame || isCorner) {
+      safeL = frameInset + Math.round(W * 0.075);
+      safeR = W - frameInset - Math.round(W * 0.075);
+      safeTop = Math.max(safeTop, frameInset + Math.round(W * 0.075));
+      safeBottom = Math.min(safeBottom, footerBottomY - footerReserve);
+      align = 'center';
+    } else if (L === 'center' || L === 'top-bottom') {
+      align = 'center';
+    } else if (L === 'left-bar') {
+      safeL = M + Math.round(W * 0.042);
+    }
+
+    const isWatermark = L === 'wm-top-left' || L === 'wm-bot-right';
+    const maxW = safeR - safeL;
+
+    function measure(q) {
+      c.font = leadFont(q);
+      setLS(c, th.leadTrack * q);
+      const capH = c.measureText('H').actualBoundingBoxAscent || q * 0.72;
+      const lh = q * th.lh;
+      let markH = 0, indent = 0, topH = 0;
+      if (marker !== 'off' && !isWatermark) {
+        // Enlarged Large & Medium quote marks; Small inline mark unchanged
+        const mul = marker === 'quote-large' ? 5.2 : (marker === 'quote-medium' ? 3.2 : 1.15);
+        markH = 0.28 * mul * q;
+        if (marker === 'quote-small') indent = markWidth(th.mark, markH) + q * 0.2;
+        else topH = markH + q * 0.58;
+      }
+      const lines = wrapLines(c, qText, maxW, indent);
+      const firstBase = topH + capH;
+      const lastBase = firstBase + Math.max(0, lines.length - 1) * lh;
+      setLS(c, 0);
+      const aSize = Math.max(19, Math.round(q * 0.28));
+      const aTr = aSize * th.attrTrack;
+      c.font = attrFont(aSize);
+      const aLines = author ? wrapLines(c, author, maxW, 0) : [];
+      // Slightly more generous space between quote and author
+      const attrGap = Math.max(q * 0.76, aSize * 2.55);
+      const attrBase1 = lastBase + attrGap;
+      const blockH = aLines.length ? attrBase1 + (aLines.length - 1) * aSize * 1.48 + aSize * 0.22 : lastBase + q * 0.18;
+      return { q, capH, lh, markH, indent, lines, firstBase, lastBase, aSize, aTr, aLines, attrBase1, blockH };
+    }
+
+    let q = Math.round(W * startRatio);
+    const minQ = Math.round(W * 0.032);
+    let m = measure(q);
+    for (let g = 0; g < 120 && m.blockH > (safeBottom - safeTop) && q > minQ; g++) {
+      q -= 2;
+      m = measure(q);
+    }
+
+    const availH = Math.max(0, safeBottom - safeTop - m.blockH);
+    let blockTop = safeTop + availH / 2;
+    if (L === 'wm-top-left') blockTop = safeBottom - m.blockH - Math.round(W * 0.03);
+    if (L === 'wm-bot-right') blockTop = safeTop + Math.round(W * 0.035);
+
+    const center = align === 'center';
+    const ax = center ? (safeL + safeR) / 2 : safeL;
+
+    // --- Decorative elements per layout ---
+    c.save();
+    if (isFrame) {
+      c.strokeStyle = pal.accent;
+      c.lineWidth = Math.max(2, W * 0.0028);
+      rr(c, frameInset, frameInset, W - frameInset * 2, H - frameInset * 2, th.radius > 4 ? 18 : 2);
+      c.stroke();
+    } else if (isCorner) {
+      const arm = W * 0.095;
+      c.strokeStyle = pal.accent;
+      c.lineWidth = Math.max(4, W * 0.0055);
+      c.beginPath();
+      c.moveTo(frameInset + arm, frameInset); c.lineTo(frameInset, frameInset); c.lineTo(frameInset, frameInset + arm);
+      c.moveTo(W - frameInset - arm, H - frameInset); c.lineTo(W - frameInset, H - frameInset); c.lineTo(W - frameInset, H - frameInset - arm);
+      c.stroke();
+    } else if (L === 'left-bar') {
+      c.fillStyle = pal.accent;
+      rr(c, M, blockTop, Math.max(7, Math.round(W * 0.009)), m.blockH, 3);
+      c.fill();
+    } else if (L === 'top-bottom') {
+      const ruleH = Math.max(5, Math.round(W * 0.006));
+      c.fillStyle = pal.accent;
+      c.fillRect(M, topStart - 6, W - M * 2, ruleH);
+      c.fillRect(M, safeBottom + 4, W - M * 2, ruleH);
+    } else if (L === 'wm-top-left') {
+      const wmH = W * 0.34;
+      c.globalAlpha = pal.dark ? 0.14 : 0.10;
+      c.fillStyle = pal.accent;
+      drawMark(c, th.mark, M, safeTop, wmH);
+      c.globalAlpha = 1;
+    } else if (L === 'wm-bot-right') {
+      const wmH = W * 0.34;
+      const mw = markWidth(th.mark, wmH);
+      c.globalAlpha = pal.dark ? 0.14 : 0.10;
+      c.fillStyle = pal.accent;
+      drawMark(c, th.mark, W - M - mw, safeBottom - wmH, wmH);
+      c.globalAlpha = 1;
+    }
+    c.restore();
+
+    // --- Quote mark above text ---
+    if (marker !== 'off' && !isWatermark && marker !== 'quote-small') {
+      const mw = markWidth(th.mark, m.markH);
+      c.fillStyle = pal.accent;
+      drawMark(c, th.mark, center ? ax - mw / 2 : ax, blockTop, m.markH);
+    }
+
+    // --- Quote text ---
+    c.font = leadFont(m.q);
+    setLS(c, th.leadTrack * m.q);
+    c.fillStyle = pal.ink;
+    c.textBaseline = 'alphabetic';
+    m.lines.forEach((line, idx) => {
+      const base = blockTop + m.firstBase + idx * m.lh;
+      if (idx === 0 && marker === 'quote-small' && !isWatermark) {
+        const totalW = m.indent + c.measureText(line).width;
+        const sx = center ? ax - totalW / 2 : ax;
+        c.fillStyle = pal.accent;
+        drawMark(c, th.mark, sx, base - m.capH, m.markH);
+        c.fillStyle = pal.ink;
+        c.textAlign = 'left';
+        c.fillText(line, sx + m.indent, base);
+      } else {
+        c.textAlign = center ? 'center' : 'left';
+        c.fillText(line, ax, base);
+      }
+    });
+    setLS(c, 0);
+
+    // --- Attribution (always close to the quote) ---
+    if (m.aLines.length) {
+      c.font = attrFont(m.aSize);
+      c.fillStyle = pal.accent;
+      c.textAlign = center ? 'center' : 'left';
+      setLS(c, m.aTr);
+      m.aLines.forEach((ln, i) => {
+        c.fillText(ln, ax, blockTop + m.attrBase1 + i * m.aSize * 1.48);
+      });
+      setLS(c, 0);
+    }
+
+    // Footer Text strictly reserved for user footer
+    drawFooterText(c, W, H, M, pal, footer, center ? 'center' : 'left', null, footerBottomY);
+  }
+
+  function hexToRgb(hex) {
+    let h = String(hex || '#000000').replace('#', '');
+    if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+    const n = parseInt(h, 16) || 0;
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function mixHex(a, b, t) {
+    const A = hexToRgb(a), B = hexToRgb(b);
+    return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');
+  }
+  function rgba(hex, a) {
+    const c = hexToRgb(hex);
+    return `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  }
+  function lum(hex) {
+    const c = hexToRgb(hex).map((v) => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function contrast(a, b) {
+    const la = lum(a), lb = lum(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  }
+  function inkOn(hex) {
+    return contrast(hex, '#FFFFFF') >= contrast(hex, '#0F172A') ? '#FFFFFF' : '#0F172A';
+  }
+  function gradStop(p) {
+    return p.gradMix ? mixHex(p.bg, p.grad, p.gradMix) : p.grad;
+  }
+  function rr(c, x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  function setLS(c, px) { if ('letterSpacing' in c) c.letterSpacing = px + 'px'; }
+  function fmtNum(n) { return Number(n).toLocaleString('en-NG'); }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmtStamp(d) { return `${pad2(d.getHours())}:${pad2(d.getMinutes())}, ${d.getDate()} ${MONTHS[d.getMonth()]}`; }
+
+  function wrapLines(c, text, maxW, firstIndent) {
+    const lines = [];
+    String(text || '').split('\n').forEach((para) => {
+      const words = para.split(/\s+/).filter(Boolean);
+      if (!words.length) { lines.push(''); return; }
+      let line = '';
+      words.forEach((word) => {
+        const test = line ? line + ' ' + word : word;
+        const lim = lines.length === 0 ? maxW - (firstIndent || 0) : maxW;
+        if (line && c.measureText(test).width > lim) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      });
+      if (line) lines.push(line);
+    });
+    return lines;
+  }
+  function fitText(c, text, maxW) {
+    let t = String(text);
+    if (c.measureText(t).width <= maxW) return t;
+    while (t.length > 1 && c.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+    return t.replace(/\s+$/, '') + '…';
+  }
+  function drawGlyph(c, glyph, cx, cy, h) {
+    const k = h / glyph.h;
+    c.save();
+    c.translate(cx - (glyph.x + glyph.w / 2) * k, cy - (glyph.y + glyph.h / 2) * k);
+    c.scale(k, k);
+    c.fill(glyph.path);
+    c.restore();
+  }
+  function markWidth(style, h) {
+    const q = QM[style] || QM.slash;
+    return (q.vb[2] / q.vb[3]) * h;
+  }
+  function drawMark(c, style, x, y, h) {
+    const q = QM[style] || QM.slash;
+    const s = h / q.vb[3];
+    c.save();
+    c.translate(x, y);
+    c.scale(s, s);
+    c.translate(-q.vb[0], -q.vb[1]);
+    q.paths.forEach((p) => c.fill(p, q.rule));
+    c.restore();
+  }
+  function wordCount(str) {
+    return String(str || '').trim().split(/\s+/).filter(Boolean).length;
+  }
+
+  // =========================================================================
+  // SHARED CANVAS BACKGROUND, STATUS/TIMESTAMP PILLS & FOOTER
+  // =========================================================================
+  function drawBackground(c, W, H, pal, isGrad) {
+    if (isGrad) {
+      // Stronger diagonal gradient with clear top-left to bottom-right shift
+      const lightCorner = pal.dark
+        ? mixHex(pal.bg, pal.accent, 0.28)
+        : mixHex(pal.bg, '#FFFFFF', 0.65);
+      const deepCorner = pal.dark
+        ? mixHex(pal.bg, '#000000', 0.45)
+        : mixHex(pal.bg, pal.accent, 0.22);
+
+      const g = c.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, lightCorner);
+      g.addColorStop(0.45, pal.bg);
+      g.addColorStop(1, deepCorner);
+      c.fillStyle = g;
+      c.fillRect(0, 0, W, H);
+
+      // Visible studio glow in the upper-left quadrant
+      const rg = c.createRadialGradient(W * 0.22, H * 0.14, 0, W * 0.22, H * 0.14, Math.max(W, H) * 0.78);
+      rg.addColorStop(0, pal.dark ? rgba(pal.accent, 0.18) : rgba('#FFFFFF', 0.5));
+      rg.addColorStop(1, rgba(pal.bg, 0));
+      c.fillStyle = rg;
+      c.fillRect(0, 0, W, H);
+    } else {
+      c.fillStyle = pal.bg;
+      c.fillRect(0, 0, W, H);
+    }
+  }
+
+  function targetCanvasIsMain(c) {
+    return c && c.canvas === canvas;
+  }
+
+  function drawChartHeader(c, W, M, topY, pal, th, headline, sub, align) {
+    const head = String(headline || '').trim();
+    const subTxt = String(sub || '').trim();
+    if (!head && !subTxt) return topY;
+
+    const ax = align === 'center' ? W / 2 : M;
+    const maxW = W - M * 2;
+    let y = topY;
+
+    c.save();
+    c.textAlign = align === 'center' ? 'center' : 'left';
+    c.textBaseline = 'alphabetic';
+
+    if (head) {
+      const hSize = Math.round(W * 0.068);
+      c.font = `700 ${hSize}px '${th.chartHead}', ${th.leadFallback}`;
+      const lines = wrapLines(c, head, maxW, 0).slice(0, 2);
+      const asc = c.measureText('H').actualBoundingBoxAscent || hSize * 0.72;
+      c.fillStyle = pal.ink;
+      lines.forEach((ln, i) => {
+        c.fillText(ln, ax, y + asc + i * hSize * 1.12);
+      });
+      y += asc + (lines.length - 1) * hSize * 1.12 + 24;
+    }
+
+    if (subTxt) {
+      const sSize = Math.round(W * 0.032);
+      c.font = `500 ${sSize}px 'Inter', sans-serif`;
+      c.fillStyle = rgba(pal.ink, 0.74);
+      const sLines = wrapLines(c, subTxt, maxW, 0).slice(0, 2);
+      const sAsc = c.measureText('H').actualBoundingBoxAscent || sSize * 0.72;
+      sLines.forEach((ln, i) => {
+        c.fillText(ln, ax, y + sAsc + i * sSize * 1.28);
+      });
+      y += sAsc + (sLines.length - 1) * sSize * 1.28 + 30;
+    } else {
+      y += 22;
+    }
+
+    c.restore();
+    return y;
+  }
+
+  function drawBackdropGrid(c, W, H, pal, kind, yTop, yBot) {
+    if (!kind || kind === 'none') return;
+    const glyph = kind === 'map' ? NG_MAP_GLYPH : (kind === 'ballot' ? BALLOT_GLYPH : PERSON_GLYPH);
+    const gh = kind === 'map' ? Math.round(W * 0.095) : Math.round(W * 0.072);
+    const aspect = glyph.w / glyph.h;
+    const gw = gh * aspect;
+    const gapX = kind === 'map' ? gw * 0.45 : gw * 0.85;
+    const gapY = gh * 0.7;
+    const stepX = gw + gapX;
+    const stepY = gh + gapY;
+
+    c.save();
+    c.beginPath();
+    c.rect(0, yTop, W, yBot - yTop);
+    c.clip();
+    c.fillStyle = pal.dark ? rgba('#FFFFFF', 0.065) : rgba('#0F172A', 0.055);
+
+    let rowIdx = 0;
+    for (let y = yTop + gh * 0.6; y < yBot + gh; y += stepY) {
+      const offsetX = (rowIdx % 2 === 1) ? stepX * 0.5 : 0;
+      for (let x = -gw + offsetX; x < W + gw; x += stepX) {
+        drawGlyph(c, glyph, x, y, gh);
+      }
+      rowIdx++;
+    }
+    c.restore();
+  }
+
+  // =========================================================================
+  // RENDERER: RACE LANES (1–4 contenders, contrast rings, target line)
+  // =========================================================================
+  function renderRace(c, W, H, pal, th, rec, now) {
+    drawBackground(c, W, H, pal, rec.gradient);
+    drawBackdropGrid(c, W, H, pal, rec.race.background || 'none', 0, H);
+
+    const M = Math.round(W * 0.085);
+    const topAfterPills = drawTopPills(c, W, M, M, pal, rec, now);
+    const top = drawChartHeader(c, W, M, topAfterPills, pal, th, rec.race.headline, rec.race.sub, 'center');
+    const footerH = drawFooterText(c, W, H, M, pal, rec.footer, 'center');
+    const bottom = H - M - footerH - 16;
+
+    const items = rec.race.items || [];
+    const count = Math.max(1, items.length);
+    const targetVal = parseFloat(rec.race.target);
+    const hasTarget = !isNaN(targetVal) && targetVal > 0;
+    const totalInput = parseFloat(rec.race.total);
+    const maxScore = Math.max(1, ...items.map((it) => Number(it.score) || 0), hasTarget ? targetVal : 0);
+    const scaleMax = (!isNaN(totalInput) && totalInput > 0) ? Math.max(totalInput, maxScore) : maxScore;
+
+    const isBlocks = rec.race.style === 'blocks' && scaleMax <= 40;
+    const styleHint = $('gs-style-hint');
+    if (styleHint && targetCanvasIsMain(c)) {
+      styleHint.classList.toggle('gs-hide', !(rec.race.style === 'blocks' && scaleMax > 40));
+    }
+
+    const avatarR = Math.round(W * (count >= 4 ? 0.052 : 0.062));
+    const avatarX = M + avatarR;
+    const scoreColW = Math.round(W * 0.145);
+    const barX = M + avatarR * 2 + Math.round(W * 0.032);
+    const barW = Math.max(120, W - M - scoreColW - barX - 14);
+    const barH = Math.round(W * (count >= 4 ? 0.044 : 0.054));
+    const rowH = Math.max(avatarR * 2 + 54, barH + 92);
+    const rowGap = count === 1 ? 0 : Math.min(Math.round(W * 0.052), Math.max(24, (bottom - top - count * rowH) / (count - 1)));
+    const targetReserve = hasTarget ? 58 : 0;
+    const totalBlockH = targetReserve + count * rowH + (count - 1) * rowGap;
+    const startY = top + Math.max(12, (bottom - top - totalBlockH) / 2);
+
+    const firstRowBarTop = startY + targetReserve + Math.round((rowH - barH) * 0.62);
+    const lastRowBarBot = startY + targetReserve + (count - 1) * (rowH + rowGap) + Math.round((rowH - barH) * 0.62) + barH;
+
+    // Draw contenders
+    items.forEach((it, idx) => {
+      const ry = startY + targetReserve + idx * (rowH + rowGap);
+      const barY = ry + Math.round((rowH - barH) * 0.62);
+      const cy = barY + barH / 2;
+      const score = Math.max(0, Number(it.score) || 0);
+      const col = it.color || '#64748B';
+      const needsRing = contrast(col, pal.bg) < 2.1;
+      const ringCol = pal.dark ? 'rgba(255,255,255,0.85)' : 'rgba(15,23,42,0.55)';
+
+      // Avatar circle (portrait or party badge or neutral person glyph)
+      c.save();
+      c.beginPath();
+      c.arc(avatarX, cy - barH * 0.14, avatarR, 0, Math.PI * 2);
+      if (it.portrait) {
+        c.clip();
+        const iw = it.portrait.naturalWidth || 1;
+        const ih = it.portrait.naturalHeight || 1;
+        const sc = Math.max((avatarR * 2) / iw, (avatarR * 2) / ih);
+        c.drawImage(it.portrait, avatarX - (iw * sc) / 2, (cy - barH * 0.14) - (ih * sc) / 2, iw * sc, ih * sc);
+        c.restore();
+        c.save();
+        c.strokeStyle = col;
+        c.lineWidth = 4;
+        c.beginPath();
+        c.arc(avatarX, cy - barH * 0.14, avatarR, 0, Math.PI * 2);
+        c.stroke();
+      } else if (it.party) {
+        c.fillStyle = col;
+        c.fill();
+        if (needsRing) {
+          c.strokeStyle = ringCol;
+          c.lineWidth = 4;
+          c.stroke();
+        }
+        c.fillStyle = inkOn(col);
+        c.font = `700 ${Math.round(avatarR * (it.party.length >= 4 ? 0.44 : 0.56))}px 'Inter', sans-serif`;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(it.party, avatarX, cy - barH * 0.14 + 1);
+      } else {
+        c.fillStyle = pal.dark ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.08)';
+        c.fill();
+        c.strokeStyle = pal.dark ? 'rgba(255,255,255,0.28)' : 'rgba(15,23,42,0.22)';
+        c.lineWidth = 3;
+        c.stroke();
+        c.fillStyle = rgba(pal.ink, 0.6);
+        drawGlyph(c, PERSON_GLYPH, avatarX, cy - barH * 0.14, avatarR * 0.95);
+      }
+      c.restore();
+
+      // Name (wraps onto 2 lines if long) + optional party pill
+      const displayName = (it.name || '').trim() || 'Name';
+      const nameSize = Math.round(W * (count >= 4 ? 0.032 : 0.036));
+      c.save();
+      c.font = `700 ${nameSize}px '${th.chartHead}', sans-serif`;
+      c.fillStyle = it.name ? pal.ink : rgba(pal.ink, 0.5);
+      c.textAlign = 'left';
+      c.textBaseline = 'alphabetic';
+
+      const pillReserve = it.party ? 92 : 0;
+      const nameLines = wrapLines(c, displayName, barW - pillReserve, 0).slice(0, 2);
+      const nameBase = nameLines.length > 1 ? barY - 14 - nameSize * 1.12 : barY - 14;
+      nameLines.forEach((ln, li) => {
+        c.fillText(ln, barX, nameBase + li * nameSize * 1.1);
+      });
+
+      if (it.party) {
+        const lastLnW = c.measureText(nameLines[0]).width;
+        const pSize = Math.round(W * 0.02);
+        c.font = `700 ${pSize}px 'Inter', sans-serif`;
+        const pw = c.measureText(it.party).width + 24;
+        const ph = pSize + 14;
+        const px = Math.min(barX + barW - pw, barX + lastLnW + 14);
+        const py = (nameLines.length > 1 ? nameBase : barY - 14) - ph + 4;
+        c.fillStyle = col;
+        rr(c, px, py, pw, ph, 6);
+        c.fill();
+        if (needsRing) {
+          c.strokeStyle = ringCol;
+          c.lineWidth = 2;
+          c.stroke();
+        }
+        c.fillStyle = inkOn(col);
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(it.party, px + pw / 2, py + ph / 2 + 1);
+      }
+      c.restore();
+
+      // Bar (Segmented Blocks or Solid)
+      const emptyCol = pal.dark ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.10)';
+      if (isBlocks) {
+        const units = Math.max(1, Math.round(scaleMax));
+        const gap = units > 25 ? 4 : 6;
+        const bw = (barW - gap * (units - 1)) / units;
+        const filled = Math.min(units, Math.round(score));
+        for (let u = 0; u < units; u++) {
+          const ux = barX + u * (bw + gap);
+          c.fillStyle = u < filled ? col : emptyCol;
+          rr(c, ux, barY, Math.max(2, bw), barH, Math.min(4, bw / 3));
+          c.fill();
+          if (u < filled && needsRing) {
+            c.strokeStyle = ringCol;
+            c.lineWidth = 1.5;
+            c.stroke();
+          }
+        }
+      } else {
+        c.fillStyle = emptyCol;
+        rr(c, barX, barY, barW, barH, th.radius > 4 ? 10 : 4);
+        c.fill();
+        const fw = Math.min(barW, (score / scaleMax) * barW);
+        if (fw > 0) {
+          c.fillStyle = col;
+          rr(c, barX, barY, Math.max(8, fw), barH, th.radius > 4 ? 10 : 4);
+          c.fill();
+          if (needsRing) {
+            c.strokeStyle = ringCol;
+            c.lineWidth = 2.5;
+            c.stroke();
+          }
+        }
+      }
+
+      // Score figure
+      c.save();
+      const sFont = th.chartNum || th.lead;
+      let sSize = Math.round(W * (count >= 4 ? 0.068 : 0.082));
+      c.font = `700 ${sSize}px '${sFont}', sans-serif`;
+      const sText = fmtNum(score);
+      while (c.measureText(sText).width > scoreColW && sSize > 32) {
+        sSize -= 4;
+        c.font = `700 ${sSize}px '${sFont}', sans-serif`;
+      }
+      c.fillStyle = pal.ink;
+      c.textAlign = 'right';
+      c.textBaseline = 'middle';
+      c.fillText(sText, W - M, barY + barH / 2 + 2);
+      c.restore();
+
+      // Subtle divider between contenders
+      if (idx < count - 1) {
+        c.save();
+        c.fillStyle = rgba(pal.ink, 0.1);
+        c.fillRect(M, ry + rowH + rowGap / 2, W - M * 2, 2);
+        c.restore();
+      }
+    });
+
+    // Target dashed line + pill anchored directly above first bar
+    if (hasTarget) {
+      const tx = barX + Math.min(1, targetVal / scaleMax) * barW;
+      const pillLabel = `TARGET: ${fmtNum(targetVal)}`;
+      const pillY = firstRowBarTop - 68;
+      c.save();
+      c.strokeStyle = pal.accent;
+      c.lineWidth = 4;
+      c.setLineDash([12, 10]);
+      c.beginPath();
+      c.moveTo(tx, pillY + 34);
+      c.lineTo(tx, lastRowBarBot + 18);
+      c.stroke();
+      c.setLineDash([]);
+
+      c.font = `700 21px 'Inter', sans-serif`;
+      const pw = c.measureText(pillLabel).width + 32;
+      const ph = 36;
+      const px = Math.max(M, Math.min(W - M - pw, tx - pw / 2));
+      c.fillStyle = pal.accent;
+      rr(c, px, pillY, pw, ph, 10);
+      c.fill();
+      c.fillStyle = inkOn(pal.accent);
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(pillLabel, px + pw / 2, pillY + ph / 2 + 1);
+      c.restore();
+    }
+  }
+
+  // =========================================================================
+  // RENDERER: BIG STAT (People / Ballot / Map Grid / Clean)
+  // =========================================================================
+  function renderStat(c, W, H, pal, th, rec, now) {
+    drawBackground(c, W, H, pal, rec.gradient);
+    drawBackdropGrid(c, W, H, pal, rec.stat.backdrop || 'none', 0, H);
+
+    const M = Math.round(W * 0.09);
+    const topAfterPills = drawTopPills(c, W, M, M, pal, rec, now);
+    const top = drawChartHeader(c, W, M, topAfterPills, pal, th, rec.stat.headline, '', 'center');
+    const footerH = drawFooterText(c, W, H, M, pal, rec.footer, 'center');
+    const bottom = H - M - footerH - 16;
+    const rh = Math.max(120, bottom - top);
+    const cx = W / 2, cy = top + rh / 2;
+
+    // Soft readability halo behind hero figure
+    const g = c.createRadialGradient(cx, cy, 0, cx, cy, Math.min(W * 0.45, rh * 0.55));
+    g.addColorStop(0, rgba(pal.bg, 0.72));
+    g.addColorStop(1, rgba(pal.bg, 0));
+    c.fillStyle = g;
+    c.fillRect(0, top, W, rh);
+
+    const parsed = parseStatNumber(rec.stat.value);
+    const numFont = th.statNum || th.chartNum;
+    let size = Math.min(390, rh * 0.46);
+    c.font = `700 ${size}px '${numFont}', ${th.leadFallback}`;
+    const maxNumW = (W - M * 2.2) - (parsed.badge ? size * 0.24 : 0);
+    while (c.measureText(parsed.num).width > Math.max(120, maxNumW) && size > 84) {
+      size -= 10;
+      c.font = `700 ${size}px '${numFont}', ${th.leadFallback}`;
+    }
+    const numW = c.measureText(parsed.num).width;
+    const numMetrics = c.measureText(parsed.num);
+    const asc = numMetrics.actualBoundingBoxAscent || size * 0.72;
+    const desc = numMetrics.actualBoundingBoxDescent || 0;
+    const badgeR = parsed.badge ? Math.max(28, Math.min(54, Math.round(size * 0.165))) : 0;
+    const groupW = numW + (parsed.badge ? badgeR * 1.65 : 0);
+    const numCenterX = cx - (parsed.badge ? (badgeR * 0.75) : 0);
+
+    const label = (rec.stat.label || '').trim();
+    c.font = `600 44px '${th.chartHead}', sans-serif`;
+    const lines = label ? wrapLines(c, label, (W - M * 2) * 0.9, 0).slice(0, 2) : [];
+    const divH = rec.theme === 'classic' ? 16 : 10;
+    const gapToSub = lines.length ? 46 : 0;
+    const subH = lines.length ? lines.length * 56 : 0;
+    const gapToDiv = 38;
+    const blockH = asc + desc + gapToSub + subH + gapToDiv + divH;
+    const y0 = cy - blockH / 2;
+
+    // Number colour: white/ink on dark background, palette accent on light background
+    const numColor = pal.dark ? pal.ink : pal.accent;
+    const numStyle = STAT_STYLES[(rec.stat.numStyle || 0) % STAT_STYLES.length];
+    const echoColor = pal.dark ? pal.accent : rgba(pal.ink, 0.22);
+    const numY = y0 + asc;
+
+    c.save();
+    c.font = `700 ${size}px '${numFont}', ${th.leadFallback}`;
+    c.textAlign = 'center';
+    c.textBaseline = 'alphabetic';
+
+    if (numStyle === 'shadow') {
+      const off = Math.max(4, Math.round(size * 0.018));
+      c.shadowColor = pal.dark ? 'rgba(0,0,0,0.62)' : rgba(pal.ink, 0.34);
+      c.shadowBlur = Math.max(3, Math.round(size * 0.015));
+      c.shadowOffsetX = off;
+      c.shadowOffsetY = off;
+      c.fillStyle = numColor;
+      c.fillText(parsed.num, numCenterX, numY);
+      c.shadowColor = 'transparent';
+      c.shadowBlur = 0;
+      c.shadowOffsetX = 0;
+      c.shadowOffsetY = 0;
+    } else if (numStyle === 'outline') {
+      c.lineJoin = 'round';
+      c.lineWidth = Math.max(5, Math.round(size * (rec.theme === 'classic' ? 0.022 : 0.028)));
+      c.strokeStyle = numColor;
+      c.strokeText(parsed.num, numCenterX, numY);
+    } else if (numStyle === 'offset') {
+      // Single fine outline echo offset low-left
+      const offX = -Math.max(5, Math.round(size * 0.022));
+      const offY = Math.max(5, Math.round(size * 0.022));
+      c.lineJoin = 'round';
+      c.lineWidth = Math.max(2, Math.round(size * 0.012));
+      c.strokeStyle = pal.dark ? pal.accent : rgba(pal.ink, 0.45);
+      c.strokeText(parsed.num, numCenterX + offX, numY + offY);
+      c.fillStyle = numColor;
+      c.fillText(parsed.num, numCenterX, numY);
+    } else {
+      c.fillStyle = numColor;
+      c.fillText(parsed.num, numCenterX, numY);
+    }
+    c.restore();
+
+    // Optional %, K, M badge circle tucked top-right of the number (mirrors number style)
+    if (parsed.badge) {
+      const bx = numCenterX + numW / 2 + badgeR * 0.92;
+      const by = y0 + badgeR * 0.9;
+      c.save();
+      if (numStyle === 'shadow') {
+        const bOff = Math.max(2, Math.round(badgeR * 0.1));
+        c.shadowColor = pal.dark ? 'rgba(0,0,0,0.62)' : rgba(pal.ink, 0.34);
+        c.shadowBlur = Math.max(2, Math.round(badgeR * 0.1));
+        c.shadowOffsetX = bOff;
+        c.shadowOffsetY = bOff;
+        c.strokeStyle = numColor;
+        c.lineWidth = Math.max(4, Math.round(badgeR * 0.11));
+        c.beginPath();
+        c.arc(bx, by, badgeR, 0, Math.PI * 2);
+        c.stroke();
+        c.fillStyle = numColor;
+      } else if (numStyle === 'outline') {
+        c.fillStyle = pal.bg;
+        c.beginPath();
+        c.arc(bx, by, badgeR, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = numColor;
+        c.lineWidth = Math.max(4, Math.round(badgeR * 0.12));
+        c.stroke();
+        c.fillStyle = numColor;
+      } else if (numStyle === 'offset') {
+        const bOffX = -Math.max(3, Math.round(badgeR * 0.12));
+        const bOffY = Math.max(3, Math.round(badgeR * 0.12));
+        c.strokeStyle = pal.dark ? pal.accent : rgba(pal.ink, 0.45);
+        c.lineWidth = Math.max(2, Math.round(badgeR * 0.06));
+        c.beginPath();
+        c.arc(bx + bOffX, by + bOffY, badgeR, 0, Math.PI * 2);
+        c.stroke();
+        c.fillStyle = numColor;
+        c.beginPath();
+        c.arc(bx, by, badgeR, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = inkOn(numColor);
+      } else {
+        c.strokeStyle = numColor;
+        c.lineWidth = Math.max(4, Math.round(badgeR * 0.11));
+        c.beginPath();
+        c.arc(bx, by, badgeR, 0, Math.PI * 2);
+        c.stroke();
+        c.fillStyle = numColor;
+      }
+      c.font = `700 ${Math.round(badgeR * 1.05)}px 'Inter', sans-serif`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(parsed.badge, bx, by + 1);
+      c.shadowColor = 'transparent';
+      c.shadowBlur = 0;
+      c.shadowOffsetX = 0;
+      c.shadowOffsetY = 0;
+      c.restore();
+    }
+
+    let curY = y0 + asc + desc;
+    if (lines.length) {
+      c.font = `600 44px '${th.chartHead}', sans-serif`;
+      c.fillStyle = pal.ink;
+      c.textAlign = 'center';
+      lines.forEach((ln, i) => {
+        c.fillText(ln, cx, curY + gapToSub + 28 + i * 56);
+      });
+      curY += gapToSub + subH;
+    }
+
+    drawStatDivider(c, cx, curY + gapToDiv, pal, rec.theme);
+    c.textAlign = 'left';
+  }
+
+  // =========================================================================
+  // RENDERER: WAFFLE (10x10 bottom-up grid)
+  // =========================================================================
+  function waffleStats(w) {
+    const part = Math.max(0, parseFloat(w.part) || 0);
+    const total = Math.max(0, parseFloat(w.total) || 0);
+    const pct = total > 0 ? Math.min(999, (part / total) * 100) : 0;
+    return { part, total, pct, text: `${Math.round(pct * 10) / 10}%` };
+  }
+
+  function renderWaffle(c, W, H, pal, th, rec, now) {
+    drawBackground(c, W, H, pal, rec.gradient);
+    const M = Math.round(W * 0.09);
+    const topAfterPills = drawTopPills(c, W, M, M, pal, rec, now);
+    const top = drawChartHeader(c, W, M, topAfterPills, pal, th, rec.waffle.headline, rec.waffle.label, 'center');
+    const footerH = drawFooterText(c, W, H, M, pal, rec.footer, 'center');
+    const bottom = H - M - footerH - 16;
+    const rh = Math.max(120, bottom - top);
+
+    const st = waffleStats(rec.waffle);
+    const foot = st.total > 0 ? `${fmtNum(st.part)} of ${fmtNum(st.total)}  |  ${st.text}` : '';
+    const rw = W - M * 2;
+    const footReserve = foot ? 66 : 0;
+    // Go big on the 10x10 waffle grid with comfortable top/bottom breathing room
+    const vPad = Math.round(H * 0.045);
+    const side = Math.min(rw - 24, rh - footReserve - vPad * 2, 800);
+    const gx = (W - side) / 2;
+    const gy = top + (rh - (side + footReserve)) / 2;
+    const cell = side / 10;
+    const cgap = cell * 0.15;
+    const filled = Math.round(Math.min(st.pct, 100));
+    const emptyCol = pal.dark ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.10)';
+    const cr = th === THEMES.classic ? cell * 0.06 : (th === THEMES.impact ? cell * 0.12 : cell * 0.24);
+
+    for (let i = 0; i < 100; i++) {
+      const row = 9 - Math.floor(i / 10);
+      const colI = i % 10;
+      c.fillStyle = i < filled ? pal.accent : emptyCol;
+      rr(c, gx + colI * cell + cgap / 2, gy + row * cell + cgap / 2, cell - cgap, cell - cgap, cr);
+      c.fill();
+    }
+
+    if (foot) {
+      c.font = `600 ${Math.round(W * 0.032)}px 'Inter', sans-serif`;
+      c.fillStyle = rgba(pal.ink, 0.8);
+      c.textAlign = 'center';
+      c.textBaseline = 'alphabetic';
+      c.fillText(foot, W / 2, gy + side + 48);
+    }
+    c.textAlign = 'left';
+  }
+
+  // =========================================================================
+  // MASTER RENDER PIPELINE
+  // =========================================================================
+  function renderRecipe(targetCanvas, rec, scale, now) {
+    const [W, H] = SIZES[rec.aspect] || SIZES['4:5'];
+    targetCanvas.width = Math.round(W * scale);
+    targetCanvas.height = Math.round(H * scale);
+    const c = targetCanvas.getContext('2d');
+    c.setTransform(targetCanvas.width / W, 0, 0, targetCanvas.height / H, 0, 0);
+    c.textBaseline = 'alphabetic';
+    setLS(c, 0);
+
+    const pal = getEffectivePalette(rec);
+    const th = THEMES[rec.theme] || THEMES.impact;
+    const ts = now || new Date();
+
+    if (rec.mode === 'quote') renderQuote(c, W, H, pal, th, rec, ts);
+    else if (rec.mode === 'race') renderRace(c, W, H, pal, th, rec, ts);
+    else if (rec.mode === 'stat') renderStat(c, W, H, pal, th, rec, ts);
+    else renderWaffle(c, W, H, pal, th, rec, ts);
+  }
+
+  function ensureFonts() {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    const specs = [
+      "700 40px 'Oswald'", "700 40px 'Space Grotesk'", "600 40px 'Space Grotesk'",
+      "700 40px 'Playfair Display'", "600 24px 'Inter'", "700 24px 'Inter'", "700 24px 'Montserrat'"
+    ];
+    return Promise.all(specs.map((f) => document.fonts.load(f).catch(() => null)))
+      .then(() => document.fonts.ready)
+      .catch(() => null);
+  }
+
+  let rafToken = 0;
+  function redraw() {
+    const tok = ++rafToken;
+    ensureFonts().then(() => {
+      if (tok !== rafToken) return;
+      renderRecipe(canvas, state, 1, new Date());
+    });
+  }
+
+  // =========================================================================
+  // UI BUILDERS & SYNC
+  // =========================================================================
+  function buildPaletteGrid() {
+    paletteGrid.innerHTML = '';
+    PALETTES.forEach((p) => {
+      const isActive = state.palette === p.id;
+      const eff = isActive ? getEffectivePalette(state) : p;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gs-palette-btn' + (isActive ? ' active' : '');
+      const bgDot = state.gradient ? `linear-gradient(135deg, ${eff.bg}, ${gradStop(eff)})` : eff.bg;
+      const cycleSvg = isActive
+        ? `<svg class="gs-pal-cycle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>`
+        : '';
+      btn.innerHTML = `
+        <span class="gs-pal-dots">
+          <span class="gs-pal-dot" style="background:${bgDot}"></span>
+          <span class="gs-pal-dot" style="background:${eff.accent}"></span>
+        </span>
+        <span class="gs-pal-label">${p.label}</span>
+        ${cycleSvg}
+      `;
+      btn.title = isActive ? 'Tap again to swap colours' : p.label;
+      btn.addEventListener('click', () => {
+        if (state.palette === p.id) {
+          state.invertPalette = !state.invertPalette;
+        } else {
+          state.palette = p.id;
+          state.invertPalette = false;
+        }
+        buildPaletteGrid();
+        redraw();
+      });
+      paletteGrid.appendChild(btn);
+    });
+  }
+
+  function renderLaneEditors() {
+    laneEditors.innerHTML = '';
+    state.race.items.forEach((it, idx) => {
+      const card = document.createElement('div');
+      card.className = 'rounded-2xl border border-[var(--vk-border)] bg-white p-3 space-y-2';
+      card.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] font-semibold text-slate-600">Contender ${idx + 1}</span>
+          ${state.race.items.length > 1 ? `<button type="button" class="gs-remove-lane text-[12px] font-semibold text-slate-400 hover:text-red-600 px-1" aria-label="Remove contender">Remove ×</button>` : ''}
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="text" class="gs-lane-name flex-1 min-w-0 h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" maxlength="36" placeholder="Name" value="${it.name.replace(/"/g, '&quot;')}" />
+          <input type="text" class="gs-lane-party h-11 px-2 text-center font-bold uppercase rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" style="width:74px" maxlength="4" placeholder="Party" value="${it.party.replace(/"/g, '&quot;')}" />
+          <label class="sc-color-btn" style="background:${it.color}" title="Party colour (tap to change)">
+            <input type="color" class="gs-lane-color" value="${it.color}" aria-label="Contender ${idx + 1} colour" />
+          </label>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="gs-portrait-btn vk-tap px-3 rounded-xl border border-[var(--vk-border)] bg-slate-50 text-[12px] font-semibold text-slate-700" style="min-height:40px">${it.portrait ? 'Change Photo' : 'Add Photo'}</button>
+          ${it.portrait ? `<button type="button" class="gs-portrait-clear text-[12px] font-semibold text-slate-400 px-1">Clear</button>` : ''}
+          <input type="file" accept="image/*" class="gs-lane-file gs-hide" />
+          <div class="ml-auto flex items-center gap-1.5">
+            <button type="button" class="sc-step-btn gs-minus" aria-label="Decrease score">&minus;</button>
+            <input type="number" inputmode="numeric" min="0" class="gs-lane-score vk-no-spin h-10 text-center rounded-xl border border-[var(--vk-border)] bg-white text-[15px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" style="width:64px" value="${it.score || ''}" placeholder="0" />
+            <button type="button" class="sc-step-btn gs-plus" aria-label="Increase score">+</button>
+          </div>
+        </div>
+      `;
+
+      const nameEl = card.querySelector('.gs-lane-name');
+      const partyEl = card.querySelector('.gs-lane-party');
+      const colorBtn = card.querySelector('.sc-color-btn');
+      const colorEl = card.querySelector('.gs-lane-color');
+      const scoreEl = card.querySelector('.gs-lane-score');
+      const fileEl = card.querySelector('.gs-lane-file');
+
+      nameEl.addEventListener('input', () => { it.name = nameEl.value; redraw(); });
+      partyEl.addEventListener('input', () => {
+        const code = partyEl.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+        partyEl.value = code;
+        it.party = code;
+        if (PARTY_MAP[code] && !it.customColor) {
+          it.color = PARTY_MAP[code];
+          colorBtn.style.background = it.color;
+          colorEl.value = it.color;
+        }
+        redraw();
+      });
+      colorEl.addEventListener('input', () => {
+        it.color = colorEl.value;
+        it.customColor = true;
+        colorBtn.style.background = it.color;
+        redraw();
+      });
+      scoreEl.addEventListener('input', () => { it.score = Math.max(0, parseFloat(scoreEl.value) || 0); redraw(); });
+      card.querySelector('.gs-minus').addEventListener('click', () => {
+        it.score = Math.max(0, Math.round(it.score) - 1);
+        scoreEl.value = it.score || '';
+        redraw();
+      });
+      card.querySelector('.gs-plus').addEventListener('click', () => {
+        it.score = Math.round(it.score) + 1;
+        scoreEl.value = it.score;
+        redraw();
+      });
+      card.querySelector('.gs-portrait-btn').addEventListener('click', () => fileEl.click());
+      fileEl.addEventListener('change', () => {
+        const f = fileEl.files && fileEl.files[0];
+        if (!f) return;
+        const url = URL.createObjectURL(f);
+        const img = new Image();
+        img.onload = () => {
+          if (it.portraitUrl) URL.revokeObjectURL(it.portraitUrl);
+          it.portrait = img; it.portraitUrl = url;
+          renderLaneEditors(); redraw();
+        };
+        img.src = url;
+      });
+      const clr = card.querySelector('.gs-portrait-clear');
+      if (clr) clr.addEventListener('click', () => {
+        if (it.portraitUrl) URL.revokeObjectURL(it.portraitUrl);
+        it.portrait = null; it.portraitUrl = '';
+        renderLaneEditors(); redraw();
+      });
+      const rem = card.querySelector('.gs-remove-lane');
+      if (rem) rem.addEventListener('click', () => {
+        if (it.portraitUrl) URL.revokeObjectURL(it.portraitUrl);
+        state.race.items.splice(idx, 1);
+        renderLaneEditors(); redraw();
+      });
+
+      laneEditors.appendChild(card);
+    });
+    addContenderBtn.classList.toggle('gs-hide', state.race.items.length >= 4);
+  }
+
+  function updateWordCount() {
+    const wc = wordCount($('gs-quote-text').value);
+    $('gs-word-count').textContent = `${wc} ${wc === 1 ? 'word' : 'words'}`;
+    $('gs-word-warn').classList.toggle('gs-hide', wc <= 45);
+  }
+
+  function syncModeUI() {
+    ['quote', 'race', 'stat', 'waffle'].forEach((m) => {
+      $(`gs-fields-${m}`).classList.toggle('gs-hide', m !== state.mode);
+    });
+    document.querySelectorAll('.gs-mode-btn').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-mode') === state.mode);
+    });
+    shuffleBtn.classList.toggle('gs-hide', state.mode !== 'quote' && state.mode !== 'stat');
+  }
+
+  function syncAllControls() {
+    syncModeUI();
+    $('gs-quote-text').value = state.quote.text;
+    $('gs-quote-source').value = state.quote.source;
+    $('gs-quote-marker').value = state.quote.marker;
+    $('gs-race-headline').value = state.race.headline;
+    $('gs-race-sub').value = state.race.sub;
+    $('gs-race-target').value = state.race.target;
+    $('gs-race-total').value = state.race.total;
+    $('gs-stat-headline').value = state.stat.headline;
+    $('gs-stat-value').value = state.stat.value;
+    $('gs-stat-label').value = state.stat.label;
+    $('gs-waffle-headline').value = state.waffle.headline;
+    $('gs-waffle-part').value = state.waffle.part;
+    $('gs-waffle-total').value = state.waffle.total;
+    $('gs-waffle-label').value = state.waffle.label;
+    $('gs-footer').value = state.footer;
+    $('gs-stamp').checked = state.stamp;
+    $('gs-status-custom').value = state.statusCustom;
+    $('gs-status-custom').classList.toggle('gs-hide', state.status !== 'custom');
+    $('gs-waffle-readout').textContent = waffleStats(state.waffle).total > 0 ? `= ${waffleStats(state.waffle).text}` : '—';
+
+    document.querySelectorAll('.gs-status-btn').forEach((b) => b.classList.toggle('active', b.dataset.status === state.status));
+    document.querySelectorAll('.gs-aspect-btn').forEach((b) => b.classList.toggle('active', b.dataset.aspect === state.aspect));
+    document.querySelectorAll('.gs-theme-btn').forEach((b) => b.classList.toggle('active', b.dataset.theme === state.theme));
+    document.querySelectorAll('.gs-grad-btn').forEach((b) => b.classList.toggle('active', (b.dataset.grad === 'gradient') === state.gradient));
+    document.querySelectorAll('.gs-barstyle-btn').forEach((b) => b.classList.toggle('active', b.dataset.style === state.race.style));
+    document.querySelectorAll('.gs-race-bg-btn').forEach((b) => b.classList.toggle('active', b.dataset.bg === (state.race.background || 'none')));
+    document.querySelectorAll('.gs-backdrop-btn').forEach((b) => b.classList.toggle('active', b.dataset.backdrop === state.stat.backdrop));
+
+    updateWordCount();
+    buildPaletteGrid();
+    renderLaneEditors();
+  }
+
+  // =========================================================================
+  // PREVIEW EXPAND / COLLAPSE (button + double-tap on canvas)
+  // =========================================================================
+  function toggleExpand() {
+    const exp = canvasWrap.classList.toggle('is-expanded');
+    expandBtn.setAttribute('aria-label', exp ? 'Collapse preview' : 'Expand preview');
+    expandIcon.innerHTML = exp
+      ? '<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>'
+      : '<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>';
+  }
+  expandBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleExpand(); });
+  canvas.addEventListener('dblclick', toggleExpand);
+
+  let lastTap = 0;
+  canvas.addEventListener('touchend', (e) => {
+    const now = Date.now();
+    if (now - lastTap < 300) { e.preventDefault(); toggleExpand(); }
+    lastTap = now;
+  });
+
+  // =========================================================================
+  // UNIFIED GALLERY (JSON recipes in localStorage for all 4 modes)
+  // =========================================================================
+  function cloneRecipe() {
+    return {
+      id: 'gs-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      mode: state.mode,
+      aspect: state.aspect,
+      theme: state.theme,
+      palette: state.palette,
+      invertPalette: state.invertPalette,
+      gradient: state.gradient,
+      status: state.status,
+      statusCustom: state.statusCustom,
+      stamp: state.stamp,
+      footer: state.footer,
+      quote: Object.assign({}, state.quote),
+      race: Object.assign({}, state.race, {
+        items: state.race.items.map((it) => ({
+          name: it.name, party: it.party, color: it.color, customColor: it.customColor, score: it.score
+        }))
+      }),
+      stat: Object.assign({}, state.stat),
+      waffle: Object.assign({}, state.waffle)
+    };
+  }
+  function getGallery() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function setGallery(arr) {
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(arr)); return true; }
+    catch (e) { return false; }
+  }
+  function renderGallery() {
+    const list = getGallery();
+    galleryWrap.classList.toggle('gs-hide', list.length === 0);
+    downloadAllBtn.classList.toggle('gs-hide', list.length < 2);
+    galleryEl.innerHTML = '';
+    if (!list.length) return;
+    ensureFonts().then(() => {
+      galleryEl.innerHTML = '';
+      list.forEach((rec) => {
+        const tile = document.createElement('div');
+        tile.className = 'vk-saved-look';
+        const open = document.createElement('button');
+        open.type = 'button'; open.className = 'vk-saved-open';
+        const thumb = document.createElement('canvas');
+        renderRecipe(thumb, rec, 0.14, new Date());
+        open.appendChild(thumb);
+        open.addEventListener('click', () => {
+          state.mode = rec.mode;
+          state.aspect = rec.aspect;
+          state.theme = rec.theme;
+          state.palette = rec.palette;
+          state.invertPalette = !!rec.invertPalette;
+          state.gradient = rec.gradient;
+          state.status = rec.status;
+          state.statusCustom = rec.statusCustom || '';
+          state.stamp = rec.stamp;
+          state.footer = rec.footer;
+          state.quote = Object.assign({}, rec.quote);
+          state.race = Object.assign({}, rec.race, {
+            items: rec.race.items.map((it) => Object.assign({}, it, { portrait: null, portraitUrl: '' }))
+          });
+          state.stat = Object.assign({}, rec.stat);
+          state.waffle = Object.assign({}, rec.waffle);
+          syncAllControls();
+          redraw();
+          toast(`Restored ${rec.mode} graphic`);
+        });
+        const badge = document.createElement('span');
+        badge.className = 'vk-saved-badge';
+        badge.textContent = rec.mode;
+        const del = document.createElement('button');
+        del.type = 'button'; del.className = 'vk-saved-delete'; del.innerHTML = '&times;';
+        del.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setGallery(getGallery().filter((x) => x.id !== rec.id));
+          renderGallery();
+        });
+        tile.appendChild(open);
+        tile.appendChild(badge);
+        tile.appendChild(del);
+        galleryEl.appendChild(tile);
+      });
+    });
+  }
+
+  // =========================================================================
+  // EVENT WIRING
+  // =========================================================================
+  document.querySelectorAll('.gs-mode-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.mode = btn.dataset.mode;
+      syncModeUI();
+      redraw();
+    });
+  });
+
+  shuffleBtn.addEventListener('click', () => {
+    if (state.mode === 'stat') {
+      state.stat.numStyle = ((state.stat.numStyle || 0) + 1) % STAT_STYLES.length;
+    } else {
+      const count = getLayoutsForTheme(state.theme).length;
+      state.quote.layoutIndex = (state.quote.layoutIndex + 1) % count;
+    }
+    redraw();
+  });
+
+  saveBtn.addEventListener('click', () => {
+    const next = [cloneRecipe()].concat(getGallery()).slice(0, MAX_SAVED);
+    if (setGallery(next)) { renderGallery(); toast('Added to Gallery'); }
+    else toast('Storage full — delete an old item');
+  });
+
+  addContenderBtn.addEventListener('click', () => {
+    if (state.race.items.length >= 4) return;
+    state.race.items.push(createContender(state.race.items.length));
+    renderLaneEditors();
+    redraw();
+  });
+
+  // Text & numeric bindings
+  $('gs-quote-text').addEventListener('input', (e) => { state.quote.text = e.target.value; updateWordCount(); redraw(); });
+  $('gs-quote-source').addEventListener('input', (e) => { state.quote.source = e.target.value; redraw(); });
+  $('gs-quote-marker').addEventListener('change', (e) => { state.quote.marker = e.target.value; redraw(); });
+  $('gs-race-headline').addEventListener('input', (e) => { state.race.headline = e.target.value; redraw(); });
+  $('gs-race-sub').addEventListener('input', (e) => { state.race.sub = e.target.value; redraw(); });
+  $('gs-race-target').addEventListener('input', (e) => { state.race.target = e.target.value; redraw(); });
+  $('gs-race-total').addEventListener('input', (e) => { state.race.total = e.target.value; redraw(); });
+  $('gs-stat-headline').addEventListener('input', (e) => { state.stat.headline = e.target.value; redraw(); });
+  $('gs-stat-value').addEventListener('input', (e) => { state.stat.value = e.target.value; redraw(); });
+  $('gs-stat-label').addEventListener('input', (e) => { state.stat.label = e.target.value; redraw(); });
+  $('gs-waffle-headline').addEventListener('input', (e) => { state.waffle.headline = e.target.value; redraw(); });
+  $('gs-waffle-label').addEventListener('input', (e) => { state.waffle.label = e.target.value; redraw(); });
+  $('gs-waffle-part').addEventListener('input', (e) => {
+    state.waffle.part = e.target.value;
+    $('gs-waffle-readout').textContent = waffleStats(state.waffle).total > 0 ? `= ${waffleStats(state.waffle).text}` : '—';
+    redraw();
+  });
+  $('gs-waffle-total').addEventListener('input', (e) => {
+    state.waffle.total = e.target.value;
+    $('gs-waffle-readout').textContent = waffleStats(state.waffle).total > 0 ? `= ${waffleStats(state.waffle).text}` : '—';
+    redraw();
+  });
+  $('gs-footer').addEventListener('input', (e) => { state.footer = e.target.value; redraw(); });
+  $('gs-stamp').addEventListener('change', (e) => { state.stamp = e.target.checked; redraw(); });
+  $('gs-status-custom').addEventListener('input', (e) => { state.statusCustom = e.target.value; redraw(); });
+
+  document.querySelectorAll('.gs-status-btn').forEach((b) => b.addEventListener('click', () => {
+    state.status = b.dataset.status;
+    document.querySelectorAll('.gs-status-btn').forEach((x) => x.classList.toggle('active', x === b));
+    const customInput = $('gs-status-custom');
+    customInput.classList.toggle('gs-hide', state.status !== 'custom');
+    if (state.status === 'custom') customInput.focus();
+    redraw();
+  }));
+  document.querySelectorAll('.gs-aspect-btn').forEach((b) => b.addEventListener('click', () => {
+    state.aspect = b.dataset.aspect;
+    document.querySelectorAll('.gs-aspect-btn').forEach((x) => x.classList.toggle('active', x === b));
+    redraw();
+  }));
+  document.querySelectorAll('.gs-theme-btn').forEach((b) => b.addEventListener('click', () => {
+    state.theme = b.dataset.theme;
+    state.quote.layoutIndex = state.quote.layoutIndex % getLayoutsForTheme(state.theme).length;
+    document.querySelectorAll('.gs-theme-btn').forEach((x) => x.classList.toggle('active', x === b));
+    redraw();
+  }));
+  document.querySelectorAll('.gs-grad-btn').forEach((b) => b.addEventListener('click', () => {
+    state.gradient = b.dataset.grad === 'gradient';
+    document.querySelectorAll('.gs-grad-btn').forEach((x) => x.classList.toggle('active', x === b));
+    buildPaletteGrid();
+    redraw();
+  }));
+  document.querySelectorAll('.gs-barstyle-btn').forEach((b) => b.addEventListener('click', () => {
+    state.race.style = b.dataset.style;
+    document.querySelectorAll('.gs-barstyle-btn').forEach((x) => x.classList.toggle('active', x === b));
+    redraw();
+  }));
+  document.querySelectorAll('.gs-race-bg-btn').forEach((b) => b.addEventListener('click', () => {
+    state.race.background = b.dataset.bg;
+    document.querySelectorAll('.gs-race-bg-btn').forEach((x) => x.classList.toggle('active', x === b));
+    redraw();
+  }));
+  document.querySelectorAll('.gs-backdrop-btn').forEach((b) => b.addEventListener('click', () => {
+    state.stat.backdrop = b.dataset.backdrop;
+    document.querySelectorAll('.gs-backdrop-btn').forEach((x) => x.classList.toggle('active', x === b));
+    redraw();
+  }));
+
+  // =========================================================================
+  // EXPORT: Copy | Share | Download (fresh timestamp at export)
+  // =========================================================================
+  function exportBlob() {
+    return ensureFonts().then(() => {
+      renderRecipe(canvas, state, 1, new Date());
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png');
+      });
+    });
+  }
+  function saveBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  $('gs-download-btn').addEventListener('click', () => {
+    exportBlob().then((b) => { saveBlob(b, `presspadi-${state.mode}-${Date.now()}.png`); toast('Downloaded PNG'); })
+      .catch(() => toast('Export failed'));
+  });
+
+  $('gs-copy-btn').addEventListener('click', async () => {
+    const pending = exportBlob();
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': pending })]);
+        toast('Image copied!');
+        return;
+      } catch (e) { /* fallback */ }
+    }
+    try {
+      saveBlob(await pending, `presspadi-${state.mode}-${Date.now()}.png`);
+      toast('Copy unsupported — downloaded instead');
+    } catch (e) { toast('Export failed'); }
+  });
+
+  $('gs-share-btn').addEventListener('click', async () => {
+    try {
+      const blob = await exportBlob();
+      const file = new File([blob], `presspadi-${state.mode}.png`, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'PressPadi Graphic' });
+        return;
+      }
+      saveBlob(blob, `presspadi-${state.mode}-${Date.now()}.png`);
+      toast('Share unavailable — downloaded instead');
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+      toast('Could not share image');
+    }
+  });
+
+  downloadAllBtn.addEventListener('click', () => {
+    const list = getGallery();
+    ensureFonts().then(() => {
+      list.forEach((rec, i) => {
+        const cv = document.createElement('canvas');
+        renderRecipe(cv, rec, 1, new Date());
+        cv.toBlob((blob) => {
+          if (blob) setTimeout(() => saveBlob(blob, `gallery-${rec.mode}-${i + 1}.png`), i * 280);
+        }, 'image/png');
+      });
+      toast('Downloading Gallery…');
+    });
+  });
+
+  // Init
+  syncAllControls();
+  renderGallery();
+  redraw();
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 // PressPadi — Service Worker
 // Cache-first strategy for full offline operation (zero signal required).
 
-const CACHE_VERSION = 'presspadi-v53';
+const CACHE_VERSION = 'presspadi-v54';
 const CACHE_NAME = CACHE_VERSION;
 
 const APP_SHELL = [
