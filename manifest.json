@@ -1,7 +1,7 @@
 {
   "name": "PressPadi · 2027 Election Toolkit",
   "short_name": "PressPadi",
-  "description": "Offline-ready field toolkit for journalists covering Nigeria's 2027 General Elections.",
+  "description": "A helping hand for journalists covering the 2027 Nigeria election",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -9,18 +9,32 @@
   "background_color": "#F8FAFC",
   "theme_color": "#0B3D2E",
   "lang": "en",
+  "id": "./index.html",
+  "categories": ["news", "productivity", "utilities"],
   "icons": [
     {
-      "src": "icons/icon-app.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "logos/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "logos/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logos/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "icons/icon-app.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "maskable"
+      "purpose": "any"
     }
   ]
 }

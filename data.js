@@ -286,7 +286,7 @@ const VK_DATA = {
         { label: "X", url: "https://x.com/inecnigeria", icon: "icons/icon-x-fill.svg" },
         { label: "Facebook", url: "https://www.facebook.com/inecnigeria", icon: "icons/icon-facebook-fill.svg" },
         { label: "Instagram", url: "https://www.instagram.com/inecnigeria", icon: "icons/icon-instagram-fill.svg" },
-        { label: "YouTube", url: "https://www.youtube.com/@inecnigeria", icon: "icons/icon-youtube-fill.svg" }
+        { label: "YouTube", url: "https://www.youtube.com/@InecNigeriavideos", icon: "icons/icon-youtube-fill.svg" }
       ]
     },
     safetyChecklist: [
@@ -297,7 +297,7 @@ const VK_DATA = {
       "Neutral clothing (no party colours or logos)",
       "Live location shared with newsdesk + check-ins",
       "Exit route, safe space identified",
-      "No filming inside booths, voters marking ballots, or Register without consent. Don't touch ballot boxes, papers & result sheets"
+      "No filming inside booths, voters marking ballots, or Register without consent. Don't touch ballot boxes, papers & result sheets. Pocket Law for more."
     ]
   },
 

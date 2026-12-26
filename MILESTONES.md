@@ -27,7 +27,7 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
   - `@font-face` definitions for local variable fonts (`Inter`, `Newsreader`, `Playfair Display`, `Syne`, `Oswald`, `Space Grotesk`, `Cormorant Garamond`, `Montserrat`, `Libre Baskerville`).
   - Civic design system (Deep Emerald `#0B3D2E`, Slate `#0F172A`, Off-White `#F8FAFC`).
   - Header with live online/offline indicator badge.
-  - 2-column touch-friendly tool grid.
+  - Home redesign: 2-column x 3-row square white-bordered tile grid (Graphic Studio, Notepad, Pocket Law, Verify, EC8A Check, Contacts) plus a full-width Links bar; cache `presspadi-v77`.
   - Modal drawer controller with background scroll locking (`vk-drawer-open`) and escape-key handling.
 
 ### Milestone 2: Field Tools (COMPLETED)

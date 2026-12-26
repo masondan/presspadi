@@ -24,8 +24,9 @@ PressPadi is a lean, mobile-first, offline-ready Progressive Web App (PWA) built
   - Editorial Fonts: Loaded strictly from local files in [`fonts/`](fonts/) for Canvas generators (`Newsreader`, `Playfair Display`, `Syne`, `Oswald`, `Space Grotesk`, `Cormorant Garamond`, `Montserrat`, `Libre Baskerville`).
   - Zero external font requests (no Google Fonts or external CDNs).
 - **Home Screen Layout:**
-  - Compact header ("NG Election Toolkit · 2027") with an offline status indicator badge.
-  - 2-column grid of large, thumb-friendly rounded cards with SVG icons and 2-word labels.
+  - Compact header (PressPadi logotype + "Nigeria elections 2027") on `#0B3D2E`.
+  - 2-column x 3-row grid of square, white-bordered tiles (transparent, white icon and label) in order: Graphic Studio, Notepad, Pocket Law, Verify, EC8A Check, Contacts.
+  - Full-width single-line `Links` bar below the grid, followed by a centered `About PressPadi` footer link.
 - **Drawer Navigation:**
   - Tapping any home card slides open a full-height bottom-sheet drawer.
   - Sticky top bar with tool title and a prominent Close (`X`) button with at least a 44px tap target.

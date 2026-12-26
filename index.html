@@ -4,11 +4,48 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
 <title>PressPadi · 2027 Election Toolkit</title>
-<meta name="description" content="Offline-ready field toolkit for journalists covering Nigeria's 2027 General Elections." />
+<meta name="description" content="A helping hand for journalists covering the 2027 Nigeria election." />
 <meta name="theme-color" content="#0B3D2E" />
+<meta name="author" content="PressPadi" />
+<meta name="robots" content="index, follow" />
+
+<!-- Open Graph / social sharing -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PressPadi" />
+<meta property="og:title" content="PressPadi · 2027 Election Toolkit" />
+<meta property="og:description" content="A helping hand for journalists covering the 2027 Nigeria election." />
+<meta property="og:url" content="https://presspadi.pages.dev/" />
+<meta property="og:image" content="https://presspadi.pages.dev/logos/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="PressPadi · 2027 Election Toolkit" />
+<meta property="og:locale" content="en_NG" />
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="PressPadi · 2027 Election Toolkit" />
+<meta name="twitter:description" content="A helping hand for journalists covering the 2027 Nigeria election." />
+<meta name="twitter:image" content="https://presspadi.pages.dev/logos/og-image.png" />
+
+<!-- PWA / mobile home screen -->
 <link rel="manifest" href="./manifest.json" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="PressPadi" />
+<meta name="application-name" content="PressPadi" />
+
+<!-- Favicons -->
+<link rel="icon" href="./logos/favicon.ico" sizes="any" />
+<link rel="icon" href="./logos/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="icon" href="./logos/favicon-16.png" type="image/png" sizes="16x16" />
 <link rel="icon" href="./icons/icon-app.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="./icons/icon-app.svg" />
+<link rel="apple-touch-icon" href="./logos/apple-touch-icon-180.png" sizes="180x180" />
+
+<!-- iOS splash screens (portrait). Files live in logos/ -->
+<link rel="apple-touch-startup-image" href="./logos/apple-splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
+<link rel="apple-touch-startup-image" href="./logos/apple-splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" />
+<link rel="apple-touch-startup-image" href="./logos/apple-splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" />
 
 <!-- Tailwind CDN (utility classes). Local CSS fallback below for offline/no-CDN scenarios. -->
 <script src="https://cdn.tailwindcss.com"></script>
@@ -187,6 +224,75 @@
   }
   .vk-card:active {
     transform: scale(0.97);
+  }
+
+  /* Home screen tiles (Option B: white borders on deep emerald) */
+  .vk-tile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .vk-tile,
+  .vk-link-bar {
+    -webkit-tap-highlight-color: transparent;
+    color: #FFFFFF;
+    border: 1.75px solid rgba(255, 255, 255, 0.85);
+    background: transparent;
+    transition: transform 0.14s ease, background-color 0.14s ease;
+  }
+  .vk-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    aspect-ratio: 1 / 0.94;
+    padding: 12px;
+    border-radius: 16px;
+    min-height: 44px;
+  }
+  .vk-link-bar {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 14px;
+    padding: 0 16px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.65);
+  }
+  .vk-tile:active,
+  .vk-link-bar:active {
+    transform: scale(0.96);
+  }
+  .vk-tile:focus-visible,
+  .vk-link-bar:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 2px;
+  }
+  .vk-tile-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    filter: brightness(0) invert(1);
+  }
+  .vk-link-bar .vk-tile-icon {
+    width: 24px;
+    height: 24px;
+  }
+  .vk-tile-label {
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .vk-link-bar .vk-tile-label {
+    flex: 1;
+    text-align: left;
   }
 
   /* Offline badge pulse */
@@ -411,6 +517,8 @@
   /* Graphic Studio: sticky preview, expand, palette buttons, gallery, action bar
      (plain CSS so it renders even if the Tailwind CDN is unreachable) */
   .gs-hide { display: none !important; }
+  /* Party code placeholder: match other placeholders (regular weight, not bold) */
+  .gs-lane-party::placeholder { font-weight: 400; }
   .gs-sticky-preview {
     position: sticky;
     top: -16px;
@@ -886,81 +994,55 @@
   <main id="home-screen" class="max-w-md mx-auto min-h-screen flex flex-col px-4 pb-8">
 
     <!-- Logotype & strapline -->
-    <header class="flex flex-col items-center text-center py-8">
+    <header class="flex flex-col items-center text-center pt-6 mb-5">
       <img src="logos/logo-logotype-presspadi.png" alt="PressPadi" class="w-auto h-auto max-w-[220px]" />
       <p class="mt-3 text-[13px] tracking-wide text-emerald-100/80">Nigeria elections 2027</p>
     </header>
 
-    <!-- 2-column tool grid -->
-    <section aria-label="Tools" class="grid grid-cols-2 gap-3">
+    <!-- 2-column x 3-row core tool grid -->
+    <section aria-label="Tools" class="vk-tile-grid">
 
-      <button type="button" class="vk-card tool-card" data-drawer="drawer-law" aria-haspopup="dialog">
-        <span class="vk-card-inner flex flex-col items-start justify-between h-full w-full p-4 rounded-2xl bg-white border border-[var(--vk-border)] shadow-sm">
-          <span class="w-10 h-10 rounded-xl bg-emerald-50 text-[var(--vk-emerald)] flex items-center justify-center">
-            <img src="icons/icon-law.svg" alt="" class="w-5 h-5" />
-          </span>
-          <span class="mt-3 font-semibold text-[14px] text-[var(--vk-slate)] text-left">Pocket Law</span>
-        </span>
+      <button type="button" class="vk-tile tool-card" data-drawer="drawer-graphic" aria-haspopup="dialog">
+        <img src="icons/icon-chart.svg" alt="" class="vk-tile-icon" />
+        <span class="vk-tile-label">Graphic Studio</span>
       </button>
 
-      <button type="button" class="vk-card tool-card" data-drawer="drawer-ec8a" aria-haspopup="dialog">
-        <span class="vk-card-inner flex flex-col items-start justify-between h-full w-full p-4 rounded-2xl bg-white border border-[var(--vk-border)] shadow-sm">
-          <span class="w-10 h-10 rounded-xl bg-emerald-50 text-[var(--vk-emerald)] flex items-center justify-center">
-            <img src="icons/icon-ec8a.svg" alt="" class="w-5 h-5" />
-          </span>
-          <span class="mt-3 font-semibold text-[14px] text-[var(--vk-slate)] text-left">EC8A Check</span>
-        </span>
+      <button type="button" class="vk-tile tool-card" data-drawer="drawer-dispatch" aria-haspopup="dialog">
+        <img src="icons/icon-dispatch.svg" alt="" class="vk-tile-icon" />
+        <span class="vk-tile-label">Notepad</span>
       </button>
 
-      <button type="button" class="vk-card tool-card" data-drawer="drawer-graphic" aria-haspopup="dialog">
-        <span class="vk-card-inner flex flex-col items-start justify-between h-full w-full p-4 rounded-2xl bg-white border border-[var(--vk-border)] shadow-sm">
-          <span class="w-10 h-10 rounded-xl bg-emerald-50 text-[var(--vk-emerald)] flex items-center justify-center">
-            <img src="icons/icon-chart.svg" alt="" class="w-5 h-5" />
-          </span>
-          <span class="mt-3 font-semibold text-[14px] text-[var(--vk-slate)] text-left">Graphic Studio</span>
-        </span>
+      <button type="button" class="vk-tile tool-card" data-drawer="drawer-law" aria-haspopup="dialog">
+        <img src="icons/icon-law.svg" alt="" class="vk-tile-icon" />
+        <span class="vk-tile-label">Pocket Law</span>
       </button>
 
-      <button type="button" class="vk-card tool-card" data-drawer="drawer-dispatch" aria-haspopup="dialog">
-        <span class="vk-card-inner flex flex-col items-start justify-between h-full w-full p-4 rounded-2xl bg-white border border-[var(--vk-border)] shadow-sm">
-          <span class="w-10 h-10 rounded-xl bg-emerald-50 text-[var(--vk-emerald)] flex items-center justify-center">
-            <img src="icons/icon-dispatch.svg" alt="" class="w-5 h-5" />
-          </span>
-          <span class="mt-3 font-semibold text-[14px] text-[var(--vk-slate)] text-left">Notepad</span>
-        </span>
+      <button type="button" class="vk-tile tool-card" data-drawer="drawer-verify" aria-haspopup="dialog">
+        <img src="icons/icon-prompts.svg" alt="" class="vk-tile-icon" />
+        <span class="vk-tile-label">Verify</span>
       </button>
 
-      <button type="button" class="vk-card tool-card" data-drawer="drawer-contacts" aria-haspopup="dialog">
-        <span class="vk-card-inner flex flex-col items-start justify-between h-full w-full p-4 rounded-2xl bg-white border border-[var(--vk-border)] shadow-sm">
-          <span class="w-10 h-10 rounded-xl bg-emerald-50 text-[var(--vk-emerald)] flex items-center justify-center">
-            <img src="icons/icon-emergency.svg" alt="" class="w-5 h-5" />
-          </span>
-          <span class="mt-3 font-semibold text-[14px] text-[var(--vk-slate)] text-left">Contacts</span>
-        </span>
+      <button type="button" class="vk-tile tool-card" data-drawer="drawer-ec8a" aria-haspopup="dialog">
+        <img src="icons/icon-ec8a.svg" alt="" class="vk-tile-icon" />
+        <span class="vk-tile-label">EC8A Check</span>
       </button>
 
-      <button type="button" class="vk-card tool-card" data-drawer="drawer-verify" aria-haspopup="dialog">
-        <span class="vk-card-inner flex flex-col items-start justify-between h-full w-full p-4 rounded-2xl bg-white border border-[var(--vk-border)] shadow-sm">
-          <span class="w-10 h-10 rounded-xl bg-emerald-50 text-[var(--vk-emerald)] flex items-center justify-center">
-            <img src="icons/icon-prompts.svg" alt="" class="w-5 h-5" />
-          </span>
-          <span class="mt-3 font-semibold text-[14px] text-[var(--vk-slate)] text-left">Verify</span>
-        </span>
-      </button>
-
-      <button type="button" class="vk-card tool-card" data-drawer="drawer-links" aria-haspopup="dialog">
-        <span class="vk-card-inner flex flex-col items-start justify-between h-full w-full p-4 rounded-2xl bg-white border border-[var(--vk-border)] shadow-sm">
-          <span class="w-10 h-10 rounded-xl bg-emerald-50 text-[var(--vk-emerald)] flex items-center justify-center">
-            <img src="icons/icon-more-tools.svg" alt="" class="w-5 h-5" />
-          </span>
-          <span class="mt-3 font-semibold text-[14px] text-[var(--vk-slate)] text-left">Links</span>
-        </span>
+      <button type="button" class="vk-tile tool-card" data-drawer="drawer-contacts" aria-haspopup="dialog">
+        <img src="icons/icon-emergency.svg" alt="" class="vk-tile-icon" />
+        <span class="vk-tile-label">Contacts</span>
       </button>
 
     </section>
 
-    <footer class="mt-auto pt-8 pb-2 text-center text-[13px] text-emerald-100/80">
-      <button type="button" class="vk-tap underline underline-offset-4 decoration-emerald-100/50 px-2 align-middle" data-drawer="drawer-about" aria-haspopup="dialog">About PressPadi</button>
+    <!-- Full-width Links bar -->
+    <button type="button" class="vk-link-bar tool-card" data-drawer="drawer-links" aria-haspopup="dialog">
+      <img src="icons/icon-more-tools.svg" alt="" class="vk-tile-icon" />
+      <span class="vk-tile-label">Links</span>
+      <svg class="w-5 h-5 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+
+    <footer class="mt-auto pt-6 text-center">
+      <button type="button" class="vk-tap text-xs text-white/70 underline underline-offset-4 px-2 align-middle" data-drawer="drawer-about" aria-haspopup="dialog">About PressPadi</button>
     </footer>
   </main>
 
@@ -1246,13 +1328,13 @@
       <section id="gs-fields-race" class="gs-hide space-y-3">
         <label class="block">
           <span class="text-[12px] font-medium text-slate-500">Headline</span>
-          <input type="text" id="gs-race-headline" maxlength="80" placeholder="e.g. Election Results"
-            class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+          <textarea id="gs-race-headline" rows="2" maxlength="80" placeholder="e.g. Election Results"
+            class="mt-1 w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] leading-snug focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-none"></textarea>
         </label>
         <label class="block">
           <span class="text-[12px] font-medium text-slate-500">Subtitle (optional)</span>
-          <input type="text" id="gs-race-sub" maxlength="80" placeholder="e.g. States meeting the threshold"
-            class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+          <textarea id="gs-race-sub" rows="2" maxlength="80" placeholder="e.g. States meeting the threshold"
+            class="mt-1 w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] leading-snug focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-none"></textarea>
         </label>
 
         <div>
@@ -1287,10 +1369,10 @@
         <div>
           <span class="text-[12px] font-medium text-slate-500">Background</span>
           <div class="vk-segmented mt-1" role="group" aria-label="Background">
-            <button type="button" class="vk-seg-btn gs-race-bg-btn active" data-bg="none">None</button>
+            <button type="button" class="vk-seg-btn gs-race-bg-btn" data-bg="none">None</button>
             <button type="button" class="vk-seg-btn gs-race-bg-btn" data-bg="map">Map</button>
             <button type="button" class="vk-seg-btn gs-race-bg-btn" data-bg="people">People</button>
-            <button type="button" class="vk-seg-btn gs-race-bg-btn" data-bg="ballot">Ballot</button>
+            <button type="button" class="vk-seg-btn gs-race-bg-btn active" data-bg="ballot">Ballot</button>
           </div>
         </div>
       </section>
@@ -1299,8 +1381,8 @@
       <section id="gs-fields-stat" class="gs-hide space-y-2.5">
         <label class="block">
           <span class="text-[12px] font-medium text-slate-500">Headline</span>
-          <input type="text" id="gs-stat-headline" maxlength="80" placeholder="e.g. Polling Unit Update"
-            class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+          <textarea id="gs-stat-headline" rows="2" maxlength="80" placeholder="e.g. Polling Unit Update"
+            class="mt-1 w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] leading-snug focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-none"></textarea>
         </label>
         <label class="block">
           <span class="text-[12px] font-medium text-slate-500">Number</span>
@@ -1309,8 +1391,8 @@
         </label>
         <label class="block">
           <span class="text-[12px] font-medium text-slate-500">Subtitle</span>
-          <input type="text" id="gs-stat-label" maxlength="60" placeholder="e.g. accredited voters reported"
-            class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+          <textarea id="gs-stat-label" rows="2" maxlength="120" placeholder="e.g. accredited voters reported"
+            class="mt-1 w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] leading-snug focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-none"></textarea>
         </label>
         <div>
           <span class="text-[12px] font-medium text-slate-500">Background</span>
@@ -1327,8 +1409,8 @@
       <section id="gs-fields-waffle" class="gs-hide space-y-2.5">
         <label class="block">
           <span class="text-[12px] font-medium text-slate-500">Headline</span>
-          <input type="text" id="gs-waffle-headline" maxlength="80" placeholder="e.g. Reporting Progress"
-            class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+          <textarea id="gs-waffle-headline" rows="2" maxlength="80" placeholder="e.g. Reporting Progress"
+            class="mt-1 w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] leading-snug focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-none"></textarea>
         </label>
         <div class="grid grid-cols-2 gap-2.5">
           <label class="block">
@@ -1345,8 +1427,8 @@
         <p class="text-[13px] font-semibold text-slate-600">Share: <span id="gs-waffle-readout">—</span></p>
         <label class="block">
           <span class="text-[12px] font-medium text-slate-500">Subtitle</span>
-          <input type="text" id="gs-waffle-label" maxlength="60" placeholder="e.g. polling units uploaded"
-            class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+          <textarea id="gs-waffle-label" rows="2" maxlength="60" placeholder="e.g. polling units uploaded"
+            class="mt-1 w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] leading-snug focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-none"></textarea>
         </label>
       </section>
 
@@ -1359,8 +1441,8 @@
         <div>
           <span class="text-[12px] font-medium text-slate-500">Status Flag</span>
           <div class="vk-segmented mt-1" role="group" aria-label="Status flag">
-            <button type="button" class="vk-seg-btn gs-status-btn active" data-status="none">None</button>
-            <button type="button" class="vk-seg-btn gs-status-btn" data-status="update">Update</button>
+            <button type="button" class="vk-seg-btn gs-status-btn" data-status="none">None</button>
+            <button type="button" class="vk-seg-btn gs-status-btn active" data-status="update">Update</button>
             <button type="button" class="vk-seg-btn gs-status-btn" data-status="breaking">Breaking</button>
             <button type="button" class="vk-seg-btn gs-status-btn" data-status="custom">Custom</button>
           </div>
@@ -2796,10 +2878,19 @@
         VK_DATA.emergency.safetyChecklist.forEach((item) => {
           const row = document.createElement('div');
           row.className = 'flex items-start gap-2.5';
+          const text = vkEscapeHtml(item).replace(
+            'Pocket Law',
+            '<button type="button" data-open-drawer="drawer-law" class="vk-tap inline-flex items-center min-h-[44px] align-middle underline underline-offset-4 font-semibold text-[var(--vk-emerald)]">Pocket Law</button>'
+          );
           row.innerHTML = `
             <img src="icons/icon-archive-fill.svg" alt="" class="w-4 h-4 mt-0.5 text-[var(--vk-emerald)] flex-shrink-0" />
-            <p class="text-[13px] text-slate-700 leading-snug">${vkEscapeHtml(item)}</p>
+            <p class="text-[13px] text-slate-700 leading-snug">${text}</p>
           `;
+          row.querySelectorAll('[data-open-drawer]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              window.VK_openDrawer(btn.getAttribute('data-open-drawer'));
+            });
+          });
           checklistWrap.appendChild(row);
         });
       }
@@ -3073,10 +3164,10 @@
         palette: 'delta',
         invertPalette: false,
         gradient: false,
-        status: 'none',      // 'none' | 'update' | 'breaking' | 'custom'
+        status: 'update',    // 'none' | 'update' | 'breaking' | 'custom'
         statusCustom: '',
         stamp: false,
-        footer: '',
+        footer: 'ElectionNewsroom.com',
         quote: {
           text: 'Every vote must count, and every count must be seen to be transparent.',
           source: 'Election Observer Briefing',
@@ -3084,26 +3175,26 @@
           layoutIndex: 0
         },
         race: {
-          headline: 'Election Results',
-          sub: 'States meeting the threshold',
+          headline: 'Show the progress & results of candidates/parties',
+          sub: 'Add tracks, status flags, images and more',
           style: 'blocks',
           target: '25',
           total: '37',
-          background: 'none',
-          items: [createContender(0)] // Starts with 1 contender + "+ Add Contender" button
+          background: 'ballot',
+          items: [Object.assign(createContender(0), { name: 'Candidate One', party: 'ABC', score: 22, color: '#DBFFCC' })] // Starts with 1 contender + "+ Add Contender" button
         },
         stat: {
-          headline: 'Polling Unit Update',
-          value: '64.2%',
-          label: 'accredited voters reported',
+          headline: 'Display one big number that\'s making an election impact',
+          value: '26.71%',
+          label: '2023 Presidential Election Turnout\n(% of registered voters) | Source: INEC',
           backdrop: 'people',
           numStyle: 0
         },
         waffle: {
-          headline: 'Reporting Progress',
+          headline: 'Take a couple of numbers and grab attention with a waffle',
           part: '42',
           total: '100',
-          label: 'polling units uploaded'
+          label: ''
         }
       };
 
@@ -3180,7 +3271,11 @@
           rr(c, px, topY, statusW, ph, Math.min(ph / 2, 10));
           c.fill();
           c.fillStyle = inkOn(pillBg);
-          c.fillText(statusLabel, px + 24, topY + ph / 2 + 1);
+          // Centre the cap height in the pill, so every status label sits at the same optical height
+          c.textBaseline = 'alphabetic';
+          const capH = c.measureText('H').actualBoundingBoxAscent;
+          c.fillText(statusLabel, px + 24, topY + ph / 2 + capH / 2);
+          c.textBaseline = 'middle';
           setLS(c, 0);
           px += statusW + gap;
         }
@@ -3715,12 +3810,33 @@
         const barH = Math.round(W * (count >= 4 ? 0.044 : 0.054));
         const rowH = Math.max(avatarR * 2 + 54, barH + 92);
         const rowGap = count === 1 ? 0 : Math.min(Math.round(W * 0.052), Math.max(24, (bottom - top - count * rowH) / (count - 1)));
-        const targetReserve = hasTarget ? 58 : 0;
+        // Target pill geometry: raised clear above the top of the first contender's name
+        const pillH = 36;
+        const pillGap = 30;
+        const nameSizeTop = Math.round(W * (count >= 4 ? 0.032 : 0.036));
+        const barOffsetTop = Math.round((rowH - barH) * 0.62);
+        let nameTopAbove = 0;
+        let targetReserve = 0;
+        if (hasTarget) {
+          c.save();
+          c.font = `700 ${nameSizeTop}px '${th.chartHead}', sans-serif`;
+          const firstItem = items[0] || {};
+          const firstName = (firstItem.name || '').trim() || 'Name';
+          const firstPillRes = firstItem.party ? 92 : 0;
+          const firstLines = Math.max(1, Math.min(2, wrapLines(c, firstName, barW - firstPillRes, 0).length));
+          c.restore();
+          nameTopAbove = 14 + (firstLines - 1) * nameSizeTop * 1.12 + nameSizeTop * 0.8;
+          targetReserve = Math.max(58, Math.ceil(nameTopAbove + pillGap + pillH + 8 - barOffsetTop));
+        }
         const totalBlockH = targetReserve + count * rowH + (count - 1) * rowGap;
         const startY = top + Math.max(12, (bottom - top - totalBlockH) / 2);
 
-        const firstRowBarTop = startY + targetReserve + Math.round((rowH - barH) * 0.62);
-        const lastRowBarBot = startY + targetReserve + (count - 1) * (rowH + rowGap) + Math.round((rowH - barH) * 0.62) + barH;
+        const firstRowBarTop = startY + targetReserve + barOffsetTop;
+        const lastRowBarBot = startY + targetReserve + (count - 1) * (rowH + rowGap) + barOffsetTop + barH;
+        const pillY = firstRowBarTop - nameTopAbove - pillGap - pillH;
+
+        // Name text is queued and drawn after the target line (line sits behind names)
+        const nameJobs = [];
 
         // Draw contenders
         items.forEach((it, idx) => {
@@ -3776,6 +3892,7 @@
           // Name (wraps onto 2 lines if long) + optional party pill
           const displayName = (it.name || '').trim() || 'Name';
           const nameSize = Math.round(W * (count >= 4 ? 0.032 : 0.036));
+          nameJobs.push(() => {
           c.save();
           c.font = `700 ${nameSize}px '${th.chartHead}', sans-serif`;
           c.fillStyle = it.name ? pal.ink : rgba(pal.ink, 0.5);
@@ -3785,6 +3902,14 @@
           const pillReserve = it.party ? 92 : 0;
           const nameLines = wrapLines(c, displayName, barW - pillReserve, 0).slice(0, 2);
           const nameBase = nameLines.length > 1 ? barY - 14 - nameSize * 1.12 : barY - 14;
+          if (hasTarget) {
+            // Knock-out halo so the target line never shows through the letters
+            c.lineJoin = 'round';
+            c.lineWidth = Math.round(nameSize * 0.3);
+            c.strokeStyle = pal.bg;
+            nameLines.forEach((ln, li) => c.strokeText(ln, barX, nameBase + li * nameSize * 1.1));
+            c.fillStyle = it.name ? pal.ink : rgba(pal.ink, 0.5);
+          }
           nameLines.forEach((ln, li) => {
             c.fillText(ln, barX, nameBase + li * nameSize * 1.1);
           });
@@ -3811,6 +3936,7 @@
             c.fillText(it.party, px + pw / 2, py + ph / 2 + 1);
           }
           c.restore();
+          });
 
           // Bar (Segmented Blocks or Solid)
           const emptyCol = pal.dark ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.10)';
@@ -3872,32 +3998,38 @@
           }
         });
 
-        // Target dashed line + pill anchored directly above first bar
+        // Target dashed line: drawn after bars but before names, so names sit on top of it
         if (hasTarget) {
           const tx = barX + Math.min(1, targetVal / scaleMax) * barW;
-          const pillLabel = `TARGET: ${fmtNum(targetVal)}`;
-          const pillY = firstRowBarTop - 68;
           c.save();
           c.strokeStyle = pal.accent;
           c.lineWidth = 4;
           c.setLineDash([12, 10]);
           c.beginPath();
-          c.moveTo(tx, pillY + 34);
+          c.moveTo(tx, pillY + pillH / 2);
           c.lineTo(tx, lastRowBarBot + 18);
           c.stroke();
-          c.setLineDash([]);
+          c.restore();
+        }
 
+        // Contender names + party pills
+        nameJobs.forEach((job) => job());
+
+        // Target pill, sitting above the names
+        if (hasTarget) {
+          const tx = barX + Math.min(1, targetVal / scaleMax) * barW;
+          const pillLabel = `TARGET: ${fmtNum(targetVal)}`;
+          c.save();
           c.font = `700 21px 'Inter', sans-serif`;
           const pw = c.measureText(pillLabel).width + 32;
-          const ph = 36;
           const px = Math.max(M, Math.min(W - M - pw, tx - pw / 2));
           c.fillStyle = pal.accent;
-          rr(c, px, pillY, pw, ph, 10);
+          rr(c, px, pillY, pw, pillH, 10);
           c.fill();
           c.fillStyle = inkOn(pal.accent);
           c.textAlign = 'center';
           c.textBaseline = 'middle';
-          c.fillText(pillLabel, px + pw / 2, pillY + ph / 2 + 1);
+          c.fillText(pillLabel, px + pw / 2, pillY + pillH / 2 + 1);
           c.restore();
         }
       }
