@@ -1,7 +1,7 @@
 // PressPadi — Service Worker
 // Cache-first strategy for full offline operation (zero signal required).
 
-const CACHE_VERSION = 'presspadi-v101';
+const CACHE_VERSION = 'presspadi-v103';
 const CACHE_NAME = CACHE_VERSION;
 
 const APP_SHELL = [
@@ -140,11 +140,11 @@ self.addEventListener('fetch', (event) => {
 
           return response;
         })
-        .catch(() => {
+        .catch(async () => {
           if (request.mode === 'navigate') {
-            return caches.match('./index.html');
+            return (await caches.match('./')) || (await caches.match('./index.html'));
           }
-          return undefined;
+          return Response.error();
         });
     })
   );

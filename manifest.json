@@ -2,14 +2,14 @@
   "name": "PressPadi · 2027 Election Toolkit",
   "short_name": "PressPadi",
   "description": "A helping hand for journalists covering the 2027 Nigeria election",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#0B3D2E",
   "theme_color": "#0B3D2E",
   "lang": "en",
-  "id": "./index.html",
+  "id": "./",
   "categories": ["news", "productivity", "utilities"],
   "icons": [
     {
