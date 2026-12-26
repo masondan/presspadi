@@ -1133,7 +1133,7 @@
       </section>
 
       <label class="block">
-        <span class="text-[12px] font-medium text-slate-500">Location (optional)</span>
+        <span class="text-[12px] font-medium text-slate-500">Location (optional: adds to summary if shared)</span>
         <input type="text" id="ec8a-location" placeholder="e.g. LGA, Ward, Polling Unit Code" autocomplete="off"
           class="mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[15px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
       </label>
@@ -1451,7 +1451,7 @@
         style="min-height: 45vh"></textarea>
 
       <label class="block">
-        <span class="text-[12px] font-medium text-slate-500">Location (optional)</span>
+        <span class="text-[12px] font-medium text-slate-500">Location (optional: adds to note if shared)</span>
         <input type="text" id="dispatch-location" placeholder="e.g. LGA, Ward, Polling Unit Code" autocomplete="off"
           class="mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[15px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
       </label>
@@ -1554,16 +1554,18 @@
     </div>
   </div>
 
-  <!-- 8. Links -->
-  <div id="drawer-links" class="vk-drawer" role="dialog" aria-modal="true" aria-label="Links">
+  <!-- 8. Links (bottom sheet sized to content, same device as About) -->
+  <div id="drawer-links" class="vk-drawer vk-drawer-sheet" role="dialog" aria-modal="true" aria-label="Links">
     <div class="vk-drawer-topbar vk-safe-top">
       <h2 class="font-semibold text-[16px]">Links</h2>
       <button type="button" class="vk-close-btn drawer-close" aria-label="Close">
         <img src="icons/icon-close.svg" alt="" class="w-5 h-5 invert" />
       </button>
     </div>
-    <div class="vk-drawer-body vk-safe-bottom px-4 py-4 space-y-5" data-drawer-content="links">
-      <div id="links-groups" class="space-y-5"></div>
+    <div class="vk-drawer-body vk-safe-bottom px-4 py-4" data-drawer-content="links">
+      <div class="vk-about-panel">
+        <div id="links-groups" class="space-y-5"></div>
+      </div>
     </div>
   </div>
 
