@@ -1511,13 +1511,8 @@
     </div>
     <div class="vk-drawer-body vk-safe-bottom px-4 py-4 space-y-5" data-drawer-content="contacts">
 
-      <button type="button" id="contacts-checkin-btn" class="vk-tap w-full flex items-center justify-center gap-2 rounded-xl bg-amber-500 text-white font-semibold text-[14px] active:opacity-90">
-        <img src="icons/icon-share.svg" alt="" class="w-4 h-4 invert" />
-        Send Quick Check-In to Editor
-      </button>
-
       <div>
-        <p class="text-[13px] font-semibold text-slate-700 mb-2">My Contacts</p>
+        <p class="text-[13px] font-semibold text-slate-700 mb-2">Quick Contacts</p>
         <div id="contacts-personal" class="space-y-2"></div>
       </div>
 
@@ -2652,7 +2647,6 @@
       const personalWrap = document.getElementById('contacts-personal');
       const emergencyWrap = document.getElementById('contacts-emergency');
       const checklistWrap = document.getElementById('contacts-checklist');
-      const checkinBtn = document.getElementById('contacts-checkin-btn');
       if (!personalWrap || !window.VK_DATA) return;
 
       const CONTACTS_KEY = 'vk_contacts_personal';
@@ -2678,11 +2672,10 @@
           const card = document.createElement('div');
           card.className = 'rounded-2xl border border-[var(--vk-border)] bg-white p-3 space-y-2';
           card.innerHTML = `
-            <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">${vkEscapeHtml(c.role)}</p>
             <div class="grid grid-cols-2 gap-2">
               <input type="text" data-idx="${idx}" data-field="name" value="${vkEscapeHtml(c.name)}" placeholder="Name"
                 class="h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
-              <input type="tel" data-idx="${idx}" data-field="phone" value="${vkEscapeHtml(c.phone)}" placeholder="Phone number"
+              <input type="tel" data-idx="${idx}" data-field="phone" value="${vkEscapeHtml(c.phone)}" placeholder="Number"
                 class="h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
             </div>
             <div class="grid grid-cols-2 gap-2">
@@ -2742,20 +2735,6 @@
           checklistWrap.appendChild(row);
         });
       }
-
-      checkinBtn.addEventListener('click', () => {
-        let sticky = { location: '', pu: '' };
-        try { sticky = JSON.parse(localStorage.getItem('vk_dispatch_sticky') || '{}'); } catch (e) { /* ignore */ }
-        const stamp = new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
-        const text = [
-          '*PressPadi — Quick Check-In*',
-          `📍 *Location:* ${sticky.location || '—'}`,
-          `🕒 *Time:* ${stamp}`,
-          'All good, checking in.'
-        ].join('\n');
-        const editor = contacts.find((c) => c.role.indexOf('Editor') === 0) || contacts[0];
-        window.open(vkWaLink(editor ? editor.phone : '', text), '_blank', 'noopener');
-      });
 
       renderPersonal();
       renderEmergency();
@@ -3550,11 +3529,19 @@
 
       // Splits a Big Stat value into the figure and an optional badge (%, K, M, B)
     function parseStatNumber(raw) {
-      const v = String(raw == null ? '' : raw).trim();
+      const v = String(raw == null ? '' : raw).trim().replace(/,/g, '');
       if (!v) return { num: '0', badge: '' };
-      const m = v.match(/^(.*?)\s*([%KkMmBb])$/);
-      if (m && /\d/.test(m[1])) return { num: m[1].trim(), badge: m[2].toUpperCase() };
-      return { num: v, badge: '' };
+      const m = v.match(/^(-?\d*\.?\d+)\s*([%KkMmBb])?$/);
+      if (!m) return { num: v, badge: '' };
+      let n = parseFloat(m[1]);
+      let badge = m[2] ? m[2].toUpperCase() : '';
+      if (!badge) {
+        const abs = Math.abs(n);
+        if (abs >= 1e9) { n = n / 1e9; badge = 'B'; }
+        else if (abs >= 1e6) { n = n / 1e6; badge = 'M'; }
+        else if (abs >= 1e3) { n = n / 1e3; badge = 'K'; }
+      }
+      return { num: String(Math.round(n * 100) / 100), badge };
     }
 
     // Short accent rule under the Big Stat block; (cx, y) is its top-centre.
@@ -3577,16 +3564,29 @@
         c.closePath();
         c.fill();
       } else {
-        c.fillRect(cx - 80, y, 160, 10);
+        const w = 160, h = 10, s = 8;
+        c.beginPath();
+        c.moveTo(cx - w / 2 + s, y);
+        c.lineTo(cx + w / 2, y);
+        c.lineTo(cx + w / 2 - s, y + h);
+        c.lineTo(cx - w / 2, y + h);
+        c.closePath();
+        c.fill();
       }
       c.restore();
     }
 
     function drawBackdropGrid(c, W, H, pal, kind, yTop, yBot) {
         if (!kind || kind === 'none') return;
-        const glyph = GLYPHS[kind === 'map' ? 'map' : (kind === 'ballot' ? 'ballot' : 'person')];
-        if (!glyph) return;
-        const gh = kind === 'map' ? Math.round(W * 0.095) : Math.round(W * 0.072);
+        const glyphKey = kind === 'map' ? 'map' : (kind === 'ballot' ? 'ballot' : 'person');
+        const glyph = GLYPHS[glyphKey];
+        if (!glyph) {
+          // Icons load async; redraw once they are available
+          loadIcons().then(() => { if (GLYPHS[glyphKey]) redraw(); });
+          return;
+        }
+        const ballotBoost = kind === 'ballot' ? 1.15 : 1;
+        const gh = Math.round((kind === 'map' ? W * 0.095 : W * 0.072) * ballotBoost);
         const aspect = glyph.w / glyph.h;
         const gw = gh * aspect;
         const gapX = kind === 'map' ? gw * 0.45 : gw * 0.85;
@@ -3598,7 +3598,7 @@
         c.beginPath();
         c.rect(0, yTop, W, yBot - yTop);
         c.clip();
-        c.fillStyle = pal.dark ? rgba('#FFFFFF', 0.065) : rgba('#0F172A', 0.055);
+        c.fillStyle = pal.dark ? rgba('#FFFFFF', 0.11) : rgba('#0F172A', 0.085);
 
         let rowIdx = 0;
         for (let y = yTop + gh * 0.6; y < yBot + gh; y += stepY) {

@@ -117,8 +117,6 @@ PressPadi is a lean, mobile-first, offline-ready Progressive Web App (PWA) built
   - NUJ National Secretariat (`+234 803 257 7444`)
 - **Field Safety Checklist:**
   - Static 6-point protocol: Live Location, Battery Strategy, Press ID, Back Up Media, Neutral Safe Space, Ballot Secrecy.
-- **Emergency Action:**
-  - Prominent amber button: "Send Quick Check-In to Editor" pre-populating a WhatsApp check-in with the latest PU/location from Field Dispatch and current timestamp.
 
 ### Drawer 7: Verify (Copy-to-Clipboard Prompt Builders)
 - **Data Source:** Read from `VK_DATA.prompts` in [`data.js`](data.js). Three prompts only: `verification-check`, `fact-check-story`, `meta-ai-topic-search`.

@@ -52,7 +52,6 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
   - Editable newsroom contacts stored in `localStorage` with direct `tel:` and WhatsApp links.
   - Pre-loaded Nigerian emergency contacts (112, 767, NUJ Secretariat).
   - 6-point field safety checklist.
-  - 1-tap editor check-in action with location and timestamp payload.
 - [x] **Drawer 7: Verify** ([`index.html:1477`](index.html:1477))
   - Dynamic input form generation from prompt templates in [`data.js`](data.js).
   - Merged prompt copying with toast notification feedback.
@@ -68,7 +67,7 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
   - Shared controls in one order for every mode: Status Flag (None / Update / Breaking / Custom), Auto timestamp, Footer Text, Aspect Ratio, Theme, Palette (Urgent, Night, Mono, Cool, Eco, Ruby; Solid/Gradient; tap the active palette again to swap its colours, shown with `icons/icon-cycle.svg`). No PRESSPADI watermark.
   - Race: 1-4 contenders, 22 registered parties, blocks/solid bar, target line, portraits. Stat: big number with 4 number styles and Map/People/Ballot backdrops. Waffle: 10x10 share grid.
   - Backdrop and avatar glyphs load from `icons/icon-ng-map.svg`, `icon-ballot.svg`, `icon-person.svg` before drawing; no inline Path2D glyphs.
-  - Parties and palettes live in `VK_DATA.graphicStudio` ([`data.js`](data.js)); icons cached in [`sw.js`](sw.js) (`presspadi-v55`).
+  - Parties and palettes live in `VK_DATA.graphicStudio` ([`data.js`](data.js)); icons cached in [`sw.js`](sw.js) (`presspadi-v56`).
   - Gallery: JSON recipes in `localStorage` (`vk_graphic_studio_gallery`, max 12), thumbnails re-rendered, restore, delete, Download All. Old `vk_quote_saved_cards` data is deleted, not migrated.
   - Copy Image (ClipboardItem with download fallback), Share (Web Share files with download fallback), Download PNG. All drawing gated behind `document.fonts` load + icon load.
 
