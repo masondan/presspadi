@@ -1,6 +1,6 @@
 # PressPadi — Implementation Milestones
 
-Status last verified against the codebase on: 2026-12-24.
+Status last verified against the codebase on: 2026-12-26.
 
 ---
 
@@ -13,7 +13,8 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
 | **Milestone 1: Foundation & Core Shell** | Completed | App shell, PWA manifest, service worker caching, local fonts, civic theme |
 | **Milestone 2: Field Tools (Drawers 1, 2, 5, 6, 7, 8)** | Completed | Pocket Law, EC8A Check, Field Dispatch, Contacts, Verify, Links |
 | **Milestone 3: Canvas Graphic Engines (Drawer 3)** | Completed | Unified Graphic Studio (Quote, Race, Stat, Waffle) Canvas generator with export pipeline |
-| **Milestone 4: Offline Verification, Accessibility & Deployment** | In Progress | Full offline audit, Tailwind CDN independence, mobile device testing, deploy |
+| **Milestone 4: Offline Verification, Accessibility & Deployment** | In Progress | Full offline audit, Tailwind offline fallback (done), mobile device testing, deploy |
+| **Milestone 5: PWA Brand Assets** | Completed | Icons, favicons, OG card, iOS splash, manifest and meta wiring |
 
 ---
 
@@ -75,12 +76,21 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
 
 ## What Is Next (Milestone 4: Offline Verification, Hardening & Deployment)
 
-1. **Tailwind Offline Fallback Hardening:**
-   - The app currently references `<script src="https://cdn.tailwindcss.com"></script>`. On devices with zero initial cache, the Tailwind CDN JIT compiler will not load. Ensure all critical layout and drawer utility classes are fully mirrored in the local `<style>` block in [`index.html`](index.html) so the app renders cleanly even if the CDN script fails completely. The Graphic Studio merge deliberately kept the CDN and its existing Tailwind classes; its removal is this task, and the Graphic Studio drawer must be included in the audit.
+1. **Tailwind Offline Fallback Hardening (DONE, v93):**
+   - Tailwind CDN kept as primary source (per [`AGENTS.md`](AGENTS.md)). A local utility mirror now sits in the `<style>` block of [`index.html`](index.html) so layout renders offline when the CDN is unavailable.
+   - Rule for future work: any new Tailwind utility class must also be added to the local fallback block.
+   - Still to verify on device: drawers and Graphic Studio layout with the CDN blocked.
 2. **Offline PWA Installation & Service Worker Lifecycle QA:**
    - Validate service worker installation and precaching behavior across diverse browsers (Chrome Android, Safari iOS, desktop).
    - Test offline startup in airplane mode after initial install.
 3. **Cross-Platform Canvas Clipboard Verification:**
    - Test `navigator.clipboard.write([new ClipboardItem({'image/png': blob})])` across iOS Safari and Android Chrome to confirm fallback behavior triggers appropriately when image clipboard access is restricted.
-4. **Cloudflare Pages Deployment Configuration:**
-   - Confirm root deployment readiness (no build command, output directory `./`).
+4. **Cloudflare Pages Deployment Configuration (IN PROGRESS):**
+   - Root deployment, no build command, output directory `./`.
+   - Connect GitHub repo to Cloudflare Pages; then update the `presspadi.pages.dev` share URLs in [`index.html`](index.html) to the real domain.
+   - Cache versioning: git pre-commit hook in [`.githooks/pre-commit`](.githooks/pre-commit) auto-bumps `CACHE_VERSION` in [`sw.js`](sw.js) when cached files are committed. Enable per clone with `git config core.hooksPath .githooks`.
+
+### Milestone 5: PWA Brand Assets (COMPLETED)
+- [x] Manifest icons (192, 512, maskable 512), favicons (16, 32, ICO), Apple touch icon (180), Open Graph / Twitter card (1200x630) and optional iOS splash screens all live in [`logos/`](logos/).
+- [x] [`manifest.json`](manifest.json), [`index.html`](index.html) meta/link tags and [`sw.js`](sw.js) precache list point to `logos/`.
+- [x] Description aligned to: "A helping hand for journalists covering the 2027 Nigeria election".
