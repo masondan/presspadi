@@ -821,6 +821,31 @@
     font-weight: 600;
     color: var(--vk-emerald);
   }
+  /* Pocket Law: PDF link sits right-aligned under the search input */
+  #law-pdf-link { display: flex; justify-content: flex-end; width: 100%; }
+
+  /* Pocket Law: "Read before continuing" emerald dropdown */
+  .vk-read-first { margin: 16px 0; border-radius: 16px; overflow: hidden; background: var(--vk-emerald); }
+  .vk-read-first > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 52px;
+    padding: 0 16px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .vk-read-first > summary::-webkit-details-marker { display: none; }
+  .vk-read-first > summary:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+  .vk-read-first .vk-rf-chev { width: 18px; height: 18px; flex: none; transition: transform 150ms ease; }
+  .vk-read-first[open] .vk-rf-chev { transform: rotate(180deg); }
+  .vk-read-first .vk-rf-panel { margin: 0 8px 8px; }
+  .vk-read-first .vk-rf-panel p { font-size: 13px; line-height: 1.6; color: #334155; margin: 0; }
+  .vk-read-first .vk-rf-panel a { font-weight: 700; color: var(--vk-emerald); text-decoration: underline; text-underline-offset: 4px; }
   .vk-pdf-link:hover { text-decoration: underline; }
   .vk-pdf-link:focus-visible { outline: 2px solid var(--vk-emerald); outline-offset: 2px; border-radius: 6px; }
   .vk-pdf-link svg { width: 15px; height: 15px; flex: none; }
@@ -1311,12 +1336,18 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
         </a>
       </div>
-      <h3 class="text-[15px] font-semibold text-slate-800 mt-3 mb-3">Quick Reference</h3>
       <div id="media-guidelines" class="vk-mg-panel" aria-label="INEC Media Accreditation Guidelines"></div>
+      <h3 class="text-[15px] font-semibold text-slate-800 mt-3 mb-3">Quick Reference</h3>
+      <details class="vk-read-first">
+        <summary>
+          <span>Read before continuing</span>
+          <svg class="vk-rf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="vk-rf-panel vk-about-panel">
+          <p>This Q&amp;A provides summaries from the pdf <a href="https://presspadi.pages.dev/docs/ElectoralAct2026.pdf" target="_blank" rel="noopener noreferrer">Electoral Act 2026</a>. It is not legal advice. Read the full section and check official sources for updates. Provided as is, without liability.</p>
+        </div>
+      </details>
       <div id="law-accordions" class="space-y-3 pb-2"></div>
-    </div>
-    <div class="vk-safe-bottom px-4 py-2 bg-[#0B3D2E]">
-      <p class="text-[11px] leading-snug text-white text-center">For reference only. Check official sources.</p>
     </div>
   </div>
 
@@ -1938,6 +1969,27 @@
   <script src="./electoral-act.js"></script>
   <script src="./act-search.js"></script>
   <script>
+    // -----------------------------------------------------------------
+    // READ-FIRST DROPDOWN — mutually exclusive with the Q&A accordions
+    (function () {
+      const rf = document.querySelector('.vk-read-first');
+      const accordions = document.getElementById('law-accordions');
+      if (!rf || !accordions) return;
+
+      // Opening "Read before continuing" closes any open Q&A
+      rf.addEventListener('toggle', () => {
+        if (!rf.open) return;
+        accordions.querySelectorAll('.law-toggle[aria-expanded="true"]').forEach((btn) => btn.click());
+      });
+
+      // Opening a Q&A closes "Read before continuing"
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest ? e.target.closest('#law-accordions .law-toggle') : null;
+        if (!btn || btn.getAttribute('aria-expanded') !== 'true') return;
+        rf.open = false;
+      });
+    })();
+
     // -----------------------------------------------------------------
     // DRAWER MANAGEMENT
     // -----------------------------------------------------------------

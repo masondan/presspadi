@@ -13,6 +13,17 @@ const VK_DATA = {
     sourceUrl: "https://imap.inecnigeria.org/guide",
     sections: [
       {
+        id: "collation-access",
+        title: "Access to Collation Centres",
+        ref: "Section 7",
+        sourceUrl: "https://imap.inecnigeria.org/guide",
+        items: [
+          { code: "7(a)", text: "While all accredited journalists may access polling units, collation centre access is restricted for space and safety reasons to one accredited representative from selected radio stations and newspaper organisations." },
+          { code: "7(b)", text: "Two accredited representatives from selected TV stations (reporter and cameraman)." }
+        ],
+        note: "National Collation Centre (Abuja) access is by special arrangement (INEC contacts selected organisations directly)."
+      },
+      {
         id: "responsibilities",
         title: "Responsibilities of Accredited Journalists",
         ref: "Section 8",
@@ -47,108 +58,188 @@ const VK_DATA = {
   },
 
   // ---------------------------------------------------------------------
-  // POCKET LAW — Electoral Act 2026 quick reference
+  // POCKET LAW - Electoral Act 2026 quick reference
   // ---------------------------------------------------------------------
   law: {
-    disclaimer: "For reference only. Check official sources.",
+    disclaimer: "For reference only. All penalties apply on conviction - always check the linked section of the Act.",
     pdfUrl: "./docs/ElectoralAct2026.pdf",
     sections: [
       {
-        group: "Accreditation & Polling Unit",
+        group: "1. At the Polling Unit",
         qa: [
           {
             question: "Can a voter be accredited without PVC and BVAS verification?",
-            answer: "No. Voters must present a Permanent Voters Card (PVC) at the polling unit where they are registered, and the Presiding Officer must accredit them using BVAS (or another INEC-prescribed device).",
+            answer: "No. Voters must present a Permanent Voters Card (PVC) at the polling unit where they are registered and be accredited using BVAS (or another INEC-prescribed device).",
             section: "47"
           },
           {
-            question: "What happens if BVAS fails completely at a polling unit?",
-            answer: "Under the Act, if BVAS fails and a fresh device is not deployed, the election in that polling unit must be cancelled and rescheduled within 24 hours if INEC is satisfied the result will substantially affect the final outcome in the constituency.",
+            question: "What happens if BVAS fails to function at a polling unit?",
+            answer: "If BVAS (or another prescribed device) fails to function and no fresh device is deployed, the poll must be cancelled and another scheduled within 24 hours - if INEC is satisfied it will substantially affect the constituency result.",
             section: "47"
           },
           {
             question: "What happens if votes cast exceed accredited voters (over-voting)?",
-            answer: "Where the number of votes cast in a polling unit exceeds the number of accredited voters, the Presiding Officer must cancel the result for that unit. No return can be made until a fresh poll holds—unless INEC is satisfied the cancelled unit will not substantially affect the final result.",
+            answer: "The Presiding Officer must cancel the unit’s result. No return can be made until a fresh poll is held, unless INEC is satisfied the cancelled unit will not substantially affect the final result.",
             section: "51"
           },
           {
-            question: "What happens if a voter accidentally spoils their ballot paper?",
-            answer: "The voter may return the spoilt ballot to the Presiding Officer. If satisfied it was spoilt by accident, the Presiding Officer issues a replacement and immediately marks the spoilt ballot 'cancelled'.",
-            section: "53"
-          },
-          {
             question: "Can a party agent assist a visually impaired or incapacitated voter?",
-            answer: "No. A voter with a disability may be accompanied into the voting compartment by a person of their own choice after informing the Presiding Officer—but political party agents, candidates, and party officials are expressly barred from assisting.",
+            answer: "No. A voter with a visual impairment or other physical disability may choose someone to assist them after informing the Presiding Officer, but party agents, candidates and party officials are barred from the voting compartment.",
             section: "54"
           },
           {
+            question: "Can someone suspected of impersonation or being underage still vote?",
+            answer: "Yes, unless they admit impersonation. If a polling agent, official or security agent informs the Presiding Officer before the voter leaves that they reasonably suspect the voter is under 18 or impersonating - and gives an undertaking on a prescribed form to substantiate the charge in court - the Presiding Officer may order police arrest. The voter is still allowed to vote (marked “protested against for impersonation”) unless they admit they are not who they claimed to be, in which case they are barred from voting and handed to police or security.",
+            section: "57"
+          },
+          {
             question: "Who is allowed inside a polling unit, and can journalists be removed?",
-            answer: "The Presiding Officer regulates admission and excludes unauthorised persons, while allowing candidates, polling agents, poll clerks, and accredited observers. The Presiding Officer may remove anyone who behaves disorderly or disobeys a lawful order.",
+            answer: "The Presiding Officer controls who enters, allowing candidates, polling agents, poll clerks, accredited observers and others lawfully entitled. The Act does not name journalists (see INEC’s media guidelines). Anyone who is disorderly or disobeys a lawful order may be removed and barred that day without permission, though entitled voters cannot be stopped from voting.",
             section: "58"
           },
           {
             question: "What happens when the poll officially closes?",
-            answer: "Once the Presiding Officer declares the poll closed, no new person may enter the polling unit. Everyone already inside the polling unit at closing time must be allowed to vote.",
+            answer: "At the prescribed closing time, the Presiding Officer declares the poll closed. No one else may enter; only those already inside the polling unit may vote.",
             section: "59"
+          },
+          {
+            question: "Can voting be postponed or suspended?",
+            answer: "Yes. INEC may postpone before voting for a cogent and verifiable reason (likely serious breach of the peace, disaster or emergency), and must suspend voting if substantially disrupted or threats to officials or materials make continuing impossible. No return is made until affected areas vote, unless INEC is satisfied their votes will not affect the result.",
+            section: "24"
+          },
+          {
+            question: "What can the Armed Forces be deployed to do at elections?",
+            answer: "INEC may only request deployment of the Nigerian Armed Forces to secure the distribution and delivery of election materials and protect election officials.",
+            section: "27"
+          },
+          {
+            question: "What is the penalty for vote buying or selling?",
+            answer: "At least ₦5m, at least 2 years in prison, or both - plus a ban of at least 10 years from standing for election. Section 22 also covers unlawful possession or sale of voters’ cards. (Sections 125 and 131 cover bribery and undue influence with different penalties.)",
+            section: "22"
           }
         ]
       },
       {
-        group: "Counting, IReV & Collation",
+        group: "2. Counting, IReV & Collation",
         qa: [
           {
             question: "Must polling unit results be transmitted electronically to IReV?",
-            answer: "Yes. After counting and announcing the result, the Presiding Officer must sign and stamp Form EC8A (countersigned by candidates/agents where available) and electronically transmit it to the IReV portal. If transmission fails due to communication failure, the signed and stamped Form EC8A remains the primary source of collation and declaration.",
+            answer: "Yes. After signing and stamping Form EC8A (and/or having candidates or agents countersign where available), the Presiding Officer must electronically transmit it to IReV. If “communication failure” makes transmission impossible, the signed Form EC8A remains the primary source for collation and declaration.",
             section: "60"
           },
           {
             question: "Can a candidate or polling agent demand a recount?",
-            answer: "Yes, if present when counting finishes at the polling unit. However, the Presiding Officer is required to recount the votes only once.",
+            answer: "Yes, if present when counting finishes at the polling unit - but the votes may be recounted only once.",
             section: "61"
           },
           {
             question: "How must disputed results be resolved at collation?",
-            answer: "The collation or returning officer must verify the disputed figures using: (a) the original disputed result sheet, (b) accreditation data directly from the card reader/BVAS device, (c) transmitted accreditation data, and (d) transmitted polling unit votes/results.",
+            answer: "The collation or returning officer must check: (a) the original disputed collated result for each polling unit, (b) accreditation data directly from the “Smart Card Reader or other technological device” (such as BVAS), and (c)-(d) accreditation data and votes/results transmitted directly from each polling unit - re-collating if the disputed result is wrong.",
             section: "62"
           },
           {
             question: "What is the penalty for intentionally announcing a false result at collation?",
-            answer: "A returning officer or collation officer who intentionally collates or announces a false result commits an offence punishable by imprisonment for not less than 10 years, with no option of fine.",
+            answer: "At least 10 years in prison, with no option of fine (applies to returning and collation officers who intentionally collate or announce a false result).",
             section: "62"
           },
           {
             question: "What must happen to rejected ballot papers?",
-            answer: "The Presiding Officer must endorse 'rejected' on the ballot, adding 'but objected to' if a candidate or agent objects. They must also prepare a statement of rejected ballots (count, reasons, serial numbers) and allow agents/candidates to copy it on request.",
+            answer: "They are marked “rejected” (plus “but objected to” if a candidate or agent objects at the time) and excluded unless the returning officer overrules. The Presiding Officer must record the count, reasons and serial numbers in a statement, which candidates or agents may copy on request.",
             section: "64"
           },
           {
             question: "Must result forms be signed, stamped, and shared with agents and police?",
-            answer: "Yes. Every result form completed at ward, LGA, state, and national levels must be stamped, signed, and countersigned, with copies given to police officers and polling agents where available. Willful failure without lawful reason carries a minimum 3-year prison term with no option of fine.",
+            answer: "Yes - at ward, LGA, state and national levels, with copies to police and polling agents where available. Failing to stamp and sign an announced result sheet without lawful reason carries at least 3 years in prison, with no fine option.",
             section: "71"
+          },
+          {
+            question: "What if sensitive materials were not recorded before voting?",
+            answer: "The poll at that unit is invalid if quantities, serial numbers and other details of result sheets, ballot papers and other sensitive materials were not first recorded on INEC’s prescribed forms. Intentional breach by a Presiding Officer is an offence.",
+            section: "73"
           }
         ]
       },
       {
-        group: "Post-Declaration & Media Rules",
+        group: "3. After Declaration",
         qa: [
           {
+            question: "What does a candidate need to be elected President?",
+            answer: "Section 66 points to the Constitution (s. 134; s. 133 if uncontested): the most votes nationally (a majority with two candidates) AND at least 25% in at least two-thirds of the 36 states and FCT - 25 of the 37 units. The Supreme Court ruled in 2023 that 25% in the FCT itself is not a separate requirement. If no one meets both tests, there is a run-off.",
+            section: "66"
+          },
+          {
+            question: "What does a candidate need to be elected Governor?",
+            answer: "Section 66 points to the Constitution (s. 179): with two or more candidates, the highest number of votes cast AND at least 25% of all votes cast in each of at least two-thirds of all local government areas in the state. If no one meets both tests, there is a run-off. (A sole candidate needs a majority of YES over NO votes, plus that 25% spread.)",
+            section: "66"
+          },
+          {
+            question: "What happens if the top candidates tie?",
+            answer: "No candidate is returned. INEC must hold a fresh election between the tied candidates on a date it appoints.",
+            section: "67"
+          },
+          {
+            question: "Who can declare a winner?",
+            answer: "Only the returning officer (for President, the INEC Chairman at the National Collation Centre). Lower-level officers only announce vote counts - they cannot declare a winner.",
+            section: "25"
+          },
+          {
             question: "When can INEC review an already declared result?",
-            answer: "Within 7 days, INEC may review a declaration or return upon receiving a report from its officials where it is satisfied the declaration was made (a) under duress, or (b) knowingly and willfully contrary to the verification procedures in Section 62(4)–(8).",
+            answer: "Within 7 days, on a report from its officials, if satisfied a declaration and return may have been made (a) under duress, or (b) knowingly and wilfully contrary to the collation procedures in s. 62(4)-(8). Note: part (b) has been challenged in the Federal High Court - check the latest ruling.",
             section: "65"
           },
           {
-            question: "Is campaigning or political broadcasting allowed on election day?",
-            answer: "No. Broadcasting, publishing, or circulating material promoting or opposing a party or candidate within 24 hours before or on polling day is an offence carrying fines of ₦3m–₦5m for corporate bodies or individuals (and up to 6 months imprisonment for individuals, or both).",
+            question: "Can I get certified copies of results?",
+            answer: "Yes. Any person or political party may pay INEC for a certified true copy - printed or electronic - of any result in its National Electronic Register of Election Results, down to polling unit level.",
+            section: "62"
+          },
+          {
+            question: "Can I get certified copies of a candidate’s nomination forms and affidavits?",
+            answer: "Yes. Any person may apply to INEC for a copy of a candidate’s nomination form, affidavit or other submitted documents. On payment of the prescribed fee, INEC must issue a certified true copy within 14 days.",
+            section: "29"
+          },
+          {
+            question: "What can candidates spend?",
+            answer: "Per candidate: President ₦10bn; Governor ₦3bn; Senate ₦500m; House of Reps ₦250m; State Assembly ₦100m. Donations to a candidate are capped at ₦500m per donor. Party limits are set separately by INEC (s. 93).",
+            section: "92"
+          }
+        ]
+      },
+      {
+        group: "4. Reporting & Legal Risk",
+        qa: [
+          {
+            question: "Is campaigning or political advertising allowed just before and on election day?",
+            answer: "No. Under s. 98, public campaigning ends 24 hours before polling day (check INEC’s timetable for exact times). Broadcasting, publishing, advertising or circulating material promoting or opposing a party or candidate during those 24 hours, or on polling day, is an offence.",
             section: "100"
           },
           {
-            question: "What is the penalty for publishing a false result or delivering a fake certificate of return to news media?",
-            answer: "Publishing an election result knowing it is false or at variance with the signed certificate of return carries 4 years imprisonment. Delivering a false certificate of return to any news media carries 3 years imprisonment.",
+            question: "Is campaigning based on religion, tribe or region illegal?",
+            answer: "Yes. Campaigning or broadcasting based on religious, tribal or sectional reasons to promote or oppose a party or candidate is an offence - for individuals, associations and political parties. (Section 96 also bars political campaigns and rallies at places of worship, police stations and public offices.)",
+            section: "101"
+          },
+          {
+            question: "Must public media give parties equal airtime and coverage?",
+            answer: "Yes. State apparatus, including media, may not be used to advantage or disadvantage any party or candidate. Public electronic media must allot equal prime-time airtime at similar hours each day (subject to appropriate fees), and public print media equal coverage and visibility. Breaching the airtime rules is an offence.",
+            section: "99"
+          },
+          {
+            question: "What are the risks in publishing results or certificates?",
+            answer: "Announcing or publishing a result you know is false, or that differs from the signed certificate of return, carries 4 years in prison. Anyone who knowingly delivers a false certificate of return to news media faces 3 years.",
             section: "124"
           },
           {
-            question: "What acts are banned within 300 metres of a polling unit on election day?",
-            answer: "Canvassing for votes, shouting slogans, wearing/displaying party symbols or photos, loitering after voting, possessing offensive weapons, blaring sirens, or snatching/destroying election materials (snatching carries 2 years imprisonment).",
+            question: "Can false claims about a candidate be an offence?",
+            answer: "Yes, before or during an election: publishing a false withdrawal (knowing or reckless), or a false claim about a candidate’s personal character or conduct - aimed at prejudicing their chance or promoting another - without reasonable grounds to believe it true is an offence.",
+            section: "127"
+          },
+          {
+            question: "Can I ask voters who they voted for?",
+            answer: "Not in a polling unit (defined in s. 155 as the place, enclosure, booth, shade or house where voting takes place). You may not interfere, try to learn there how someone will vote or voted, or later share information obtained there. Penalty: up to ₦100,000 or 3 months, or both.",
+            section: "126"
+          },
+          {
+            question: "What acts are banned at and near polling units on election day?",
+            answer: "In a unit or within 300m: canvassing, discouraging voters, slogans, weapons, intimidating dress, party notices/symbols/photos/cards, party-branded vehicles, sirens, loitering without lawful excuse after voting (or being refused), and snatching or destroying materials. Near a unit or collation centre: public meetings during voting hours, unauthorised megaphones/PA gear, and party badges, banners, posters or flags.",
             section: "130"
           }
         ]
