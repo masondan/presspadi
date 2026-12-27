@@ -2698,13 +2698,12 @@
       function buildEC8AText() {
         const { pu, mg } = recalc();
         if (!pu.hasData && !mg.hasData) return null;
-        const lines = ['*EC8A Flag Summary — PressPadi*'];
         const loc = locEl.value.trim();
-        if (loc) lines.push(`*Location:* ${loc}`);
+        const blocks = [];
 
         if (pu.hasData) {
-          lines.push('');
-          lines.push('*Presiding Officer Check (EC8A)*');
+          const lines = ['*Polling Unit Check*'];
+          if (loc) lines.push(`Location: ${loc}`);
           lines.push(`*Status:* ${pu.state.title || 'No result yet'}`);
           lines.push(`_${pu.state.detail}_`);
           lines.push(`Turnout: ${pu.turnout === null ? '—' : pu.turnout.toFixed(1) + '%'}`);
@@ -2712,20 +2711,22 @@
           lines.push(`Rejected/Invalid: ${fmt(pu.rejected)}`);
           lines.push(`Accredited (BVAS): ${fmt(pu.accredited)}`);
           lines.push(`Registered Voters: ${fmt(pu.registered)}`);
+          blocks.push(lines.join('\n'));
         }
 
         if (mg.hasData) {
-          lines.push('');
-          lines.push('*Inconclusive / Rerun Check*');
+          const lines = ['*Inconclusive/Rerun Check*'];
+          if (loc) lines.push(`Location: ${loc}`);
           lines.push(`*Status:* ${mg.state.title || 'Incomplete'}`);
           lines.push(`_${mg.state.detail}_`);
           lines.push(`Leading: ${mg.leader.name} — ${fmt(mg.leader.votes)}`);
           lines.push(`Runner-up: ${mg.runner.name} — ${fmt(mg.runner.votes)}`);
           lines.push(`Margin of Lead: ${fmt(mg.margin)}`);
           lines.push(`Cancelled Votes: ${fmt(mg.cancelled)}`);
+          blocks.push(lines.join('\n'));
         }
 
-        return lines.join('\n');
+        return blocks.join('\n\n');
       }
 
       copyBtn.addEventListener('click', async () => {
@@ -2852,7 +2853,6 @@
         const loc = locEl.value.trim();
         const notes = notesEl.value.trim();
         return [
-          '*PressPadi — Notepad*',
           loc ? `📍 *Location:* ${loc}` : '',
           `🕒 *Time:* ${stamp}`,
           notes ? `\n${notes}` : ''
@@ -2873,7 +2873,6 @@
         const stamp = now.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
         const loc = locEl.value.trim();
         const header = [
-          'PressPadi — Notepad',
           loc ? `Location: ${loc}` : '',
           `Time: ${stamp}`,
           '----------------------------------------'
