@@ -1,7 +1,7 @@
 // PressPadi — Service Worker
 // Cache-first strategy for full offline operation (zero signal required).
 
-const CACHE_VERSION = 'presspadi-v143';
+const CACHE_VERSION = 'presspadi-v144';
 const CACHE_NAME = CACHE_VERSION;
 
 const APP_SHELL = [
@@ -82,6 +82,7 @@ const LOGO_FILES = [
   './logos/favicon-16.png',
   './logos/favicon.ico',
   './logos/og-image.png',
+  './logos/og-share-1200x630.png',
   './logos/apple-splash-1170x2532.png',
   './logos/apple-splash-1284x2778.png',
   './logos/apple-splash-1179x2556.png',
