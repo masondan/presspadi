@@ -1,7 +1,7 @@
 // PressPadi — Service Worker
 // Cache-first strategy for full offline operation (zero signal required).
 
-const CACHE_VERSION = 'presspadi-v103';
+const CACHE_VERSION = 'presspadi-v105';
 const CACHE_NAME = CACHE_VERSION;
 
 const APP_SHELL = [
@@ -9,6 +9,7 @@ const APP_SHELL = [
   './index.html',
   './data.js',
   './electoral-act.js',
+  './act-search.js',
   './docs/ElectoralAct2026.pdf',
   './manifest.json',
 ];

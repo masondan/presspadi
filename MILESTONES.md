@@ -33,7 +33,7 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
 
 ### Milestone 2: Field Tools (COMPLETED)
 - [x] **Drawer 1: Pocket Law** ([`index.html`](index.html))
-  - Single search bar over the full Electoral Act 2026 (all 156 sections, on-device from [`electoral-act.js`](electoral-act.js)); results drop down beneath the bar, number lookups (`60(3)`) supported.
+  - Single search bar over the full Electoral Act 2026 (156 sections + schedules/forms/preliminary = 227 entries, on-device from [`electoral-act.js`](electoral-act.js)); matching in [`act-search.js`](act-search.js) (tests: `node act-search.test.js`) handles line breaks, everyday-word "Related" results, and lookups like `60(3)`, `para 12`, `TF 003`, `EC.1`.
   - "View Electoral Act PDF" link ([`docs/ElectoralAct2026.pdf`](docs/ElectoralAct2026.pdf)), precached for offline.
   - Quick Reference scenario accordions (one open at a time) with `s. 47 ›` pill chips that open an in-app section viewer sheet.
   - Act text regenerated via [`docs/build_act_js.py`](docs/build_act_js.py); pinned statutory verification disclaimer.

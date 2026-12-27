@@ -779,6 +779,9 @@
   .vk-law-result-title { display: block; font-size: 13px; font-weight: 600; color: #1E293B; line-height: 1.3; }
   .vk-law-result-snip { display: block; font-size: 12px; color: #64748B; line-height: 1.4; margin-top: 2px; }
   .vk-law-result svg { width: 16px; height: 16px; flex: none; align-self: center; color: #94A3B8; }
+  .vk-law-result-label { display: block; font-size: 11px; font-weight: 600; color: var(--vk-emerald); margin-bottom: 1px; }
+  .vk-law-result-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: #92400E; background: #FEF3C7; border-radius: 6px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
+  .vk-law-result-note { display: block; font-size: 12px; font-style: italic; color: #92400E; line-height: 1.4; margin-top: 2px; }
   .vk-law-result mark,
   .vk-sheet-text mark { background: #FEF08A; color: inherit; border-radius: 2px; padding: 0 1px; }
 
@@ -1906,6 +1909,7 @@
        =================================================================== -->
   <script src="./data.js"></script>
   <script src="./electoral-act.js"></script>
+  <script src="./act-search.js"></script>
   <script>
     // -----------------------------------------------------------------
     // DRAWER MANAGEMENT
@@ -2022,7 +2026,7 @@
       const META = window.VK_ACT_META || {};
       const ACT = Array.isArray(window.VK_ACT_SECTIONS) ? window.VK_ACT_SECTIONS : [];
       const PDF_URL = META.pdfPath || VK_DATA.law.pdfUrl || './docs/ElectoralAct2026.pdf';
-      const secMap = new Map(ACT.map((s) => [String(s.section), s]));
+      const secMap = new Map(ACT.map((s) => [String(s.section), s])); // keyed by entry id ("47", "S1-12", "S2"...)
       const MAX_RESULTS = 30;
 
       const CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>';
@@ -2034,12 +2038,31 @@
 
       function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
+      // Highlight pattern: words of each token are joined by "any gap" (spaces, line breaks, hyphens),
+      // so a phrase still highlights across a hard line break in the Act text.
+      function tokRe(tokens) {
+        const parts = (tokens || [])
+          .map((t) => String(t).split(/[^A-Za-z0-9]+/).filter(Boolean).map(escRe).join('[^A-Za-z0-9]+'))
+          .filter((p) => p.length >= 2)
+          .sort((a, b) => b.length - a.length);
+        return parts.length ? new RegExp('(' + parts.join('|') + ')', 'gi') : null;
+      }
+
+      const HL_SKIP = new Set(['the', 'and', 'for', 'are', 'can', 'how', 'who', 'what', 'when', 'with']);
+      function queryTokens(q) {
+        const n = VKActSearch.normalise(q);
+        if (n.length < 2) return [];
+        const words = n.split(' ')
+          .filter((w) => w.length >= 3 && !HL_SKIP.has(w))
+          .map((w) => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w));
+        return [n].concat(words);
+      }
+
       // Escape + highlight search tokens (escaping is applied to raw slices, so entities are never corrupted)
       function hl(str, tokens) {
-        const toks = (tokens || []).filter((t) => t.length >= 2);
         const s = String(str);
-        if (!toks.length) return vkEscapeHtml(s);
-        const re = new RegExp('(' + toks.map(escRe).join('|') + ')', 'gi');
+        const re = tokRe(tokens);
+        if (!re) return vkEscapeHtml(s);
         let out = '';
         let last = 0;
         s.replace(re, (m, p1, offset) => {
@@ -2091,13 +2114,22 @@
         });
       }
 
+      // ref is either an entry id ("47", "S1-12", "S2") or a section reference ("60(3)", "s. 47")
       function openViewer(ref, tokens) {
         if (!viewer) return;
-        const r = parseRef(ref);
-        if (!r) return;
-        const sec = secMap.get(r.base);
+        const raw = String(ref == null ? '' : ref).trim();
+        let id = raw;
+        let subRef = '';
+        if (!secMap.has(id)) {
+          const pr = parseRef(raw);
+          if (!pr) return;
+          id = pr.base;
+          subRef = pr.sub;
+        }
+        const r = { base: id, sub: subRef };
+        const sec = secMap.get(id);
         lastFocus = document.activeElement;
-        vTitle.textContent = `Section ${r.base}`;
+        vTitle.textContent = sec ? (sec.label || ('Section ' + id)) : `Section ${id}`;
 
         if (!sec) {
           vPart.textContent = '';
@@ -2154,43 +2186,35 @@
       }, true);
 
       // ---------------------------------------------------------------
-      // SEARCH (whole Act, on-device)
+      // SEARCH (whole Act, on-device) — matching lives in act-search.js (VKActSearch)
       // ---------------------------------------------------------------
-      let index = null;
-      function buildIndex() {
-        index = ACT.map((s) => {
-          const flat = String(s.text || '').replace(/\s+/g, ' ').trim();
-          return {
-            num: String(s.section),
-            n: parseInt(s.section, 10) || 0,
-            title: s.title || '',
-            titleL: String(s.title || '').toLowerCase(),
-            flat,
-            textL: flat.toLowerCase()
-          };
-        });
-      }
-
       function snippetFor(entry, tokens) {
-        let pos = -1;
-        tokens.forEach((t) => {
-          const i = entry.textL.indexOf(t);
-          if (i > -1 && (pos === -1 || i < pos)) pos = i;
-        });
-        if (pos < 0) {
-          return entry.flat.slice(0, 110) + (entry.flat.length > 110 ? '…' : '');
-        }
-        const start = Math.max(0, pos - 45);
-        const end = Math.min(entry.flat.length, pos + 90);
-        return (start > 0 ? '…' : '') + entry.flat.slice(start, end) + (end < entry.flat.length ? '…' : '');
+        const flat = String(entry.text || '').replace(/\s+/g, ' ').trim();
+        const re = tokRe(tokens);
+        const m = re ? re.exec(flat) : null;
+        if (!m) return flat.slice(0, 110) + (flat.length > 110 ? '…' : '');
+        const start = Math.max(0, m.index - 45);
+        const end = Math.min(flat.length, m.index + 90);
+        return (start > 0 ? '…' : '') + flat.slice(start, end) + (end < flat.length ? '…' : '');
       }
 
-      function rowHtml(entry, tokens, ref) {
+      function badgeFor(entry) {
+        if (entry.type === 'section') return 's. ' + entry.section;
+        return entry.type === 'schedule' ? 'Sch.' : 'Intro';
+      }
+
+      // r = { entry, match, note }; ref = what the viewer opens; q = the user's query (for highlighting)
+      function rowHtml(r, tokens, ref, q) {
+        const entry = r.entry;
+        const showLabel = entry.type !== 'section';
+        const related = r.match === 'related';
         return `
-          <button type="button" class="vk-law-result" data-ref="${vkEscapeHtml(ref)}" data-tokens="${vkEscapeHtml(tokens.join(' '))}">
-            <span class="vk-law-result-num">s. ${vkEscapeHtml(entry.num)}</span>
+          <button type="button" class="vk-law-result" data-ref="${vkEscapeHtml(ref)}" data-q="${vkEscapeHtml(q || '')}">
+            <span class="vk-law-result-num">${vkEscapeHtml(badgeFor(entry))}</span>
             <span class="vk-law-result-main">
-              <span class="vk-law-result-title">${hl(entry.title, tokens)}</span>
+              ${showLabel ? `<span class="vk-law-result-label">${vkEscapeHtml(entry.label || '')}</span>` : ''}
+              <span class="vk-law-result-title">${related ? '<span class="vk-law-result-tag">Related</span>' : ''}${hl(entry.title, tokens)}</span>
+              ${related && r.note ? `<span class="vk-law-result-note">${vkEscapeHtml(r.note)}</span>` : ''}
               <span class="vk-law-result-snip">${hl(snippetFor(entry, tokens), tokens)}</span>
             </span>
             ${CHEVRON}
@@ -2208,58 +2232,43 @@
       function search(raw) {
         const q = String(raw || '').trim();
         if (!q) { hideResults(); return; }
-        if (!ACT.length) {
+        if (!ACT.length || typeof window.VKActSearch !== 'function') {
           showResults('<div class="vk-law-results-note">The Act text could not be loaded. Use the PDF link instead.</div>');
           return;
         }
-        if (!index) buildIndex();
 
-        // Section-number lookup: "47", "s. 60(3)", "section 124"
-        const numMatch = q.match(/^(?:s(?:ec(?:tion)?)?\.?\s*)?(\d{1,3})\s*(\(.*)?$/i);
-        if (numMatch) {
-          const ref = parseRef(q);
-          const entry = ref && index.find((e) => e.num === ref.base);
-          if (entry) {
-            showResults(
-              '<div class="vk-law-results-meta">Section ' + vkEscapeHtml(entry.num) + '</div>' +
-              rowHtml(entry, [], q)
-            );
+        const results = window.VKActSearch(q, ACT);
+        const NO_MATCH = '<div class="vk-law-results-note">No match in the Act text. Try a different word or a section number.</div>';
+
+        if (!results.length) {
+          const num = q.match(/^(?:s|sec|section)?\.?\s*(\d{1,3})\s*(?:\([a-z0-9]+\)\s*)*$/i);
+          if (num) {
+            showResults(`<div class="vk-law-results-note">No Section ${vkEscapeHtml(String(parseInt(num[1], 10)))} in the Act. Sections run from 1 to ${vkEscapeHtml(String(META.totalSections || 156))}.</div>`);
+          } else if (VKActSearch.normalise(q).length < 2) {
+            showResults('<div class="vk-law-results-note">Keep typing — enter at least 2 letters.</div>');
           } else {
-            showResults(`<div class="vk-law-results-note">No Section ${vkEscapeHtml(String(parseInt(numMatch[1], 10)))} — the Act has ${ACT.length} sections.</div>`);
+            showResults(NO_MATCH);
           }
           return;
         }
 
-        const tokens = q.toLowerCase().split(/\s+/).filter((t) => t.length >= 2);
-        if (!tokens.length) {
-          showResults('<div class="vk-law-results-note">Keep typing — enter at least 2 letters.</div>');
+        // A direct number lookup ("47", "s. 60(3)", "para 12") shows the one provision, highlighting nothing
+        if (results.length === 1 && results[0].match === 'number') {
+          const r = results[0];
+          const ref = r.entry.type === 'section' ? q : r.entry.section;
+          showResults(
+            '<div class="vk-law-results-meta">' + vkEscapeHtml(r.entry.label || '') + '</div>' +
+            rowHtml(r, [], ref, '')
+          );
           return;
         }
-        const phrase = tokens.join(' ');
-        const scored = [];
-        index.forEach((e) => {
-          const hay = e.titleL + ' ' + e.textL;
-          let score = 0;
-          for (let i = 0; i < tokens.length; i++) {
-            const t = tokens[i];
-            if (hay.indexOf(t) === -1) return;
-            if (e.titleL.indexOf(t) > -1) score += 20;
-            score += Math.min(e.textL.split(t).length - 1, 10);
-          }
-          if (tokens.length > 1 && hay.indexOf(phrase) > -1) score += 30;
-          scored.push({ e, score });
-        });
-        scored.sort((a, b) => (b.score - a.score) || (a.e.n - b.e.n));
 
-        if (!scored.length) {
-          showResults('<div class="vk-law-results-note">No sections match. Try a different keyword, or a section number like 60.</div>');
-          return;
-        }
-        const shown = scored.slice(0, MAX_RESULTS);
-        const count = scored.length;
+        const tokens = queryTokens(q);
+        const shown = results.slice(0, MAX_RESULTS);
+        const count = results.length;
         showResults(
-          `<div class="vk-law-results-meta">${count} section${count === 1 ? '' : 's'} match${count > MAX_RESULTS ? ` · showing top ${MAX_RESULTS}` : ''}</div>` +
-          shown.map((s) => rowHtml(s.e, tokens, s.e.num)).join('')
+          `<div class="vk-law-results-meta">${count} result${count === 1 ? '' : 's'}${count > MAX_RESULTS ? ` · showing top ${MAX_RESULTS}` : ''}</div>` +
+          shown.map((r) => rowHtml(r, tokens, r.entry.section, q)).join('')
         );
       }
 
@@ -2276,8 +2285,8 @@
         resultsEl.addEventListener('click', (e) => {
           const btn = e.target.closest('.vk-law-result');
           if (!btn) return;
-          const tk = btn.getAttribute('data-tokens');
-          openViewer(btn.getAttribute('data-ref'), tk ? tk.split(' ') : []);
+          const q = btn.getAttribute('data-q');
+          openViewer(btn.getAttribute('data-ref'), q ? queryTokens(q) : []);
         });
         document.addEventListener('click', (e) => {
           if (resultsEl.hidden) return;

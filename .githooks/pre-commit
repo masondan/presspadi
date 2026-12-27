@@ -8,7 +8,7 @@ set -e
 root=$(git rev-parse --show-toplevel)
 changed=$(git diff --cached --name-only)
 
-if echo "$changed" | grep -Eq '^(index\.html|data\.js|electoral-act\.js|manifest\.json|fonts/|icons/|logos/|docs/ElectoralAct2026\.pdf)'; then
+if echo "$changed" | grep -Eq '^(index\.html|data\.js|electoral-act\.js|act-search\.js|manifest\.json|fonts/|icons/|logos/|docs/ElectoralAct2026\.pdf)'; then
   cd "$root"
   current=$(grep -Eo 'presspadi-v[0-9]+' sw.js | head -1 | grep -Eo '[0-9]+$')
   next=$((current + 1))
