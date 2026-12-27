@@ -65,7 +65,7 @@ const VK_DATA = {
     pdfUrl: "./docs/ElectoralAct2026.pdf",
     sections: [
       {
-        group: "1. At the Polling Unit",
+        group: "At the Polling Unit",
         qa: [
           {
             question: "Can a voter be accredited without PVC and BVAS verification?",
@@ -120,7 +120,7 @@ const VK_DATA = {
         ]
       },
       {
-        group: "2. Counting, IReV & Collation",
+        group: "Counting, IReV & Collation",
         qa: [
           {
             question: "Must polling unit results be transmitted electronically to IReV?",
@@ -160,7 +160,7 @@ const VK_DATA = {
         ]
       },
       {
-        group: "3. After Declaration",
+        group: "After Declaration",
         qa: [
           {
             question: "What does a candidate need to be elected President?",
@@ -205,7 +205,7 @@ const VK_DATA = {
         ]
       },
       {
-        group: "4. Reporting & Legal Risk",
+        group: "Reporting & Legal Risk",
         qa: [
           {
             question: "Is campaigning or political advertising allowed just before and on election day?",
