@@ -1046,6 +1046,8 @@
   html { line-height: 1.5; -webkit-text-size-adjust: 100%; }
   body { margin: 0; line-height: inherit; }
   button, input, select, textarea { font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; margin: 0; padding: 0; }
+  /* Required-field error state */
+  .vk-input-error { border-color: var(--vk-red) !important; box-shadow: 0 0 0 1px var(--vk-red); }
   /* Typography scale: text entry is always 16px (stops iOS focus-zoom and keeps typed text readable) */
   input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]):not([type="range"]), textarea, select { font-size: 16px; }
   button, [role="button"] { cursor: pointer; background-color: transparent; background-image: none; }
@@ -3220,6 +3222,7 @@
           <label class="block">
             ${f.label ? `<span class="text-[13px] font-medium text-slate-500">${vkEscapeHtml(f.label)}</span>` : ''}
             ${control}
+            ${f.required ? `<span class="vk-field-error hidden block text-[13px] font-medium text-red-600 mt-1" role="alert"></span>` : ''}
           </label>`;
         }).join('');
 
@@ -3240,7 +3243,33 @@
 
         const copyBtn = card.querySelector('.prompt-copy-btn');
         const copyLabel = card.querySelector('.prompt-copy-label');
+
+        // Required-field validation: highlight input + inline message; clears on typing
+        const setFieldError = (input, msg) => {
+          if (!input) return;
+          const label = input.closest('label');
+          const err = label && label.querySelector('.vk-field-error');
+          input.classList.toggle('vk-input-error', !!msg);
+          input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+          if (err) { err.textContent = msg; err.classList.toggle('hidden', !msg); }
+        };
+        prompt.fields.filter((f) => f.required).forEach((f) => {
+          const input = card.querySelector(`[data-key="${f.key}"]`);
+          if (input) input.addEventListener('input', () => setFieldError(input, ''));
+        });
+
         copyBtn.addEventListener('click', async () => {
+          const missing = prompt.fields.filter((f) => f.required).find((f) => {
+            const input = card.querySelector(`[data-key="${f.key}"]`);
+            return input && !input.value.trim();
+          });
+          if (missing) {
+            const input = card.querySelector(`[data-key="${missing.key}"]`);
+            setFieldError(input, missing.errorText || 'This field is required.');
+            input.focus();
+            return;
+          }
+
           let merged = prompt.template;
           prompt.fields.forEach((f) => {
             const input = card.querySelector(`[data-key="${f.key}"]`);
@@ -3252,6 +3281,18 @@
             }
             merged = merged.split(`{{${f.key}}}`).join(value);
           });
+
+          // Dynamic scope line from optional location + languages
+          const loc = card.querySelector('[data-key="location"]');
+          const langs = card.querySelector('[data-key="languages"]');
+          const locVal = loc ? loc.value.trim() : '';
+          const langVal = langs ? langs.value.trim() : '';
+          let scope;
+          if (locVal && langVal) scope = `Search posts in ${locVal}, in ${langVal}.`;
+          else if (locVal) scope = `Search posts in ${locVal}, in any language.`;
+          else if (langVal) scope = `Search posts from any location, in ${langVal}.`;
+          else scope = 'Search posts from any location and in any language.';
+          merged = merged.split('{{scope}}').join(scope);
           // Safety net: never leave raw {{key}} tokens in the copied output
           merged = merged.replace(/\{\{[^{}]+\}\}/g, '');
 

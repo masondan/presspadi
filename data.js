@@ -283,26 +283,33 @@ const VK_DATA = {
       id: "meta-ai-topic-search",
       title: "Social Topic Search (Meta AI)",
       description: "Finds the highest-engagement public Instagram, Facebook, and Threads posts on an election topic. Designed specifically for Meta AI.",
-      template: "Search for the highest-engagement public Instagram, Facebook and Threads posts from the last {{days}} days about {{topic}}.\nSearch posts in {{locationLanguages}}.\nList the top {{count}} posts, each starting with a subtitle: **Author**. Followed by:\n- Username (as a link to profile)\n- Platform and post type (video, image, carousel, reel, etc.)\n- Location (say 'not tagged' if missing)\n- Language\n- Likes and comment counts\n- URL of post\n- What it shows (two sentences in English: first what is visible, second what the caption claims)\n- Comment theme (one sentence on the main reaction/tone, noting if commenters are calling it old, fake, or from another location; say 'unavailable' if comments can't be read)\n\nFlag any posts that appear to be viral election rumours, unverified result sheets, or recycled/manipulated clips so I can verify them.",      fields: [
+      template: "Search for the highest-engagement public Instagram, Facebook and Threads posts from the last {{days}} days about {{topic}}.\n{{scope}}\nList the top {{count}} posts, each starting with a subtitle: **Author**. Followed by:\n- Username (as a link to profile)\n- Platform and post type (video, image, carousel, reel, etc.)\n- Location (say 'not tagged' if missing)\n- Language\n- Likes and comment counts\n- URL of post\n- What it shows (two sentences in English: first what is visible, second what the caption claims)\n- Comment theme (one sentence on the main reaction/tone, noting if commenters are calling it old, fake, or from another location; say 'unavailable' if comments can't be read)\n\nFlag any posts that appear to be viral election rumours, unverified result sheets, or recycled/manipulated clips so I can verify them.",      fields: [
         {
           key: "topic",
           label: "Election Topic / Keyword",
           type: "text",
-          placeholder: "Write here ..."
+          placeholder: "Write here...",
+          required: true,
+          errorText: "Please enter a topic or keyword."
         },
         {
-          key: "locationLanguages",
-          label: "Location & Languages",
+          key: "location",
+          label: "Location (Optional)",
           type: "text",
-          placeholder: "e.g. Nigeria, English, Pidgin, Hausa, Yoruba, Igbo",
-          defaultValue: "Nigeria, in English, Nigerian Pidgin, Hausa, Yoruba, or Igbo"
+          placeholder: "eg Nigeria, Lagos - blank for any"
+        },
+        {
+          key: "languages",
+          label: "Languages (Optional)",
+          type: "text",
+          placeholder: "eg English, Yoruba, Hausa - blank for any"
         },
         {
           key: "days",
           label: "Past Days",
           type: "text",
-          placeholder: "e.g. 2",
-          defaultValue: "3"
+          placeholder: "e.g. 5",
+          defaultValue: "5"
         },
         {
           key: "count",

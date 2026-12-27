@@ -128,7 +128,7 @@ PressPadi is a lean, mobile-first, offline-ready Progressive Web App (PWA) built
 - **Interactive Prompt Builders:**
   - *Verification Check (`verification-check`):* One `material` textarea (URL, pasted claim, or WhatsApp forward). Produces a verification-only assessment (Text / Media / Source, traffic-light status). Does not write news copy.
   - *Fact-Check Story (`fact-check-story`):* One `material` textarea (URL, claim, or pasted text). Produces headline options, a ~50-word summary, up to five verdict-rated claims, sources, and editor's notes.
-  - *Social Topic Search (Meta AI) (`meta-ai-topic-search`):* Slots for `topic` (text), `locationLanguages` (pre-filled default), `days` (pre-filled `3`), and `count` (pre-filled `10`). Produces a ranked list of public Instagram, Facebook, and Threads posts with flags for suspected viral rumours.
+  - *Social Topic Search (Meta AI) (`meta-ai-topic-search`):* Slots for `topic` (required, inline error and red highlight if blank, cleared on typing), `location` (optional, placeholder only), `languages` (optional, placeholder only), `days` (placeholder `e.g. 5`, default `5`), and `count` (placeholder `e.g. 10`, default `10`). The `{{scope}}` token is built on Copy from location/languages (e.g. "Search posts in Lagos, in Yoruba."; blank values fall back to "any location" / "any language"). Produces a ranked list of public Instagram, Facebook, and Threads posts with flags for suspected viral rumours.
 - **Field Rules:**
   - Fields may declare `type: "textarea"` (rendered as `<textarea rows="3">`) or `type: "text"`.
   - Fields may declare `defaultValue`, pre-filled on load and fully editable.
