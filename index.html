@@ -915,6 +915,8 @@
     margin-right: 4px;
   }
   .vk-mg-note { font-size: 12px; line-height: 1.5; color: #64748B; margin: 0 0 10px; }
+  /* Whole line is the tap target for the INEC guidelines link */
+  .vk-mg-link { display: flex; width: 100%; align-items: center; gap: 6px; padding: 0 2px; }
 
   /* Section reference pill chip: "s. 47 ›" */
   .vk-sec-chip {
@@ -1980,13 +1982,29 @@
       rf.addEventListener('toggle', () => {
         if (!rf.open) return;
         accordions.querySelectorAll('.law-toggle[aria-expanded="true"]').forEach((btn) => btn.click());
+        document.querySelectorAll('#media-guidelines .vk-mg-toggle[aria-expanded="true"]').forEach((btn) => {
+          btn.setAttribute('aria-expanded', 'false');
+          const body = document.getElementById(btn.getAttribute('aria-controls'));
+          if (body) body.hidden = true;
+        });
       });
 
-      // Opening a Q&A closes "Read before continuing"
+      // Opening any Pocket Law dropdown closes all the others
       document.addEventListener('click', (e) => {
-        const btn = e.target.closest ? e.target.closest('#law-accordions .law-toggle') : null;
-        if (!btn || btn.getAttribute('aria-expanded') !== 'true') return;
+        const target = e.target.closest ? e.target.closest('#law-accordions .law-toggle, #media-guidelines .vk-mg-toggle') : null;
+        if (!target || target.getAttribute('aria-expanded') !== 'true') return;
         rf.open = false;
+        if (target.classList.contains('law-toggle')) {
+          document.querySelectorAll('#media-guidelines .vk-mg-toggle[aria-expanded="true"]').forEach((btn) => {
+            btn.setAttribute('aria-expanded', 'false');
+            const body = document.getElementById(btn.getAttribute('aria-controls'));
+            if (body) body.hidden = true;
+          });
+        } else {
+          accordions.querySelectorAll('.law-toggle[aria-expanded="true"]').forEach((btn) => {
+            if (btn !== target) btn.click();
+          });
+        }
       });
     })();
 
@@ -2467,8 +2485,8 @@
             <div id="${panelId}" class="vk-mg-body" hidden>
               <ul class="vk-mg-items">${itemsHtml}</ul>
               ${sec.note ? `<p class="vk-mg-note">${vkEscapeHtml(sec.note)}</p>` : ''}
-              <a href="${vkEscapeHtml(sec.sourceUrl || MG.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="vk-pdf-link">
-                View INEC guidelines
+              <a href="${vkEscapeHtml(sec.sourceUrl || MG.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="vk-pdf-link vk-mg-link">
+                Summary only: View INEC guidelines
                 ${EXT_ICON}
               </a>
             </div>
