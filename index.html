@@ -1580,19 +1580,15 @@
             class="mt-1 w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-none">Election Observer Briefing</textarea>
         </label>
 
-        <label class="block">
+        <div>
           <span class="text-[12px] font-medium text-slate-500">Quote Size</span>
-          <select id="gs-quote-marker" class="mt-1 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[14px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]">
-            <optgroup label="Quote Marks">
-              <option value="quote-large">Large Quote</option>
-              <option value="quote-medium">Medium Quote</option>
-              <option value="quote-small">Small Quote</option>
-            </optgroup>
-            <optgroup label="None">
-              <option value="off">Off</option>
-            </optgroup>
-          </select>
-        </label>
+          <div class="vk-segmented mt-1" role="group" aria-label="Quote size">
+            <button type="button" class="vk-seg-btn gs-marker-btn" data-marker="off">None</button>
+            <button type="button" class="vk-seg-btn gs-marker-btn" data-marker="quote-small">Small</button>
+            <button type="button" class="vk-seg-btn gs-marker-btn" data-marker="quote-medium">Medium</button>
+            <button type="button" class="vk-seg-btn gs-marker-btn active" data-marker="quote-large">Large</button>
+          </div>
+        </div>
       </section>
 
       <!-- 2. RACE LANES FIELDS -->
@@ -4752,7 +4748,7 @@
         syncModeUI();
         $('gs-quote-text').value = state.quote.text;
         $('gs-quote-source').value = state.quote.source;
-        $('gs-quote-marker').value = state.quote.marker;
+        document.querySelectorAll('.gs-marker-btn').forEach((b) => b.classList.toggle('active', b.dataset.marker === state.quote.marker));
         $('gs-race-headline').value = state.race.headline;
         $('gs-race-sub').value = state.race.sub;
         $('gs-race-target').value = state.race.target;
@@ -4931,7 +4927,11 @@
       // Text & numeric bindings
       $('gs-quote-text').addEventListener('input', (e) => { state.quote.text = e.target.value; updateWordCount(); redraw(); });
       $('gs-quote-source').addEventListener('input', (e) => { state.quote.source = e.target.value; redraw(); });
-      $('gs-quote-marker').addEventListener('change', (e) => { state.quote.marker = e.target.value; redraw(); });
+      document.querySelectorAll('.gs-marker-btn').forEach((b) => b.addEventListener('click', () => {
+        state.quote.marker = b.dataset.marker;
+        document.querySelectorAll('.gs-marker-btn').forEach((x) => x.classList.toggle('active', x === b));
+        redraw();
+      }));
       $('gs-race-headline').addEventListener('input', (e) => { state.race.headline = e.target.value; redraw(); });
       $('gs-race-sub').addEventListener('input', (e) => { state.race.sub = e.target.value; redraw(); });
       $('gs-race-target').addEventListener('input', (e) => { state.race.target = e.target.value; redraw(); });
