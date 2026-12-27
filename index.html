@@ -3648,7 +3648,7 @@
       function drawFooterText(c, W, H, M, pal, text, align, inkOverride, bottomYOverride) {
         const clean = String(text || '').trim();
         if (!clean) return 0;
-        const fSize = Math.round(W * 0.023);
+        const fSize = Math.round(W * 0.027);
         c.save();
         c.font = `600 ${fSize}px 'Inter', sans-serif`;
         c.fillStyle = inkOverride || rgba(pal.ink, 0.68);
