@@ -1790,8 +1790,8 @@
     <div class="vk-drawer-body vk-safe-bottom px-4 py-4 flex flex-col gap-3" data-drawer-content="dispatch">
 
       <textarea id="dispatch-notes" rows="8" placeholder="Start writing here ..." aria-label="Notepad"
-        class="w-full p-4 rounded-2xl border border-[var(--vk-border)] bg-white text-[16px] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-none overflow-hidden"
-        style="min-height: 45vh"></textarea>
+        class="w-full p-4 rounded-2xl border border-[var(--vk-border)] bg-white text-[18px] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-none"
+        style="min-height: 200px; font-weight: 500; overflow-y: auto; flex: none"></textarea>
 
       <label class="block">
         <span class="text-[13px] font-medium text-slate-500">Location (optional: adds to note if shared)</span>
@@ -2825,11 +2825,26 @@
         editingId = draft.editingId != null ? draft.editingId : null;
       }
 
-      // ---- Auto-grow textarea ----
+      // ---- Fill-screen textarea ----
+      // Height = drawer body height minus everything measured below the
+      // textarea (location, action row, History bar) and the gaps between.
+      // Text scrolls inside the textarea, so the top of a long note stays reachable.
       function grow() {
-        notesEl.style.height = 'auto';
-        notesEl.style.height = notesEl.scrollHeight + 'px';
+        const body = notesEl.closest('.vk-drawer-body');
+        if (!body) return;
+        const cs = getComputedStyle(body);
+        const gap = parseFloat(getComputedStyle(body).rowGap) || 0;
+        let below = 0;
+        let sib = notesEl.nextElementSibling;
+        while (sib) {
+          below += sib.offsetHeight + gap;
+          sib = sib.nextElementSibling;
+        }
+        const padding = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+        const avail = body.clientHeight - padding - below;
+        notesEl.style.height = Math.max(200, Math.floor(avail)) + 'px';
       }
+      window.addEventListener('resize', grow);
 
       // ---- Export ----
       function buildMessage() {

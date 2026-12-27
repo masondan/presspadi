@@ -21,7 +21,7 @@ PressPadi is a lean, mobile-first, offline-ready Progressive Web App (PWA) built
   - Border: Soft Grey (`#E2E8F0`)
 - **Typography:**
   - App UI Font: `Inter` loaded strictly from local files in [`fonts/`](fonts/).
-  - UI type scale (all sentence case, nothing below 12px): drawer titles 18px; section headings (card titles, Pocket Law category headings, INEC guidelines panel title, contact group headings) and all text inputs/textareas (incl. placeholders) 16px; body copy, descriptions, information/banner text, item titles and buttons 15px; field labels, hints, meta and group titles 13px; tags and badges 12–13px. Graphic Studio canvas text is unchanged. Pinch-zoom stays enabled (no `maximum-scale`).
+  - UI type scale (all sentence case, nothing below 12px): drawer titles 18px; section headings (card titles, Pocket Law category headings, INEC guidelines panel title, contact group headings) and all text inputs/textareas (incl. placeholders) 16px, except the Notepad textarea at 18px weight 500 for field legibility; body copy, descriptions, information/banner text, item titles and buttons 15px; field labels, hints, meta and group titles 13px; tags and badges 12–13px. Graphic Studio canvas text is unchanged. Pinch-zoom stays enabled (no `maximum-scale`).
   - Editorial Fonts: Loaded strictly from local files in [`fonts/`](fonts/) for Canvas generators (`Newsreader`, `Playfair Display`, `Syne`, `Oswald`, `Space Grotesk`, `Cormorant Garamond`, `Montserrat`, `Libre Baskerville`).
   - Zero external font requests (no Google Fonts or external CDNs).
 - **Home Screen Layout:**
