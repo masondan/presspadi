@@ -297,7 +297,7 @@ const VK_DATA = {
       "Neutral clothing (no party colours or logos)",
       "Live location shared with newsdesk + check-ins",
       "Exit route, safe space identified",
-      "No filming inside booths, voters marking ballots, or Register without consent. Don't touch ballot boxes, papers & result sheets. Pocket Law for more."
+      "No filming inside booths, voters marking ballots, or Register without consent. Don't touch ballot boxes, papers & result sheets. See Pocket Law for more."
     ]
   },
 
