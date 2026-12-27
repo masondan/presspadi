@@ -358,7 +358,7 @@ const VK_DATA = {
         ]
       },
       {
-        group: "Chrome Extensions",
+        group: "CHROME EXTENSIONS",
         items: [
           { label: "WeVerify", url: "https://chromewebstore.google.com/detail/fake-news-debunker-invid/mhccpoafgdgbhnjfhkcmgknndkeenfhe" },
           { label: "MyAIFactChecker", url: "https://chromewebstore.google.com/detail/myaifactchecker/macdikofbhmmpeeibgakhmpogeldgkoa?utm_source=item-share-cb" }
