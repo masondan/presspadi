@@ -2004,21 +2004,56 @@
     (function () {
       const body = document.body;
       let activeDrawer = null;
+      // Open overlay layers (drawer, act viewer). Each layer owns one history entry,
+      // so the browser back swipe / Android back closes the top layer instead of the app.
+      const layers = [];
+
+      function pushLayer(name, closeFn) {
+        layers.push({ name, closeFn });
+        history.pushState({ vkLayer: name }, '');
+      }
+
+      // UI close: pops the layer's history entry (popstate then performs the DOM close).
+      // Falls back to a direct close if the layer is not on top.
+      function requestClose(name, closeFn) {
+        const top = layers[layers.length - 1];
+        if (top && top.name === name) {
+          history.back();
+          return;
+        }
+        const i = layers.map((l) => l.name).lastIndexOf(name);
+        if (i !== -1) layers.splice(i, 1);
+        closeFn();
+      }
+
+      window.addEventListener('popstate', () => {
+        const top = layers.pop();
+        if (top) top.closeFn();
+      });
+
+      function closeDrawerDom(drawer) {
+        drawer.classList.remove('vk-open');
+        body.classList.remove('vk-drawer-open');
+        if (activeDrawer === drawer) activeDrawer = null;
+      }
 
       function openDrawer(id) {
         const drawer = document.getElementById(id);
         if (!drawer) return;
+        if (activeDrawer && activeDrawer !== drawer) closeDrawerDom(activeDrawer);
+        const wasOpen = activeDrawer !== null;
         drawer.classList.add('vk-open');
         body.classList.add('vk-drawer-open');
         activeDrawer = drawer;
+        if (!wasOpen) {
+          pushLayer('drawer', () => { if (activeDrawer) closeDrawerDom(activeDrawer); });
+        }
         document.dispatchEvent(new CustomEvent('vk:drawer-open', { detail: { id } }));
       }
 
       function closeDrawer(drawer) {
         if (!drawer) return;
-        drawer.classList.remove('vk-open');
-        body.classList.remove('vk-drawer-open');
-        activeDrawer = null;
+        requestClose('drawer', () => closeDrawerDom(drawer));
       }
 
       document.querySelectorAll('[data-drawer]').forEach((card) => {
@@ -2044,6 +2079,7 @@
 
       window.VK_openDrawer = openDrawer;
       window.VK_closeDrawer = closeDrawer;
+      window.VK_nav = { pushLayer, requestClose };
     })();
 
     // -----------------------------------------------------------------
@@ -2230,8 +2266,10 @@
           ).join('');
         }
 
+        const viewerWasOpen = viewer.classList.contains('vk-open');
         viewer.classList.add('vk-open');
         viewer.setAttribute('aria-hidden', 'false');
+        if (!viewerWasOpen && window.VK_nav) window.VK_nav.pushLayer('viewer', closeViewerDom);
         vBody.scrollTop = 0;
 
         let target = null;
@@ -2245,13 +2283,19 @@
         vClose.focus({ preventScroll: true });
       }
 
-      function closeViewer() {
+      function closeViewerDom() {
         if (!viewer || !viewer.classList.contains('vk-open')) return;
         viewer.classList.remove('vk-open');
         viewer.setAttribute('aria-hidden', 'true');
         if (lastFocus && document.body.contains(lastFocus) && lastFocus.focus) {
           lastFocus.focus({ preventScroll: true });
         }
+      }
+
+      function closeViewer() {
+        if (!viewer || !viewer.classList.contains('vk-open')) return;
+        if (window.VK_nav) window.VK_nav.requestClose('viewer', closeViewerDom);
+        else closeViewerDom();
       }
 
       if (viewer) {
