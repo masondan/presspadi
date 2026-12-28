@@ -8,7 +8,7 @@ const VK_DATA = {
   // MEDIA GUIDELINES — INEC Online Media Accreditation Guidelines (s. 8–9)
   // ---------------------------------------------------------------------
   mediaGuidelines: {
-    title: "INEC Media Accreditation Guidelines",
+    title: "Media Accreditation Guidelines",
     sourceLabel: "INEC Accreditation Portal",
     sourceUrl: "https://imap.inecnigeria.org/guide",
     sections: [

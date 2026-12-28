@@ -824,11 +824,56 @@
     font-weight: 600;
     color: var(--vk-emerald);
   }
-  /* Pocket Law: PDF link sits right-aligned under the search input */
-  #law-pdf-link { display: flex; justify-content: flex-end; width: 100%; }
+  /* Pocket Law: Electoral Act PDF bar sits at the bottom of the drawer (styled like the Links bar) */
+  .vk-law-pdf-bar {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 12px;
+    padding: 0 16px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FFFFFF;
+    border: 1px solid rgba(11,61,46,0.22);
+    color: var(--vk-emerald);
+    text-decoration: none;
+  }
+  /* Dark emerald mask icon (set --mask per element via inline style) */
+  .vk-mask-icon {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    background-color: var(--vk-emerald);
+    -webkit-mask-image: var(--mask);
+    mask-image: var(--mask);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
+  .vk-law-pdf-icon {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    background-color: var(--vk-emerald);
+    -webkit-mask-image: url("icons/icon-more-tools.svg");
+    mask-image: url("icons/icon-more-tools.svg");
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
+  .vk-law-pdf-label { flex: 1; min-width: 0; font-size: 15px; font-weight: 700; text-align: left; }
+  .vk-law-pdf-bar > svg { width: 18px; height: 18px; flex: none; opacity: 0.75; }
 
-  /* Pocket Law: "Read before continuing" emerald dropdown */
-  .vk-read-first { margin: 16px 0; border-radius: 16px; overflow: hidden; background: var(--vk-emerald); }
+  /* Pocket Law: "Read first" pale green dropdown (top of drawer) */
+  .vk-read-first { margin: 0 0 12px; border-radius: 16px; overflow: hidden; background: #F2F8F4; border: 1px solid rgba(11,61,46,0.14); }
   .vk-read-first > summary {
     list-style: none;
     display: flex;
@@ -837,13 +882,14 @@
     gap: 12px;
     min-height: 52px;
     padding: 0 16px;
-    color: #fff;
+    color: var(--vk-emerald);
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
   }
   .vk-read-first > summary::-webkit-details-marker { display: none; }
-  .vk-read-first > summary:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+  .vk-read-first > summary:focus-visible { outline: 3px solid var(--vk-emerald); outline-offset: -3px; }
+  .vk-read-first .vk-rf-title { display: inline-flex; align-items: center; gap: 10px; }
   .vk-read-first .vk-rf-chev { width: 18px; height: 18px; flex: none; transition: transform 150ms ease; }
   .vk-read-first[open] .vk-rf-chev { transform: rotate(180deg); }
   .vk-read-first .vk-rf-panel { margin: 0 8px 8px; }
@@ -918,6 +964,30 @@
   .vk-mg-note { font-size: 15px; line-height: 1.5; color: #64748B; margin: 0 0 10px; }
   /* Whole line is the tap target for the INEC guidelines link */
   .vk-mg-link { display: flex; width: 100%; align-items: center; gap: 6px; padding: 0 2px; }
+
+  /* INEC section dropdown: pale green outer dropdown holding the three item dropdowns */
+  .vk-mg-section {
+    background: #F2F8F4;
+    border: 1px solid rgba(11,61,46,0.14);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .vk-mg-section-summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+  .vk-mg-section-summary::-webkit-details-marker { display: none; }
+  .vk-mg-section-summary .vk-mg-panel-title { margin: 0; flex: 1; min-width: 0; }
+  .vk-mg-section-chev { width: 16px; height: 16px; flex: none; transition: transform 150ms ease; }
+  .vk-mg-section-details[open] > .vk-mg-section-summary .vk-mg-section-chev { transform: rotate(180deg); }
+  .vk-mg-section-details > .vk-mg-list { padding: 0 12px 12px; }
 
   /* Section reference pill chip: "s. 47 ›" */
   .vk-sec-chip {
@@ -1322,32 +1392,35 @@
       </button>
     </div>
     <div class="vk-drawer-body px-4 py-4" data-drawer-content="law">
-      <div id="law-search-wrap" class="sticky -top-4 -mx-4 px-4 pt-4 pb-1 bg-[var(--vk-bg)] z-[5]">
-        <div class="relative">
-          <label class="relative block">
-            <img src="icons/icon-search.svg" alt="" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 opacity-50" />
-            <input type="search" id="law-search" placeholder="Search Electoral Act 2026" autocomplete="off" enterkeyhint="search" aria-label="Search Electoral Act 2026"
-              class="w-full h-11 pl-9 pr-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
-          </label>
-          <div id="law-results" class="vk-law-results" role="region" aria-label="Search results" hidden></div>
-        </div>
-        <a id="law-pdf-link" class="vk-pdf-link" target="_blank" rel="noopener">
-          View Electoral Act PDF
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-        </a>
-      </div>
-      <div id="media-guidelines" class="vk-mg-panel" aria-label="INEC Media Accreditation Guidelines"></div>
-      <h3 class="text-[16px] font-semibold text-slate-800 mt-3 mb-3">Quick Reference</h3>
       <details class="vk-read-first">
         <summary>
-          <span>Read before continuing</span>
+          <span class="vk-rf-title"><span class="vk-mask-icon" style="--mask: url('icons/icon-info.svg')" aria-hidden="true"></span>Read first</span>
           <svg class="vk-rf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </summary>
         <div class="vk-rf-panel vk-about-panel">
           <p>This Q&amp;A provides summaries from the pdf <a href="https://presspadi.pages.dev/docs/ElectoralAct2026.pdf" target="_blank" rel="noopener noreferrer">Electoral Act 2026</a>. It is not legal advice. Read the full section and check official sources for updates. Provided as is, without liability.</p>
         </div>
       </details>
+      <div id="law-search-wrap" class="sticky -top-4 -mx-4 px-4 pt-4 pb-1 bg-[var(--vk-bg)] z-[5]">
+        <div class="relative">
+          <label class="relative block">
+            <span class="block text-[13px] font-semibold text-slate-600 mb-1.5">Search Electoral Act 2026</span>
+            <img src="icons/icon-search.svg" alt="" class="w-4 h-4 absolute left-3 top-[calc(50%+11px)] -translate-y-1/2 opacity-50" />
+            <input type="search" id="law-search" placeholder="Enter keyword or section" autocomplete="off" enterkeyhint="search" aria-label="Search Electoral Act 2026"
+              class="w-full h-11 pl-9 pr-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+          </label>
+          <div id="law-results" class="vk-law-results" role="region" aria-label="Search results" hidden></div>
+        </div>
+      </div>
+      <span class="block text-[13px] font-semibold text-slate-600 mt-3 mb-1.5">INEC</span>
+      <div id="media-guidelines" class="vk-mg-section" aria-label="INEC Media Accreditation Guidelines"></div>
+      <span class="block text-[13px] font-semibold text-slate-600 mt-3 mb-1.5">Electoral Act 2026 FAQ</span>
       <div id="law-accordions" class="space-y-3 pb-2"></div>
+      <a id="law-pdf-link" class="vk-law-pdf-bar vk-tap" target="_blank" rel="noopener">
+        <span class="vk-law-pdf-icon" aria-hidden="true"></span>
+        <span class="vk-law-pdf-label">View Electoral Act PDF</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+      </a>
     </div>
   </div>
 
@@ -1932,7 +2005,12 @@
     </div>
     <div class="vk-drawer-body vk-safe-bottom px-4 py-4">
       <div class="vk-about-panel">
-        <p class="text-[15px] leading-relaxed">PressPadi is a free toolkit for journalists in Nigeria, made by <a href="https://www.linkedin.com/in/masondan/" target="_blank" rel="noopener noreferrer" class="font-bold text-[var(--vk-emerald)] underline underline-offset-4">Dan Mason</a>. You are responsible for any content you create with the app. Verify all facts, follow election law and newsroom rules. AI makes mistakes - always check.</p>
+        <p class="text-[15px] leading-relaxed text-center">PressPadi is a free election toolkit for journalists in Nigeria. You are responsible for any content you create with the app. Verify all facts, follow election law and newsroom rules. AI makes mistakes - always check.</p>
+        <p class="text-[15px] leading-relaxed text-center mt-4 flex flex-wrap items-center justify-center gap-1.5">
+          <span>Made with</span>
+          <img src="icons/icon-drum.svg" alt="" class="w-5 h-5 shrink-0" aria-hidden="true" />
+          <span>by <a href="https://www.linkedin.com/in/masondan/" target="_blank" rel="noopener noreferrer" class="font-bold text-[var(--vk-emerald)] underline underline-offset-4">Dan Mason</a></span>
+        </p>
       </div>
     </div>
   </div>
@@ -1978,32 +2056,28 @@
       const accordions = document.getElementById('law-accordions');
       if (!rf || !accordions) return;
 
-      // Opening "Read before continuing" closes any open Q&A
+      const mgOuter = () => document.querySelector('#media-guidelines .vk-mg-section-details');
+      const closeMgSection = () => { const mg = mgOuter(); if (mg) mg.open = false; };
+      const closeQa = () => {
+        accordions.querySelectorAll('.law-toggle[aria-expanded="true"]').forEach((btn) => btn.click());
+      };
+
+      // Opening "Read first" closes any open Q&A and the INEC section
       rf.addEventListener('toggle', () => {
         if (!rf.open) return;
-        accordions.querySelectorAll('.law-toggle[aria-expanded="true"]').forEach((btn) => btn.click());
-        document.querySelectorAll('#media-guidelines .vk-mg-toggle[aria-expanded="true"]').forEach((btn) => {
-          btn.setAttribute('aria-expanded', 'false');
-          const body = document.getElementById(btn.getAttribute('aria-controls'));
-          if (body) body.hidden = true;
-        });
+        closeQa();
+        closeMgSection();
       });
 
-      // Opening any Pocket Law dropdown closes all the others
+      // Opening any Pocket Law dropdown closes the others
       document.addEventListener('click', (e) => {
         const target = e.target.closest ? e.target.closest('#law-accordions .law-toggle, #media-guidelines .vk-mg-toggle') : null;
         if (!target || target.getAttribute('aria-expanded') !== 'true') return;
         rf.open = false;
         if (target.classList.contains('law-toggle')) {
-          document.querySelectorAll('#media-guidelines .vk-mg-toggle[aria-expanded="true"]').forEach((btn) => {
-            btn.setAttribute('aria-expanded', 'false');
-            const body = document.getElementById(btn.getAttribute('aria-controls'));
-            if (body) body.hidden = true;
-          });
+          closeMgSection();
         } else {
-          accordions.querySelectorAll('.law-toggle[aria-expanded="true"]').forEach((btn) => {
-            if (btn !== target) btn.click();
-          });
+          closeQa();
         }
       });
     })();
@@ -2444,10 +2518,19 @@
       // ---------------------------------------------------------------
       VK_DATA.law.sections.forEach((section, sIdx) => {
         const groupWrap = document.createElement('div');
-        groupWrap.innerHTML = `<p class="text-[16px] font-semibold text-[var(--vk-emerald)] mb-2 mt-6">${vkEscapeHtml(section.group)}</p>`;
+        groupWrap.className = 'vk-mg-section';
+        groupWrap.innerHTML = `
+          <details class="vk-mg-section-details">
+            <summary class="vk-mg-section-summary vk-tap">
+              <span class="vk-mask-icon" style="--mask: url('icons/icon-law.svg')" aria-hidden="true"></span>
+              <span class="vk-mg-panel-title">${vkEscapeHtml(section.group)}</span>
+              <img src="icons/icon-expand.svg" alt="" class="vk-mg-section-chev" />
+            </summary>
+          </details>`;
+        const details = groupWrap.querySelector('.vk-mg-section-details');
 
         const list = document.createElement('div');
-        list.className = 'space-y-2';
+        list.className = 'vk-mg-list';
 
         section.qa.forEach((qa, qIdx) => {
           const id = `law-${sIdx}-${qIdx}`;
@@ -2472,7 +2555,13 @@
           list.appendChild(item);
         });
 
-        groupWrap.appendChild(list);
+        // Collapsing a group also collapses any Q&A left open inside it
+        details.addEventListener('toggle', () => {
+          if (details.open) return;
+          list.querySelectorAll('.law-toggle[aria-expanded="true"]').forEach((btn) => btn.click());
+        });
+
+        details.appendChild(list);
         container.appendChild(groupWrap);
       });
 
@@ -2538,8 +2627,30 @@
       }).join('');
 
       panel.innerHTML = `
-        <p class="vk-mg-panel-title">${vkEscapeHtml(MG.title)}</p>
-        <div class="vk-mg-list">${sectionsHtml}</div>`;
+        <details class="vk-mg-section-details">
+          <summary class="vk-mg-section-summary vk-tap">
+            <span class="vk-mask-icon" style="--mask: url('icons/icon-protect.svg')" aria-hidden="true"></span>
+            <span class="vk-mg-panel-title">${vkEscapeHtml(MG.title)}</span>
+            <img src="icons/icon-expand.svg" alt="" class="vk-mg-section-chev" />
+          </summary>
+          <div class="vk-mg-list">${sectionsHtml}</div>
+        </details>`;
+
+      // Outer section: opening it closes Read first and Q&A; closing it collapses the three inner dropdowns
+      const outer = panel.querySelector('.vk-mg-section-details');
+      outer.addEventListener('toggle', () => {
+        if (outer.open) {
+          const rf = document.querySelector('.vk-read-first');
+          if (rf) rf.open = false;
+          document.querySelectorAll('#law-accordions .law-toggle[aria-expanded="true"]').forEach((btn) => btn.click());
+          return;
+        }
+        panel.querySelectorAll('.vk-mg-toggle[aria-expanded="true"]').forEach((btn) => {
+          btn.setAttribute('aria-expanded', 'false');
+          const body = document.getElementById(btn.getAttribute('aria-controls'));
+          if (body) body.hidden = true;
+        });
+      });
 
       panel.addEventListener('click', (e) => {
         const btn = e.target.closest('.vk-mg-toggle');
