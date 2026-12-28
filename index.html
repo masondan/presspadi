@@ -2086,6 +2086,40 @@
     })();
 
     // -----------------------------------------------------------------
+    // POCKET LAW — single-open dropdowns: opening any dropdown in the drawer
+    // (Read first, INEC section/items, scenario groups, Q&A items) closes the
+    // others. Ancestors and descendants of the opened item stay open.
+    (function () {
+      const drawer = document.querySelector('[data-drawer-content="law"]');
+      if (!drawer) return;
+
+      function closeOthers(opened) {
+        drawer.querySelectorAll('details[open]').forEach((d) => {
+          if (d === opened || d.contains(opened) || opened.contains(d)) return;
+          d.open = false;
+        });
+        drawer.querySelectorAll('.law-toggle[aria-expanded="true"], .vk-mg-toggle[aria-expanded="true"]').forEach((btn) => {
+          if (btn.contains(opened) || opened.contains(btn)) return;
+          btn.click();
+        });
+      }
+
+      // Native <details> dropdowns (toggle does not bubble, so listen in capture phase)
+      document.addEventListener('toggle', (e) => {
+        const d = e.target;
+        if (!(d instanceof HTMLDetailsElement) || !d.open || !drawer.contains(d)) return;
+        closeOthers(d);
+      }, true);
+
+      // Button-based Q&A and INEC item dropdowns
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest ? e.target.closest('#law-accordions .law-toggle, #media-guidelines .vk-mg-toggle') : null;
+        if (!btn || btn.getAttribute('aria-expanded') !== 'true') return;
+        closeOthers(btn);
+      });
+    })();
+
+    // -----------------------------------------------------------------
     // DRAWER MANAGEMENT
     // -----------------------------------------------------------------
     (function () {
