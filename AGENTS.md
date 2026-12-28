@@ -45,7 +45,7 @@ presspadi/
 
 ## The 8 Interactive Drawers (Overview)
 1. **Pocket Law:** Electoral Act 2026 scenario accordions with keyword search (reads from [`data.js`](data.js)).
-2. **EC8A Check:** Form EC8A arithmetic calculator flagging over-voting, turnout, and inconclusive lead risk.
+2. **Voting Check:** Form EC8A arithmetic calculator flagging over-voting, turnout, and inconclusive lead risk.
 3. **Graphic Studio:** Unified Canvas graphic maker with 4 modes (Quote, Race, Stat, Waffle), 3 themes, 3 aspect ratios, 6 palettes, status flag, auto timestamp, gallery + PNG copy/share/download.
 5. **Field Dispatch:** Polling unit notepad with quick status chips, localStorage persistence, and WhatsApp export.
 6. **Contacts & Safety:** Editable newsroom contacts, Nigerian emergency hotlines, and 6-point safety checklist.

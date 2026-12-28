@@ -26,7 +26,7 @@ PressPadi is a lean, mobile-first, offline-ready Progressive Web App (PWA) built
   - Zero external font requests (no Google Fonts or external CDNs).
 - **Home Screen Layout:**
   - Compact header (PressPadi logotype + "Nigeria elections 2027") on `#0B3D2E`.
-  - 2-column x 3-row grid of square, white-bordered tiles (transparent, white icon and label) in order: Graphic Studio, Notepad, Pocket Law, Verify, EC8A Check, Contacts.
+  - 2-column x 3-row grid of square, white-bordered tiles (transparent, white icon and label) in order: Graphic Studio, Notepad, Pocket Law, Verify, Voting Check, Contacts.
   - Full-width single-line `Links` bar below the grid, followed by a centered `About PressPadi` footer link.
 - **Drawer Navigation:**
   - Tapping any home card slides open a full-height bottom-sheet drawer.
@@ -51,7 +51,7 @@ PressPadi is a lean, mobile-first, offline-ready Progressive Web App (PWA) built
 - **Legal Disclaimer:**
   - Slim solid emerald (`#0B3D2E`) footer at the bottom: *"For reference only. Check official sources."*
 
-### Drawer 2: EC8A Check (Offline Arithmetic Validation Calculator)
+### Drawer 2: Voting Check (Offline Arithmetic Validation Calculator)
 - **Layout:** Two independent cards, each with its own status banner. Card 1's `Clear Data` button sits below the status banner, right-aligned (≥44px tap target, no confirmation). `puStatus` (Card 1) and `marginStatus` (Card 2) are evaluated independently on every `input` event; neither banner ever suppresses the other. All numeric inputs use `type="number" inputmode="numeric"` with browser spinners hidden.
 - **Card 1 — "Polling Unit Check (Form EC8A)":** *"Spot-check the Presiding Officer's figures on Form EC8A (or the IReV upload) for over-voting and impossible turnout."*
   - Inputs (2×2 grid): Registered Voters, Accredited (BVAS), Total Valid Votes, Rejected / Invalid. `Clear Data` resets only these 4 inputs.
@@ -75,7 +75,7 @@ PressPadi is a lean, mobile-first, offline-ready Progressive Web App (PWA) built
     - **Neutral:** candidate votes missing — *"Enter candidate votes to calculate the lead margin and check rerun risk."*
     - **Green (`#16A34A`) — DECLARABLE LEAD:** `Margin > Cancelled` — *"The Margin of Lead exceeds the voters in cancelled units by [X]. Even if every cancelled-unit voter backed the runner-up, the leader would still win. Always verify with official sources."*
     - **Amber (`#D97706`) — INCONCLUSIVE / RERUN RISK:** `Cancelled >= Margin` (includes ties) — *"Voters in cancelled units equal or exceed the Margin of Lead ([cancelled] vs [margin]). Under the Margin of Lead rule, the Returning Officer must declare this race inconclusive pending a supplementary election. Always verify with official sources."*
-- **Location / PU Code (optional):** Text input above the WhatsApp button (placeholder `e.g. Ikeja Ward 04, PU 012 or IReV`). Pre-filled from Field Dispatch `localStorage` (`vk_dispatch_sticky`: location + PU code) on load and on each drawer open if empty; remains editable and never writes back to Field Dispatch.
+- **Location / PU Code (optional):** Collapsible single-line disclosure in the same style as Notepad's location dropdown, above the WhatsApp button (placeholder `e.g. Ikeja Ward 04, PU 012 or IReV`). Pre-filled from Field Dispatch `localStorage` (`vk_dispatch_sticky`: location + PU code) on load and on each drawer open if empty; remains editable and never writes back to Field Dispatch.
 - **Export:** "Copy Flag Summary to WhatsApp" — if all numeric fields are 0/empty, the button is dimmed (`opacity-50`) and shows toast *"Enter figures first"* instead of copying. Otherwise copies: location (if given); Card 1 status, turnout %, valid, rejected, accredited, registered (if Card 1 has data); Card 2 status, candidate names (default `1st`/`2nd`), votes, margin, cancelled votes (if Card 2 has data); footer *"Arithmetic check only — verify against physical EC8A / IReV."*
 - **Disclaimer:**
   - *"Checks arithmetic consistency only — always verify against the physical Form EC8A and IReV portal."*

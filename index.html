@@ -1357,7 +1357,7 @@
 
       <button type="button" class="vk-tile tool-card" data-drawer="drawer-ec8a" aria-haspopup="dialog">
         <img src="icons/icon-ec8a.svg" alt="" class="vk-tile-icon" />
-        <span class="vk-tile-label">EC8A Check</span>
+        <span class="vk-tile-label">Voting Check</span>
       </button>
 
       <button type="button" class="vk-tile tool-card" data-drawer="drawer-contacts" aria-haspopup="dialog">
@@ -1394,11 +1394,11 @@
     <div class="vk-drawer-body px-4 py-4" data-drawer-content="law">
       <details class="vk-read-first">
         <summary>
-          <span class="vk-rf-title"><span class="vk-mask-icon" style="--mask: url('icons/icon-info.svg')" aria-hidden="true"></span>Read first</span>
+          <span class="vk-rf-title"><span class="vk-mask-icon" style="--mask: url('icons/icon-info.svg')" aria-hidden="true"></span>Read First</span>
           <svg class="vk-rf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </summary>
         <div class="vk-rf-panel vk-about-panel">
-          <p>This Q&amp;A provides summaries from the pdf <a href="https://presspadi.pages.dev/docs/ElectoralAct2026.pdf" target="_blank" rel="noopener noreferrer">Electoral Act 2026</a>. It is not legal advice. Read the full section and check official sources for updates. Provided as is, without liability.</p>
+          <p>The FAQ provides summaries from the pdf <a href="https://presspadi.pages.dev/docs/ElectoralAct2026.pdf" target="_blank" rel="noopener noreferrer">Electoral Act 2026</a>. It is not legal advice and accuracy is not guaranteed. Read the full section and check official sources for updates.</p>
         </div>
       </details>
       <div id="law-search-wrap" class="sticky -top-4 -mx-4 px-4 pt-4 pb-1 bg-[var(--vk-bg)] z-[5]">
@@ -1424,10 +1424,10 @@
     </div>
   </div>
 
-  <!-- 2. EC8A Check -->
-  <div id="drawer-ec8a" class="vk-drawer" role="dialog" aria-modal="true" aria-label="EC8A Check">
+  <!-- 2. Voting Check -->
+  <div id="drawer-ec8a" class="vk-drawer" role="dialog" aria-modal="true" aria-label="Voting Check">
     <div class="vk-drawer-topbar vk-safe-top">
-      <h2 class="font-semibold text-[18px]">EC8A Check</h2>
+      <h2 class="font-semibold text-[18px]">Voting Check</h2>
       <button type="button" class="vk-close-btn drawer-close" aria-label="Close">
         <img src="icons/icon-close.svg" alt="" class="w-5 h-5 invert" />
       </button>
@@ -1438,7 +1438,7 @@
       <section class="rounded-2xl border border-[var(--vk-border)] bg-white p-4 space-y-3" aria-labelledby="ec8a-c1-title">
         <div class="min-w-0">
           <h3 id="ec8a-c1-title" class="font-semibold text-[16px] text-[var(--vk-slate)]">Polling Unit Check <span class="font-normal text-slate-500">(Form EC8A)</span></h3>
-          <p class="text-[15px] text-slate-500 mt-0.5">Spot-check the Presiding Officer's figures on Form EC8A (or the IReV upload) for over-voting and impossible turnout.</p>
+          <p class="text-[15px] text-slate-500 mt-0.5">Check Form EC8A or IReV figures. Enter Registered and Accredited (BVAS) for <strong class="font-semibold text-slate-600">turnout</strong>; add Valid and Rejected/Invalid votes to check for <strong class="font-semibold text-slate-600">over-voting</strong>.</p>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -1495,7 +1495,7 @@
         <div id="ec8a-c2-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="ec8a-c2-body"
           class="w-full flex items-start justify-between gap-2 p-4 cursor-pointer">
           <div class="min-w-0">
-            <h3 id="ec8a-c2-title" class="font-semibold text-[16px] text-[var(--vk-slate)]">Inconclusive / Rerun Check <span class="font-normal text-slate-500">(Optional)</span></h3>
+            <h3 id="ec8a-c2-title" class="font-semibold text-[16px] text-[var(--vk-slate)]">Inconclusive / Rerun Check</h3>
             <p class="text-[15px] text-slate-500 mt-0.5">Check if voters in cancelled polling units could change the winning candidate. Use at a Collation Centre (or newsroom) with EC8B / EC8C / EC8D totals.</p>
           </div>
           <div class="flex items-center gap-1 shrink-0">
@@ -1506,7 +1506,7 @@
           <div>
             <span class="text-[13px] font-medium text-slate-500">Leading Candidate (1st)</span>
             <div class="mt-1 flex gap-2">
-              <input type="text" id="ec8a-name1" placeholder="e.g. APC / Candidate A" aria-label="Leading candidate party or name" autocomplete="off"
+              <input type="text" id="ec8a-name1" placeholder="Candidate A" aria-label="Leading candidate party or name" autocomplete="off"
                 class="w-[60%] min-w-0 h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
               <input type="number" inputmode="numeric" min="0" id="ec8a-votes1" placeholder="0" aria-label="Leading candidate votes"
                 class="vk-no-spin w-[40%] min-w-0 h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
@@ -1515,7 +1515,7 @@
           <div>
             <span class="text-[13px] font-medium text-slate-500">Runner-Up (2nd)</span>
             <div class="mt-1 flex gap-2">
-              <input type="text" id="ec8a-name2" placeholder="e.g. PDP / Candidate B" aria-label="Runner-up party or name" autocomplete="off"
+              <input type="text" id="ec8a-name2" placeholder="Candidate B" aria-label="Runner-up party or name" autocomplete="off"
                 class="w-[60%] min-w-0 h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
               <input type="number" inputmode="numeric" min="0" id="ec8a-votes2" placeholder="0" aria-label="Runner-up votes"
                 class="vk-no-spin w-[40%] min-w-0 h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
@@ -1523,10 +1523,10 @@
           </div>
           <div class="grid grid-cols-2 gap-3 items-start">
             <label class="block">
-              <span class="text-[13px] font-medium text-slate-500">Cancelled Votes</span>
+              <span class="text-[13px] font-medium text-slate-500">Cancelled Votes*</span>
               <input type="number" inputmode="numeric" min="0" id="ec8a-cancelled" placeholder="0"
                 class="vk-no-spin mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
-              <span class="block text-[13px] text-slate-500 mt-1 leading-snug">Registered voters in cancelled units</span>
+              <span class="block text-[13px] text-slate-500 mt-1 leading-snug">*PVCs collected in cancelled units</span>
             </label>
             <div>
               <span class="text-[13px] font-medium text-slate-500">Margin of Lead</span>
@@ -1556,11 +1556,14 @@
         </div>
       </section>
 
-      <label class="block">
-        <span class="text-[13px] font-medium text-slate-500">Location (optional: adds to summary if shared)</span>
-        <input type="text" id="ec8a-location" placeholder="e.g. LGA, Ward, Polling Unit Code" autocomplete="off"
-          class="mt-1 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
-      </label>
+      <details id="ec8a-loc" class="np-disclosure">
+        <summary class="vk-tap flex items-center justify-between gap-2 min-h-[44px] cursor-pointer list-none text-[13px] font-medium text-slate-500">
+          <span id="ec8a-loc-label" class="min-w-0 truncate">Add location (optional: adds to summary if shared)</span>
+          <img src="icons/icon-expand.svg" alt="" class="np-chev w-4 h-4 shrink-0 opacity-60 transition-transform duration-200" />
+        </summary>
+        <input type="text" id="ec8a-location" placeholder="e.g. LGA, Ward, Polling Unit Code" autocomplete="off" aria-label="Location"
+          class="mt-1 mb-2 w-full h-12 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+      </details>
 
       <div class="grid grid-cols-2 gap-2">
         <button type="button" id="ec8a-copy-btn" class="vk-btn-secondary vk-tap flex items-center justify-center gap-1.5 rounded-xl font-semibold text-[15px] transition-opacity">
@@ -2671,7 +2674,7 @@
     })();
 
     // -----------------------------------------------------------------
-    // 2. EC8A CHECK
+    // 2. VOTING CHECK
     // -----------------------------------------------------------------
     (function () {
       const $ = (id) => document.getElementById(id);
@@ -2686,6 +2689,16 @@
       const votes2El = $('ec8a-votes2');
       const cancelEl = $('ec8a-cancelled');
       const locEl = $('ec8a-location');
+      const locDetails = $('ec8a-loc');
+      const locLabel = $('ec8a-loc-label');
+      const syncEc8aLoc = () => {
+        const v = locEl.value.trim();
+        locLabel.textContent = v ? 'Location: ' + v : 'Add location (optional: adds to summary if shared)';
+      };
+      locEl.addEventListener('input', syncEc8aLoc);
+      document.addEventListener('pointerdown', (e) => {
+        if (locDetails.open && !locDetails.contains(e.target)) locDetails.open = false;
+      });
       const turnoutEl = $('ec8a-turnout');
       const marginPill = $('ec8a-margin-pill');
       const copyBtn = $('ec8a-copy-btn');

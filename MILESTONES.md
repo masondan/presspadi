@@ -11,7 +11,7 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
 | Milestone | Status | Description |
 |---|---|---|
 | **Milestone 1: Foundation & Core Shell** | Completed | App shell, PWA manifest, service worker caching, local fonts, civic theme |
-| **Milestone 2: Field Tools (Drawers 1, 2, 5, 6, 7, 8)** | Completed | Pocket Law, EC8A Check, Field Dispatch, Contacts, Verify, Links |
+| **Milestone 2: Field Tools (Drawers 1, 2, 5, 6, 7, 8)** | Completed | Pocket Law, Voting Check, Field Dispatch, Contacts, Verify, Links |
 | **Milestone 3: Canvas Graphic Engines (Drawer 3)** | Completed | Unified Graphic Studio (Quote, Race, Stat, Waffle) Canvas generator with export pipeline |
 | **Milestone 4: Offline Verification, Accessibility & Deployment** | In Progress | Full offline audit, Tailwind offline fallback (done), mobile device testing, deploy |
 | **Milestone 5: PWA Brand Assets** | Completed | Icons, favicons, OG card, iOS splash, manifest and meta wiring |
@@ -28,7 +28,7 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
   - `@font-face` definitions for local variable fonts (`Inter`, `Newsreader`, `Playfair Display`, `Syne`, `Oswald`, `Space Grotesk`, `Cormorant Garamond`, `Montserrat`, `Libre Baskerville`).
   - Civic design system (Deep Emerald `#0B3D2E`, Slate `#0F172A`, Off-White `#F8FAFC`).
   - Header with live online/offline indicator badge.
-  - Home redesign: 2-column x 3-row square white-bordered tile grid (Graphic Studio, Notepad, Pocket Law, Verify, EC8A Check, Contacts) plus a full-width Links bar; cache `presspadi-v77`.
+  - Home redesign: 2-column x 3-row square white-bordered tile grid (Graphic Studio, Notepad, Pocket Law, Verify, Voting Check, Contacts) plus a full-width Links bar; cache `presspadi-v77`.
   - Modal drawer controller with background scroll locking (`vk-drawer-open`) and escape-key handling.
 
 ### Milestone 2: Field Tools (COMPLETED)
@@ -37,7 +37,7 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
   - "View Electoral Act PDF" link ([`docs/ElectoralAct2026.pdf`](docs/ElectoralAct2026.pdf)), precached for offline.
   - Quick Reference scenario accordions (one open at a time) with `s. 47 ›` pill chips that open an in-app section viewer sheet.
   - Act text regenerated via [`docs/build_act_js.py`](docs/build_act_js.py); pinned statutory verification disclaimer.
-- [x] **Drawer 2: EC8A Check** ([`index.html:1099`](index.html:1099))
+- [x] **Drawer 2: Voting Check** ([`index.html:1099`](index.html:1099))
   - Redesigned into two independent cards (Polling Unit Check + collapsible Inconclusive/Rerun Check), each with its own status banner and `Clear` button.
   - Card 1: Registered/Accredited/Valid/Rejected inputs, inline turnout strip, banners for Math Holds / Impossible Accreditation / Over-Voting.
   - Card 2: candidate name + vote inputs, auto Margin of Lead, cancelled votes, banners for Tie / Margin Calculated / Clear Lead / Inconclusive Risk.
