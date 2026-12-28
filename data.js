@@ -390,12 +390,12 @@ const VK_DATA = {
     safetyChecklist: [
       "INEC accreditation tag & Press ID visible and accessible",
       "Power bank charged & airtime loaded",
-      "Back up media",
+      "Mobile media backed up",
       "Emergency contacts saved",
       "Neutral clothing (no party colours or logos)",
-      "Live location shared with newsdesk + check-ins",
-      "Exit route, safe space identified",
-      "No filming inside booths, voters marking ballots, or Register without consent. Don't touch ballot boxes, papers & result sheets. See Pocket Law for more."
+      "Live location shared with newsdesk and check-in times agreed",
+      "Exit route, nearby safe space identified",
+      "Reminder: No filming inside booths, voters marking ballots, or Register without consent. Don't touch ballot boxes, papers & result sheets. See Pocket Law for more."
     ]
   },
 
