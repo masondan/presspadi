@@ -251,6 +251,8 @@
     padding: 12px;
     border-radius: 16px;
     min-height: 44px;
+    /* SANDBOX: matches Links bar fill. Revert to `background: transparent;` */
+    background: rgba(255, 255, 255, 0.06);
   }
   .vk-link-bar {
     width: 100%;
@@ -278,6 +280,11 @@
     height: 40px;
     flex-shrink: 0;
     filter: brightness(0) invert(1);
+  }
+  /* SANDBOX: tile icons slightly larger. Revert to 40px */
+  .vk-tile .vk-tile-icon {
+    width: 48px;
+    height: 48px;
   }
   .vk-link-bar .vk-tile-icon {
     width: 24px;
