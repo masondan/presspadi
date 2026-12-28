@@ -3762,7 +3762,8 @@
           headline: 'Bring numbers to life with a waffle chart',
           part: '42',
           total: '100',
-          label: ''
+          label: '',
+          shape: 'square'
         }
       };
 
@@ -4806,7 +4807,12 @@
           const row = 9 - Math.floor(i / 10);
           const colI = i % 10;
           c.fillStyle = i < filled ? pal.accent : emptyCol;
-          rr(c, gx + colI * cell + cgap / 2, gy + row * cell + cgap / 2, cell - cgap, cell - cgap, cr);
+          if (rec.waffle.shape === 'circle') {
+            c.beginPath();
+            c.arc(gx + colI * cell + cell / 2, gy + row * cell + cell / 2, (cell - cgap) / 2, 0, Math.PI * 2);
+          } else {
+            rr(c, gx + colI * cell + cgap / 2, gy + row * cell + cgap / 2, cell - cgap, cell - cgap, cr);
+          }
           c.fill();
         }
 
@@ -5009,7 +5015,7 @@
         document.querySelectorAll('.gs-mode-btn').forEach((b) => {
           b.classList.toggle('active', b.getAttribute('data-mode') === state.mode);
         });
-        shuffleBtn.classList.toggle('gs-hide', state.mode !== 'quote' && state.mode !== 'stat');
+        shuffleBtn.classList.toggle('gs-hide', state.mode !== 'quote' && state.mode !== 'stat' && state.mode !== 'waffle');
       }
 
       function syncAllControls() {
@@ -5172,6 +5178,8 @@
       shuffleBtn.addEventListener('click', () => {
         if (state.mode === 'stat') {
           state.stat.numStyle = ((state.stat.numStyle || 0) + 1) % STAT_STYLES.length;
+        } else if (state.mode === 'waffle') {
+          state.waffle.shape = state.waffle.shape === 'circle' ? 'square' : 'circle';
         } else {
           const count = getLayoutsForTheme(state.theme).length;
           state.quote.layoutIndex = (state.quote.layoutIndex + 1) % count;
