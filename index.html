@@ -1495,7 +1495,7 @@
         <div id="ec8a-c2-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="ec8a-c2-body"
           class="w-full flex items-start justify-between gap-2 p-4 cursor-pointer">
           <div class="min-w-0">
-            <h3 id="ec8a-c2-title" class="font-semibold text-[16px] text-[var(--vk-slate)]">Inconclusive / Rerun Check</h3>
+            <h3 id="ec8a-c2-title" class="font-semibold text-[16px] text-[var(--vk-slate)]">Margin of Lead</h3>
             <p class="text-[15px] text-slate-500 mt-0.5">Check if voters in cancelled polling units could change the winning candidate. Use at a Collation Centre (or newsroom) with EC8B / EC8C / EC8D totals.</p>
           </div>
           <div class="flex items-center gap-1 shrink-0">
@@ -2893,7 +2893,7 @@
         }
 
         if (mg.hasData) {
-          const lines = ['*Inconclusive/Rerun Check*'];
+          const lines = ['*Margin of Lead*'];
           if (loc) lines.push(`Location: ${loc}`);
           lines.push(`*Status:* ${mg.state.title || 'Incomplete'}`);
           lines.push(`_${mg.state.detail}_`);
