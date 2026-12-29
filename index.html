@@ -3477,6 +3477,19 @@
       const MATERIAL_FALLBACK = '[No URL or text provided — check attached image/screenshot/video]';
       const MATERIAL_FALLBACK_IDS = ['verification-check', 'fact-check-story'];
 
+      // Scope line for Social Topic Search: location + languages (Pidgin included only when language is blank)
+      function buildScope(location, languages) {
+        const loc = location?.trim();
+        const lang = languages?.trim();
+        const locPart = loc ? `Search posts in ${loc}` : `Search posts in any location`;
+        if (lang) {
+          // Strict override: do not add Pidgin back in
+          return `${locPart}, in ${lang}.`;
+        }
+        // Blank = any language, Pidgin explicitly included
+        return `${locPart}, in any language. Include Nigerian Pidgin as a language in its own right — do not exclude Pidgin posts or treat them as informal English.`;
+      }
+
       VK_DATA.prompts.forEach((prompt) => {
         const card = document.createElement('details');
         card.className = 'prompt-dropdown rounded-2xl border border-[var(--vk-border)] bg-white overflow-hidden';
@@ -3511,6 +3524,18 @@
           </label>`;
         }).join('');
 
+        // Trending / Emerging mode toggle (Social Topic Search only; configured in data.js `modes`)
+        const modeCfg = Array.isArray(prompt.modes) ? prompt.modes : null;
+        const defaultId = modeCfg ? (prompt.defaultMode || modeCfg[0].id) : 'trending';
+        const defaultCfg = modeCfg ? (modeCfg.find((m) => m.id === defaultId) || modeCfg[0]) : null;
+        const modeHtml = modeCfg ? `
+            <div class="space-y-1.5">
+              <div class="vk-segmented" role="group" aria-label="Search mode">
+                ${modeCfg.map((m) => `<button type="button" class="vk-seg-btn vk-mode-btn${m.id === defaultId ? ' active' : ''}" data-mode="${vkEscapeHtml(m.id)}" aria-pressed="${m.id === defaultId ? 'true' : 'false'}">${vkEscapeHtml(m.label)}</button>`).join('')}
+              </div>
+              <p class="vk-mode-helper text-[13px] text-slate-500">${vkEscapeHtml(defaultCfg.helper)}</p>
+            </div>` : '';
+
         card.innerHTML = `
           <summary class="vk-tap flex items-center justify-between gap-3 px-4 py-3 min-h-[48px] cursor-pointer list-none select-none">
             <span class="font-semibold text-[15px] text-slate-800 leading-snug">${vkEscapeHtml(prompt.title)}</span>
@@ -3518,7 +3543,7 @@
           </summary>
           <div class="px-4 pb-4 pt-1 space-y-3 border-t border-slate-100">
             <p class="text-[15px] text-slate-500 leading-relaxed">${vkEscapeHtml(prompt.description)}</p>
-            <div class="space-y-2.5">${fieldsHtml}</div>
+            <div class="space-y-2.5">${modeHtml}${fieldsHtml}</div>
             <button type="button" class="prompt-copy-btn vk-tap w-full flex items-center justify-center gap-2 rounded-xl bg-[var(--vk-emerald)] text-white font-semibold text-[15px] active:opacity-90">
               <img src="icons/icon-copy.svg" alt="" class="w-4 h-4 invert" />
               <span class="prompt-copy-label">Copy Prompt</span>
@@ -3528,6 +3553,38 @@
 
         const copyBtn = card.querySelector('.prompt-copy-btn');
         const copyLabel = card.querySelector('.prompt-copy-label');
+        const COPY_IDLE_TEXT = 'Copy Prompt';
+        let copyResetTimer = null;
+        // Any edit to the inputs returns the button to idle (copied state no longer matches content)
+        card.addEventListener('input', () => {
+          clearTimeout(copyResetTimer);
+          copyLabel.textContent = COPY_IDLE_TEXT;
+        });
+
+        // Mode state (internal only, not a form field). Days prefill unless user manually edited days.
+        let mode = defaultId;
+        let daysManuallyEdited = false;
+        if (prompt.modes) {
+          const daysInput = card.querySelector('[data-key="days"]');
+          const helper = card.querySelector('.vk-mode-helper');
+          const modeBtns = card.querySelectorAll('.vk-mode-btn');
+          const setMode = (next) => {
+            const opt = prompt.modes.find((m) => m.id === next);
+            if (!opt) return;
+            mode = next;
+            modeBtns.forEach((b) => {
+              const on = b.getAttribute('data-mode') === next;
+              b.classList.toggle('active', on);
+              b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            if (helper) helper.textContent = opt.helper;
+            if (daysInput && !daysManuallyEdited) daysInput.value = opt.days;
+          };
+          modeBtns.forEach((b) => b.addEventListener('click', () => setMode(b.getAttribute('data-mode'))));
+          if (daysInput) daysInput.addEventListener('input', () => { daysManuallyEdited = true; });
+          // Apply the default mode's days prefill on load (not a user edit, so flag stays false)
+          setMode(defaultId);
+        }
 
         // Required-field validation: highlight input + inline message; clears on typing
         const setFieldError = (input, msg) => {
@@ -3562,7 +3619,8 @@
             ? `\n\nFOCUS ONLY ON:\nCheck ONLY this detail/claim from the material above (ignore other claims unless needed for context): ${focusVal}`
             : '';
 
-          let merged = prompt.template;
+          // Template selection at copy time; Emerging falls back to template until its copy is supplied
+          let merged = (mode === 'emerging' && prompt.templateEmerging) ? prompt.templateEmerging : prompt.template;
           prompt.fields.forEach((f) => {
             if (f.optional) return; // folded into {{material}} above
             const input = card.querySelector(`[data-key="${f.key}"]`);
@@ -3579,22 +3637,16 @@
           // Dynamic scope line from optional location + languages
           const loc = card.querySelector('[data-key="location"]');
           const langs = card.querySelector('[data-key="languages"]');
-          const locVal = loc ? loc.value.trim() : '';
-          const langVal = langs ? langs.value.trim() : '';
-          let scope;
-          if (locVal && langVal) scope = `Search posts in ${locVal}, in ${langVal}.`;
-          else if (locVal) scope = `Search posts in ${locVal}, in any language.`;
-          else if (langVal) scope = `Search posts from any location, in ${langVal}.`;
-          else scope = 'Search posts from any location and in any language.';
+          const scope = buildScope(loc ? loc.value : '', langs ? langs.value : '');
           merged = merged.split('{{scope}}').join(scope);
           // Safety net: never leave raw {{key}} tokens in the copied output
           merged = merged.replace(/\{\{[^{}]+\}\}/g, '');
 
           const ok = await vkCopyText(merged);
           if (!ok) { vkToast('Copy failed — select the text manually'); return; }
-          const original = copyLabel.textContent;
           copyLabel.textContent = 'Copied!';
-          setTimeout(() => { copyLabel.textContent = original; }, 1600);
+          clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(() => { copyLabel.textContent = COPY_IDLE_TEXT; }, 1600);
         });
 
         // Single-open behaviour: opening one dropdown closes any other open dropdown

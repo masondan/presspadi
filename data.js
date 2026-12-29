@@ -296,13 +296,20 @@ const VK_DATA = {
     {
       id: "meta-ai-topic-search",
       title: "Social Topic Search (Meta AI)",
-      description: "Finds the highest-engagement public Instagram, Facebook, and Threads posts on an election topic. Designed specifically for Meta AI.",
-      template: "Search for the highest-engagement public Instagram, Facebook and Threads posts from the last {{days}} days about {{topic}}.\n{{scope}}\nList the top {{count}} posts, each starting with a subtitle: **Author**. Followed by:\n- Username (as a link to profile)\n- Platform and post type (video, image, carousel, reel, etc.)\n- Location (say 'not tagged' if missing)\n- Language\n- Likes and comment counts\n- URL of post\n- What it shows (two sentences in English: first what is visible, second what the caption claims)\n- Comment theme (one sentence on the main reaction/tone, noting if commenters are calling it old, fake, or from another location; say 'unavailable' if comments can't be read)\n\nFlag any posts that appear to be viral election rumours, unverified result sheets, or recycled/manipulated clips so I can verify them.",      fields: [
+      description: "Finds public Instagram, Facebook and Threads posts — biggest trending posts, or smaller emerging accounts gaining attention. Designed specifically for Meta AI.",
+      template: "Search for the highest-engagement public Instagram, Facebook and Threads posts from the last {{days}} days about the following topic or keywords: \"{{topic}}\". Treat these as keywords, not an exact phrase.\n{{scope}}\nList the top {{count}} posts, each starting with a subtitle: **Author**. Followed by:\n- Username (as a link to profile)\n- Platform and post type (video, image, carousel, reel, etc.)\n- Location (say 'not tagged' if missing)\n- Language (caption language, and main comment language if different)\n- Likes and comment counts\n- URL of post\n- What it shows (two sentences in English: first what is visible, second what the caption claims)\n- Comment theme (one sentence on the main reaction/tone, noting if commenters are calling it old, fake, or from another location; say 'unavailable' if comments can't be read)\n\nFlag any posts that appear to be viral election rumours, unverified result sheets, or recycled/manipulated clips so I can verify them.",
+      templateEmerging: "Search for public Instagram, Facebook and Threads posts from the last {{days}} days about the following topic or keywords: \"{{topic}}\". Treat these as keywords, not an exact phrase.\n{{scope}}\nPrioritise smaller accounts that are punching above their weight — engagement that is high for the size of the account, with local people commenting. Include local politicians and community figures where their posts are generating local discussion. Deprioritise national media, 【entity-INEC¦canonical_name=INEC】 headquarters, party headquarters and large influencers.\nList the top {{count}} posts, best local engagement first, one post per story or clip. If the same clip appears multiple times, list the earliest or most locally-engaged version and note other URLs under 'Also seen at'. Each post starting with a subtitle: **Author**. Followed by:\n- Username (as a link to profile)\n- Platform and post type (video, image, carousel, reel, etc.)\n- Location (say 'not tagged' if missing)\n- Language (caption language, and main comment language if different; quote a short phrase from the caption if it is in Nigerian Pidgin)\n- Likes and comment counts\n- URL of post\n- What it shows (two sentences in English: first what is visible, second what the caption claims)\n- Comment theme (one sentence on the main reaction/tone, noting if commenters are calling it old, fake, or from another location; say 'unavailable' if comments can't be read)\n- Why surfaced (one sentence: why this is punching above its weight locally)\n\nFlag any posts that appear to be viral election rumours, unverified result sheets, or recycled/manipulated clips so I can verify them.",
+      defaultMode: "trending",
+      modes: [
+        { id: "trending", label: "Trending", helper: "Larger accounts / higher engagement", days: "5" },
+        { id: "emerging", label: "Emerging", helper: "Smaller accounts grabbing attention", days: "2" }
+      ],
+      fields: [
         {
           key: "topic",
           label: "Topic or Keyword",
           type: "text",
-          placeholder: "Write here...",
+          placeholder: "eg election + issue, politician name, party",
           required: true,
           errorText: "Please enter a topic or keyword."
         },
@@ -310,13 +317,13 @@ const VK_DATA = {
           key: "location",
           label: "Location (Optional)",
           type: "text",
-          placeholder: "eg Nigeria, Lagos - blank for any"
+          placeholder: "eg Nigeria, Lagos, UK - blank for any"
         },
         {
           key: "languages",
           label: "Languages (Optional)",
           type: "text",
-          placeholder: "Leave blank for any language"
+          placeholder: "Add language(s) - blank for any"
         },
         {
           key: "days",
@@ -335,7 +342,6 @@ const VK_DATA = {
       ]
     }
   ],
-
   // ---------------------------------------------------------------------
   // TOOLS & LINKS — grouped third-party links
   // ---------------------------------------------------------------------
