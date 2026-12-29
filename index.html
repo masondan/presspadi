@@ -1448,9 +1448,10 @@
     <div class="vk-drawer-body vk-safe-bottom px-4 py-4 space-y-4" data-drawer-content="ec8a">
 
       <!-- Card 1: Polling Unit Check -->
-      <section class="rounded-2xl border border-[var(--vk-border)] bg-white p-4 space-y-3" aria-labelledby="ec8a-c1-title">
+      <div>
+        <p id="ec8a-c1-title" class="text-[16px] font-semibold text-slate-700 mb-2">Polling Unit Check <span class="font-normal text-slate-500">(Form EC8A)</span></p>
+      <section class="vk-contacts-panel space-y-3" aria-labelledby="ec8a-c1-title">
         <div class="min-w-0">
-          <h3 id="ec8a-c1-title" class="font-semibold text-[16px] text-[var(--vk-slate)]">Polling Unit Check <span class="font-normal text-slate-500">(Form EC8A)</span></h3>
           <p class="text-[15px] text-slate-500 mt-0.5">Check Form EC8A or IReV figures. Enter Registered and Accredited (BVAS) for <strong class="font-semibold text-slate-600">turnout</strong>; add Valid and Rejected/Invalid votes to check for <strong class="font-semibold text-slate-600">over-voting</strong>.</p>
         </div>
 
@@ -1502,20 +1503,22 @@
           <button type="button" id="ec8a-c1-clear" class="vk-tap px-3 text-[15px] font-semibold text-[var(--vk-emerald)]" style="min-height:32px;">Clear Data</button>
         </div>
       </section>
+      </div>
 
       <!-- Card 2: Inconclusive / Rerun Check -->
-      <section class="rounded-2xl border border-[var(--vk-border)] bg-white" aria-labelledby="ec8a-c2-title">
+      <div>
+        <p id="ec8a-c2-title" class="text-[16px] font-semibold text-slate-700 mb-2">Margin of Lead</p>
+      <section class="vk-contacts-panel" aria-labelledby="ec8a-c2-title">
         <div id="ec8a-c2-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="ec8a-c2-body"
-          class="w-full flex items-start justify-between gap-2 p-4 cursor-pointer">
+          class="w-full flex items-start justify-between gap-2 cursor-pointer">
           <div class="min-w-0">
-            <h3 id="ec8a-c2-title" class="font-semibold text-[16px] text-[var(--vk-slate)]">Margin of Lead</h3>
             <p class="text-[15px] text-slate-500 mt-0.5">Check if voters in cancelled polling units could change the winning candidate. Use at a Collation Centre (or newsroom) with EC8B / EC8C / EC8D totals.</p>
           </div>
           <div class="flex items-center gap-1 shrink-0">
             <img src="icons/icon-expand.svg" alt="" class="w-4 h-4 ec8a-c2-icon transition-transform" />
           </div>
         </div>
-        <div id="ec8a-c2-body" class="hidden px-4 pb-4 space-y-3">
+        <div id="ec8a-c2-body" class="hidden pt-3 space-y-3">
           <div>
             <span class="text-[13px] font-medium text-slate-500">Leading Candidate (1st)</span>
             <div class="mt-1 flex gap-2">
@@ -1568,6 +1571,7 @@
           </div>
         </div>
       </section>
+      </div>
 
       <details id="ec8a-loc" class="np-disclosure">
         <summary class="vk-tap flex items-center justify-between gap-2 min-h-[44px] cursor-pointer list-none text-[13px] font-medium text-slate-500">
@@ -1990,10 +1994,12 @@
       </button>
     </div>
     <div class="vk-drawer-body vk-safe-bottom px-4 py-4 space-y-3" data-drawer-content="verify">
-      <section class="vk-mg-panel" aria-labelledby="verify-prompts-title">
-        <h3 id="verify-prompts-title" class="vk-mg-panel-title">AI Prompts</h3>
-        <div id="prompts-list" class="space-y-3"></div>
-      </section>
+      <div>
+        <p id="verify-prompts-title" class="text-[16px] font-semibold text-slate-700 mb-2">AI Prompts</p>
+        <div class="vk-contacts-panel">
+          <div id="prompts-list" class="space-y-3"></div>
+        </div>
+      </div>
       <div id="verify-links" class="space-y-3"></div>
     </div>
   </div>
@@ -3680,10 +3686,11 @@
             <a href="${vkEscapeHtml(item.url)}" target="_blank" rel="noopener" class="vk-link-btn vk-tap">${vkEscapeHtml(item.label)}</a>
           `).join('');
           const titleText = String(group.group || '').toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-          section.className = 'vk-mg-panel';
           section.innerHTML = `
-            <h3 class="vk-mg-panel-title">${vkEscapeHtml(titleText)}</h3>
-            <div class="vk-link-grid">${itemsHtml}</div>
+            <p class="text-[16px] font-semibold text-slate-700 mb-2">${vkEscapeHtml(titleText)}</p>
+            <div class="vk-contacts-panel">
+              <div class="vk-link-grid">${itemsHtml}</div>
+            </div>
           `;
           linksWrap.appendChild(section);
         });
