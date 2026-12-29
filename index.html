@@ -469,6 +469,11 @@
     display: none;
   }
 
+  /* Optional prompt field disclosure: pull up under the textarea (beats space-y spacing) */
+  .space-y-2\.5 > :not([hidden]) ~ :not([hidden]).vk-opt-disclosure {
+    margin-top: -0.375rem;
+  }
+
   /* Accordion chevron rotation */
   .law-toggle[aria-expanded="true"] .law-icon {
     transform: rotate(180deg);
@@ -3480,6 +3485,19 @@
           const key = vkEscapeHtml(f.key);
           const ph = vkEscapeHtml(f.placeholder || '');
           const def = vkEscapeHtml(f.defaultValue || '');
+          // Optional fields: collapsed disclosure (Notepad chevron style) with a single-line input
+          if (f.optional) {
+            const optLabel = vkEscapeHtml(f.label || 'Optional detail');
+            return `
+          <details class="np-disclosure vk-opt-disclosure">
+            <summary class="vk-tap flex items-center justify-between gap-2 min-h-[44px] cursor-pointer list-none text-[13px] font-medium text-slate-500">
+              <span class="min-w-0 truncate">${optLabel}</span>
+              <img src="icons/icon-expand.svg" alt="" class="np-chev w-4 h-4 shrink-0 opacity-60 transition-transform duration-200" />
+            </summary>
+            <input type="text" data-key="${key}" placeholder="${ph}" value="${def}" aria-label="${optLabel}" autocomplete="off"
+              class="mt-1 mb-2 w-full h-11 px-3 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)]" />
+          </details>`;
+          }
           const control = f.type === 'textarea'
             ? `<textarea rows="3" data-key="${key}" placeholder="${ph}"
                 class="mt-1 w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-[var(--vk-border)] bg-white text-[16px] leading-snug focus:outline-none focus:ring-2 focus:ring-[var(--vk-emerald)] resize-y">${def}</textarea>`
@@ -3537,8 +3555,16 @@
             return;
           }
 
+          // Optional "Focus on one detail": appended right after the material, only when non-blank
+          const focusInput = card.querySelector('[data-key="focus"]');
+          const focusVal = focusInput && focusInput.value ? focusInput.value.trim() : '';
+          const focusBlock = focusVal
+            ? `\n\nFOCUS ONLY ON:\nCheck ONLY this detail/claim from the material above (ignore other claims unless needed for context): ${focusVal}`
+            : '';
+
           let merged = prompt.template;
           prompt.fields.forEach((f) => {
+            if (f.optional) return; // folded into {{material}} above
             const input = card.querySelector(`[data-key="${f.key}"]`);
             let value = input ? input.value.trim() : '';
             if (!value) {
@@ -3546,6 +3572,7 @@
                 ? MATERIAL_FALLBACK
                 : (f.defaultValue || '');
             }
+            if (f.key === 'material') value = `${value}${focusBlock}`;
             merged = merged.split(`{{${f.key}}}`).join(value);
           });
 
