@@ -300,7 +300,7 @@ const VK_DATA = {
       template: "Search for the highest-engagement public Instagram, Facebook and Threads posts from the last {{days}} days about {{topic}}.\n{{scope}}\nList the top {{count}} posts, each starting with a subtitle: **Author**. Followed by:\n- Username (as a link to profile)\n- Platform and post type (video, image, carousel, reel, etc.)\n- Location (say 'not tagged' if missing)\n- Language\n- Likes and comment counts\n- URL of post\n- What it shows (two sentences in English: first what is visible, second what the caption claims)\n- Comment theme (one sentence on the main reaction/tone, noting if commenters are calling it old, fake, or from another location; say 'unavailable' if comments can't be read)\n\nFlag any posts that appear to be viral election rumours, unverified result sheets, or recycled/manipulated clips so I can verify them.",      fields: [
         {
           key: "topic",
-          label: "Election Topic / Keyword",
+          label: "Topic or Keyword",
           type: "text",
           placeholder: "Write here...",
           required: true,
@@ -316,7 +316,7 @@ const VK_DATA = {
           key: "languages",
           label: "Languages (Optional)",
           type: "text",
-          placeholder: "eg English, Yoruba, Hausa - blank for any"
+          placeholder: "Leave blank for any language"
         },
         {
           key: "days",
