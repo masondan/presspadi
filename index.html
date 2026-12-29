@@ -3771,7 +3771,7 @@
       // Backdrop / avatar glyphs come from the local SVG icons (cached by sw.js).
       // Each is fetched as text, given explicit width/height, and loaded as an Image
       // so drawImage works the same in every browser. Tinted tiles are cached.
-      const ICON_SRC = { person: 'icons/icon-person.svg', ballot: 'icons/icon-ballot.svg', map: 'icons/icon-ng-map.svg' };
+      const ICON_SRC = { person: 'icons/icon-person.svg', ballot: 'icons/icon-ballot.svg', map: 'icons/icon-ng-map.svg', waffle: 'icons/icon-waffle-person.svg' };
       const GLYPHS = {};
       const TINT_CACHE = new Map();
       let iconsPromise = null;
@@ -4916,10 +4916,21 @@
         const emptyCol = pal.dark ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.10)';
         const cr = th === THEMES.classic ? cell * 0.06 : (th === THEMES.impact ? cell * 0.12 : cell * 0.24);
 
+        // Person shape needs the tinted SVG glyph; fall back to squares until it loads
+        const usePerson = rec.waffle.shape === 'person';
+        if (usePerson && !GLYPHS.waffle) {
+          loadIcons().then(() => { if (GLYPHS.waffle) redraw(); });
+        }
+        const drawPerson = usePerson && !!GLYPHS.waffle;
+
         for (let i = 0; i < 100; i++) {
           const row = 9 - Math.floor(i / 10);
           const colI = i % 10;
           c.fillStyle = i < filled ? pal.accent : emptyCol;
+          if (drawPerson) {
+            drawGlyph(c, GLYPHS.waffle, gx + colI * cell + cell / 2, gy + row * cell + cell / 2, cell - cgap);
+            continue;
+          }
           if (rec.waffle.shape === 'circle') {
             c.beginPath();
             c.arc(gx + colI * cell + cell / 2, gy + row * cell + cell / 2, (cell - cgap) / 2, 0, Math.PI * 2);
@@ -5292,7 +5303,9 @@
         if (state.mode === 'stat') {
           state.stat.numStyle = ((state.stat.numStyle || 0) + 1) % STAT_STYLES.length;
         } else if (state.mode === 'waffle') {
-          state.waffle.shape = state.waffle.shape === 'circle' ? 'square' : 'circle';
+          const WAFFLE_SHAPES = ['square', 'circle', 'person'];
+          const idx = WAFFLE_SHAPES.indexOf(state.waffle.shape);
+          state.waffle.shape = WAFFLE_SHAPES[(idx + 1) % WAFFLE_SHAPES.length];
         } else {
           const count = getLayoutsForTheme(state.theme).length;
           state.quote.layoutIndex = (state.quote.layoutIndex + 1) % count;

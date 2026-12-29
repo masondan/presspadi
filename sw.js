@@ -1,7 +1,7 @@
 // PressPadi — Service Worker
 // Cache-first strategy for full offline operation (zero signal required).
 
-const CACHE_VERSION = 'presspadi-v213';
+const CACHE_VERSION = 'presspadi-v215';
 const CACHE_NAME = CACHE_VERSION;
 
 const APP_SHELL = [
@@ -60,6 +60,7 @@ const ICON_FILES = [
   './icons/icon-new-note.svg',
   './icons/icon-ng-map.svg',
   './icons/icon-person.svg',
+  './icons/icon-waffle-person.svg',
   './icons/icon-prompts.svg',
   './icons/icon-protect.svg',
   './icons/icon-quote.svg',
