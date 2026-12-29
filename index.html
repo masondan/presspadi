@@ -1075,6 +1075,14 @@
     background: #F8FAFC;
   }
 
+  /* Contacts drawer: very pale green panel (same tint as Verify / INEC panels) */
+  .vk-contacts-panel {
+    background: #F2F8F4;
+    border: 1px solid rgba(11,61,46,0.14);
+    border-radius: 16px;
+    padding: 12px;
+  }
+
   /* =====================================================================
      TOOLS & LINKS — two-column link button grid
      ===================================================================== */
@@ -1945,23 +1953,25 @@
 
       <div>
         <p class="text-[16px] font-semibold text-slate-700 mb-2">Quick Contacts</p>
-        <div id="contacts-personal" class="space-y-2"></div>
-        <div class="flex justify-center mt-3">
-          <button type="button" id="contacts-add-btn" class="vk-tap inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-xl border border-[var(--vk-border)] bg-white text-[var(--vk-emerald)] font-semibold text-[15px] active:bg-slate-50">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            Add Contact
-          </button>
+        <div class="vk-contacts-panel">
+          <div id="contacts-personal" class="space-y-2"></div>
+          <div class="flex justify-center mt-3">
+            <button type="button" id="contacts-add-btn" class="vk-tap inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-xl border border-[var(--vk-border)] bg-white text-[var(--vk-emerald)] font-semibold text-[15px] active:bg-slate-50">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Contact
+            </button>
+          </div>
         </div>
       </div>
 
       <div>
         <p class="text-[16px] font-semibold text-slate-700 mb-2">Emergency Numbers</p>
-        <div id="contacts-emergency" class="rounded-2xl border border-[var(--vk-border)] bg-white p-3 space-y-2"></div>
+        <div id="contacts-emergency" class="vk-contacts-panel space-y-2"></div>
       </div>
 
       <div>
         <p class="text-[16px] font-semibold text-slate-700 mb-2">INEC</p>
-        <div id="contacts-inec" class="rounded-2xl border border-[var(--vk-border)] bg-white p-3 space-y-2"></div>
+        <div id="contacts-inec" class="vk-contacts-panel space-y-2"></div>
       </div>
 
       <div>
