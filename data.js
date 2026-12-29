@@ -309,7 +309,7 @@ const VK_DATA = {
           key: "topic",
           label: "Topic or Keyword",
           type: "text",
-          placeholder: "eg election + issue, politician name, party",
+          placeholder: "eg election + issue, name, party",
           required: true,
           errorText: "Please enter a topic or keyword."
         },
