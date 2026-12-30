@@ -1680,6 +1680,16 @@
             <button type="button" class="vk-seg-btn gs-marker-btn active" data-marker="quote-large">Large</button>
           </div>
         </div>
+
+        <div>
+          <span class="text-[13px] font-medium text-slate-500">Background</span>
+          <div class="vk-segmented mt-1" role="group" aria-label="Background">
+            <button type="button" class="vk-seg-btn gs-quote-bg-btn active" data-bg="none">None</button>
+            <button type="button" class="vk-seg-btn gs-quote-bg-btn" data-bg="map">Map</button>
+            <button type="button" class="vk-seg-btn gs-quote-bg-btn" data-bg="people">People</button>
+            <button type="button" class="vk-seg-btn gs-quote-bg-btn" data-bg="ballot">Ballot</button>
+          </div>
+        </div>
       </section>
 
       <!-- 2. RACE LANES FIELDS -->
@@ -1790,6 +1800,16 @@
           </label>
         </div>
         <p class="text-[15px] font-semibold text-slate-600">Share: <span id="gs-waffle-readout">—</span></p>
+
+        <div>
+          <span class="text-[13px] font-medium text-slate-500">Background</span>
+          <div class="vk-segmented mt-1" role="group" aria-label="Background">
+            <button type="button" class="vk-seg-btn gs-waffle-bg-btn active" data-bg="none">None</button>
+            <button type="button" class="vk-seg-btn gs-waffle-bg-btn" data-bg="map">Map</button>
+            <button type="button" class="vk-seg-btn gs-waffle-bg-btn" data-bg="people">People</button>
+            <button type="button" class="vk-seg-btn gs-waffle-bg-btn" data-bg="ballot">Ballot</button>
+          </div>
+        </div>
       </section>
 
       <!-- ================================================================
@@ -3870,7 +3890,8 @@
           text: 'Every vote must count, and every count must be seen to be transparent.',
           source: 'Election Observer Briefing',
           marker: 'quote-large',
-          layoutIndex: 0
+          layoutIndex: 0,
+          background: 'none'
         },
         race: {
           headline: 'Track the progress of candidates and parties',
@@ -3893,7 +3914,8 @@
           part: '42',
           total: '100',
           label: '',
-          shape: 'square'
+          shape: 'square',
+          background: 'none'
         }
       };
 
@@ -4017,6 +4039,7 @@
       // =========================================================================
       function renderQuote(c, W, H, pal, th, rec, now) {
         drawBackground(c, W, H, pal, rec.gradient);
+        drawBackdropGrid(c, W, H, pal, rec.quote.background || 'none', 0, H);
         const M = Math.round(W * 0.095); // slightly increased canvas padding
         const layouts = getLayoutsForTheme(rec.theme);
         const layout = layouts[((rec.quote.layoutIndex % layouts.length) + layouts.length) % layouts.length];
@@ -4911,6 +4934,7 @@
 
       function renderWaffle(c, W, H, pal, th, rec, now) {
         drawBackground(c, W, H, pal, rec.gradient);
+        drawBackdropGrid(c, W, H, pal, rec.waffle.background || 'none', 0, H);
         const M = Math.round(W * 0.09);
         const topAfterPills = drawTopPills(c, W, M, M, pal, rec, now);
         const top = drawChartHeader(c, W, M, topAfterPills, pal, th, rec.waffle.headline, rec.waffle.label, 'center');
@@ -5187,6 +5211,8 @@
         document.querySelectorAll('.gs-grad-btn').forEach((b) => b.classList.toggle('active', (b.dataset.grad === 'gradient') === state.gradient));
         document.querySelectorAll('.gs-barstyle-btn').forEach((b) => b.classList.toggle('active', b.dataset.style === state.race.style));
         document.querySelectorAll('.gs-race-bg-btn').forEach((b) => b.classList.toggle('active', b.dataset.bg === (state.race.background || 'none')));
+        document.querySelectorAll('.gs-quote-bg-btn').forEach((b) => b.classList.toggle('active', b.dataset.bg === (state.quote.background || 'none')));
+        document.querySelectorAll('.gs-waffle-bg-btn').forEach((b) => b.classList.toggle('active', b.dataset.bg === (state.waffle.background || 'none')));
         document.querySelectorAll('.gs-backdrop-btn').forEach((b) => b.classList.toggle('active', b.dataset.backdrop === state.stat.backdrop));
 
         updateWordCount();
@@ -5407,6 +5433,16 @@
       document.querySelectorAll('.gs-race-bg-btn').forEach((b) => b.addEventListener('click', () => {
         state.race.background = b.dataset.bg;
         document.querySelectorAll('.gs-race-bg-btn').forEach((x) => x.classList.toggle('active', x === b));
+        redraw();
+      }));
+      document.querySelectorAll('.gs-quote-bg-btn').forEach((b) => b.addEventListener('click', () => {
+        state.quote.background = b.dataset.bg;
+        document.querySelectorAll('.gs-quote-bg-btn').forEach((x) => x.classList.toggle('active', x === b));
+        redraw();
+      }));
+      document.querySelectorAll('.gs-waffle-bg-btn').forEach((b) => b.addEventListener('click', () => {
+        state.waffle.background = b.dataset.bg;
+        document.querySelectorAll('.gs-waffle-bg-btn').forEach((x) => x.classList.toggle('active', x === b));
         redraw();
       }));
       document.querySelectorAll('.gs-backdrop-btn').forEach((b) => b.addEventListener('click', () => {
