@@ -1628,6 +1628,8 @@
         </div>
       </div>
 
+      <p id="gs-editing-label" class="gs-hide -mb-2 text-[13px] font-semibold text-[var(--vk-emerald)] text-center"></p>
+
       <!-- Action Row: Shuffle Style (Quote only) + Add to Gallery (all modes) -->
       <div class="flex gap-2">
         <button type="button" id="gs-shuffle-btn" class="vk-btn-secondary vk-tap flex-1 flex items-center justify-center gap-1.5 rounded-xl font-semibold text-[15px]">
@@ -1647,6 +1649,29 @@
           <button type="button" id="gs-download-all-btn" class="gs-hide text-[13px] font-semibold text-[var(--vk-emerald)] px-2 py-1">Download All</button>
         </div>
         <div id="gs-gallery" class="flex gap-2 overflow-x-auto pb-1"></div>
+      </div>
+
+      <!-- Delete confirm (same style as Notepad delete confirm) -->
+      <div id="gs-delete-confirm" role="alertdialog" aria-label="Confirm delete"
+        class="fixed left-4 right-4 bottom-4 z-[70] items-center justify-between gap-3 rounded-2xl bg-slate-900 text-white px-4 py-3 shadow-lg"
+        style="display: none">
+        <p class="text-[15px] font-medium">Delete this graphic?</p>
+        <div class="flex gap-2">
+          <button type="button" id="gs-delete-cancel" class="vk-tap min-h-[44px] px-4 rounded-xl text-[15px] font-semibold text-slate-200">Cancel</button>
+          <button type="button" id="gs-delete-confirm-btn" class="vk-tap min-h-[44px] px-4 rounded-xl bg-[var(--vk-red)] text-white text-[15px] font-semibold">Delete</button>
+        </div>
+      </div>
+
+      <!-- Save choice: update the opened gallery item or save as new -->
+      <div id="gs-save-confirm" role="alertdialog" aria-label="Save to gallery"
+        class="fixed left-4 right-4 bottom-4 z-[70] flex-col gap-3 rounded-2xl bg-slate-900 text-white px-4 py-3 shadow-lg"
+        style="display: none">
+        <p class="text-[15px] font-medium">Update this gallery graphic, or save as a new one?</p>
+        <div class="flex gap-2 justify-end">
+          <button type="button" id="gs-save-cancel" class="vk-tap min-h-[44px] px-3 rounded-xl text-[15px] font-semibold text-slate-200">Cancel</button>
+          <button type="button" id="gs-save-new" class="vk-tap min-h-[44px] px-3 rounded-xl bg-white/10 text-white text-[15px] font-semibold">Save as New</button>
+          <button type="button" id="gs-save-update" class="vk-tap min-h-[44px] px-3 rounded-xl bg-[var(--vk-emerald)] text-white text-[15px] font-semibold">Update</button>
+        </div>
       </div>
 
       <!-- ================================================================
@@ -3858,6 +3883,11 @@
       const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       const SAVED_KEY = 'vk_graphic_studio_gallery';
       const MAX_SAVED = 12;
+      const GALLERY_FULL_MSG = `You've reached the limit of ${MAX_SAVED} gallery graphics. Please delete some before adding more.`;
+      const PORTRAIT_PX = 256;     // stored portrait size (largest on-canvas circle is ~134px at 1080px width)
+      const PORTRAIT_Q = 0.85;     // JPEG quality for stored portraits
+      let editingGalleryId = null; // gallery item the editor was opened from
+      let gsPendingDeleteId = null;
       const STAT_STYLES = ['solid', 'shadow', 'outline', 'offset'];
 
       // =========================================================================
@@ -3871,7 +3901,8 @@
           customColor: false,
           score: idx === 0 ? 0 : 0,
           portrait: null,
-          portraitUrl: ''
+          portraitUrl: '',
+          portraitData: ''
         };
       }
 
@@ -3935,6 +3966,9 @@
       const galleryWrap = $('gs-gallery-wrap');
       const galleryEl = $('gs-gallery');
       const downloadAllBtn = $('gs-download-all-btn');
+      const editingLabel = $('gs-editing-label');
+      const deleteBar = $('gs-delete-confirm');
+      const saveBar = $('gs-save-confirm');
 
       const toast = (msg) => vkToast(msg);
 
@@ -4574,12 +4608,13 @@
           c.save();
           c.beginPath();
           c.arc(avatarX, cy - barH * 0.14, avatarR, 0, Math.PI * 2);
-          if (it.portrait) {
+          const pimg = it.portrait || portraitImageFor(it.portraitData);
+          if (pimg) {
             c.clip();
-            const iw = it.portrait.naturalWidth || 1;
-            const ih = it.portrait.naturalHeight || 1;
+            const iw = pimg.naturalWidth || 1;
+            const ih = pimg.naturalHeight || 1;
             const sc = Math.max((avatarR * 2) / iw, (avatarR * 2) / ih);
-            c.drawImage(it.portrait, avatarX - (iw * sc) / 2, (cy - barH * 0.14) - (ih * sc) / 2, iw * sc, ih * sc);
+            c.drawImage(pimg, avatarX - (iw * sc) / 2, (cy - barH * 0.14) - (ih * sc) / 2, iw * sc, ih * sc);
             c.restore();
             c.save();
             c.strokeStyle = col;
@@ -4994,6 +5029,35 @@
       // =========================================================================
       // MASTER RENDER PIPELINE
       // =========================================================================
+      // Portrait storage: cover-crop to a square PORTRAIT_PX JPEG data URL (same crop as the on-canvas circle)
+      function makePortraitData(img) {
+        const s = PORTRAIT_PX;
+        const iw = img.naturalWidth || 1;
+        const ih = img.naturalHeight || 1;
+        const sc = Math.max(s / iw, s / ih);
+        const cv = document.createElement('canvas');
+        cv.width = s; cv.height = s;
+        const cc = cv.getContext('2d');
+        cc.drawImage(img, (s - iw * sc) / 2, (s - ih * sc) / 2, iw * sc, ih * sc);
+        return cv.toDataURL('image/jpeg', PORTRAIT_Q);
+      }
+      // Decoded-image cache keyed by stored portrait data URL (used by renderRace and restore)
+      const portraitCache = new Map();
+      function portraitImageFor(data) {
+        if (!data) return null;
+        let img = portraitCache.get(data);
+        if (!img) {
+          img = new Image();
+          img.onload = () => { redraw(); renderGallery(); };
+          img.src = data;
+          portraitCache.set(data, img);
+        }
+        return img.complete && img.naturalWidth ? img : null;
+      }
+      function itemFromRecord(it) {
+        return Object.assign({}, it, { portrait: null, portraitUrl: '', portraitData: it.portraitData || '' });
+      }
+
       function renderRecipe(targetCanvas, rec, scale, now) {
         const [W, H] = SIZES[rec.aspect] || SIZES['4:5'];
         targetCanvas.width = Math.round(W * scale);
@@ -5089,8 +5153,8 @@
               </label>
             </div>
             <div class="flex items-center gap-2">
-              <button type="button" class="gs-portrait-btn vk-tap px-3 rounded-xl border border-[var(--vk-border)] bg-slate-50 text-[13px] font-semibold text-slate-700" style="min-height:40px">${it.portrait ? 'Change Photo' : 'Add Photo'}</button>
-              ${it.portrait ? `<button type="button" class="gs-portrait-clear text-[13px] font-semibold text-slate-500 px-1">Clear</button>` : ''}
+              <button type="button" class="gs-portrait-btn vk-tap px-3 rounded-xl border border-[var(--vk-border)] bg-slate-50 text-[13px] font-semibold text-slate-700" style="min-height:40px">${(it.portrait || it.portraitData) ? 'Change Photo' : 'Add Photo'}</button>
+              ${(it.portrait || it.portraitData) ? `<button type="button" class="gs-portrait-clear text-[13px] font-semibold text-slate-500 px-1">Clear</button>` : ''}
               <input type="file" accept="image/*" class="gs-lane-file gs-hide" />
               <div class="ml-auto flex items-center gap-1.5">
                 <button type="button" class="sc-step-btn gs-minus" aria-label="Decrease score">&minus;</button>
@@ -5143,16 +5207,22 @@
             const url = URL.createObjectURL(f);
             const img = new Image();
             img.onload = () => {
-              if (it.portraitUrl) URL.revokeObjectURL(it.portraitUrl);
-              it.portrait = img; it.portraitUrl = url;
-              renderLaneEditors(); redraw();
+              const data = makePortraitData(img);
+              URL.revokeObjectURL(url);
+              const small = new Image();
+              small.onload = () => {
+                if (it.portraitUrl) URL.revokeObjectURL(it.portraitUrl);
+                it.portrait = small; it.portraitUrl = ''; it.portraitData = data;
+                renderLaneEditors(); redraw();
+              };
+              small.src = data;
             };
             img.src = url;
           });
           const clr = card.querySelector('.gs-portrait-clear');
           if (clr) clr.addEventListener('click', () => {
             if (it.portraitUrl) URL.revokeObjectURL(it.portraitUrl);
-            it.portrait = null; it.portraitUrl = '';
+            it.portrait = null; it.portraitUrl = ''; it.portraitData = '';
             renderLaneEditors(); redraw();
           });
           const rem = card.querySelector('.gs-remove-lane');
@@ -5259,7 +5329,8 @@
           quote: Object.assign({}, state.quote),
           race: Object.assign({}, state.race, {
             items: state.race.items.map((it) => ({
-              name: it.name, party: it.party, color: it.color, customColor: it.customColor, score: it.score
+              name: it.name, party: it.party, color: it.color, customColor: it.customColor, score: it.score,
+              portraitData: it.portraitData || ''
             }))
           }),
           stat: Object.assign({}, state.stat),
@@ -5305,11 +5376,13 @@
               state.footer = rec.footer;
               state.quote = Object.assign({}, rec.quote);
               state.race = Object.assign({}, rec.race, {
-                items: rec.race.items.map((it) => Object.assign({}, it, { portrait: null, portraitUrl: '' }))
+                items: rec.race.items.map(itemFromRecord)
               });
               state.stat = Object.assign({}, rec.stat);
               state.waffle = Object.assign({}, rec.waffle);
+              editingGalleryId = rec.id;
               syncAllControls();
+              syncEditingLabel();
               redraw();
               toast(`Restored ${rec.mode} graphic`);
             });
@@ -5320,8 +5393,8 @@
             del.type = 'button'; del.className = 'vk-saved-delete'; del.innerHTML = '&times;';
             del.addEventListener('click', (e) => {
               e.stopPropagation();
-              setGallery(getGallery().filter((x) => x.id !== rec.id));
-              renderGallery();
+              gsPendingDeleteId = rec.id;
+              showBar(deleteBar);
             });
             tile.appendChild(open);
             tile.appendChild(badge);
@@ -5356,10 +5429,62 @@
         redraw();
       });
 
-      saveBtn.addEventListener('click', () => {
-        const next = [cloneRecipe()].concat(getGallery()).slice(0, MAX_SAVED);
-        if (setGallery(next)) { renderGallery(); toast('Added to Gallery'); }
+      function showBar(bar) {
+        deleteBar.style.display = bar === deleteBar ? 'flex' : 'none';
+        saveBar.style.display = bar === saveBar ? 'flex' : 'none';
+      }
+      function hideBars() {
+        deleteBar.style.display = 'none';
+        saveBar.style.display = 'none';
+      }
+      function syncEditingLabel() {
+        const rec = editingGalleryId ? getGallery().find((x) => x.id === editingGalleryId) : null;
+        if (!rec) editingGalleryId = null;
+        editingLabel.textContent = rec ? `Editing: saved ${rec.mode} graphic` : '';
+        editingLabel.classList.toggle('gs-hide', !rec);
+      }
+      function saveAsNew() {
+        const list = getGallery();
+        if (list.length >= MAX_SAVED) { toast(GALLERY_FULL_MSG); return; }
+        const rec = cloneRecipe();
+        if (!setGallery([rec].concat(list))) { toast('Storage full — delete an old item'); return; }
+        editingGalleryId = rec.id;
+        syncEditingLabel();
+        renderGallery();
+        toast('Added to Gallery');
+      }
+      function updateGalleryItem() {
+        const list = getGallery();
+        const idx = list.findIndex((x) => x.id === editingGalleryId);
+        if (idx < 0) { syncEditingLabel(); saveAsNew(); return; }
+        const rec = cloneRecipe();
+        rec.id = editingGalleryId;
+        list[idx] = rec;
+        if (setGallery(list)) { renderGallery(); toast('Gallery graphic updated'); }
         else toast('Storage full — delete an old item');
+      }
+
+      saveBtn.addEventListener('click', () => {
+        if (editingGalleryId && getGallery().some((x) => x.id === editingGalleryId)) {
+          showBar(saveBar);
+          return;
+        }
+        saveAsNew();
+      });
+      $('gs-save-cancel').addEventListener('click', hideBars);
+      $('gs-save-new').addEventListener('click', () => { hideBars(); saveAsNew(); });
+      $('gs-save-update').addEventListener('click', () => { hideBars(); updateGalleryItem(); });
+      $('gs-delete-cancel').addEventListener('click', () => { gsPendingDeleteId = null; hideBars(); });
+      $('gs-delete-confirm-btn').addEventListener('click', () => {
+        if (gsPendingDeleteId) {
+          setGallery(getGallery().filter((x) => x.id !== gsPendingDeleteId));
+          if (editingGalleryId === gsPendingDeleteId) editingGalleryId = null;
+        }
+        gsPendingDeleteId = null;
+        hideBars();
+        syncEditingLabel();
+        renderGallery();
+        toast('Graphic deleted');
       });
 
       addContenderBtn.addEventListener('click', () => {

@@ -91,7 +91,10 @@ PressPadi is a lean, mobile-first, offline-ready Progressive Web App (PWA) built
 - **Stat:** Headline, Number, Subtitle, Background (`None | Map | People | Ballot`); `Shuffle Style` cycles four number styles (solid, shadow, outline, offset).
 - **Waffle:** Headline, Part and Total with a live percentage readout, Subtitle; 10×10 grid. `Shuffle Style` cycles the cell shape `Square (default) → Circle → Person`; the Person shape is drawn from [`icons/icon-waffle-person.svg`](icons/icon-waffle-person.svg), tinted to the palette.
 - **Backdrop glyphs:** Map, People and Ballot backdrops and the default contender avatar are drawn from [`icons/icon-ng-map.svg`](icons/icon-ng-map.svg), [`icons/icon-person.svg`](icons/icon-person.svg) and [`icons/icon-ballot.svg`](icons/icon-ballot.svg), tinted to the palette; no inline Path2D glyphs.
-- **Gallery:** `Add to Gallery` stores a JSON recipe (no PNG data URLs, portraits are not stored) in `localStorage` key `vk_graphic_studio_gallery`, max 12. Thumbnails are re-rendered from recipes; tap restores, × deletes, `Download All` appears when 2+ items exist.
+- **Gallery:** Stores JSON recipes (no PNG data URLs) in `localStorage` key `vk_graphic_studio_gallery`, max 12. Thumbnails are re-rendered from recipes; tap restores, × opens a delete confirm bar (`#gs-delete-confirm`, Notepad style), `Download All` appears when 2+ items exist.
+- **Save choice:** When the editor was opened from a gallery item, `Add to Gallery` shows a bar (`#gs-save-confirm`) with `Update` (replaces that item in place) or `Save as New`. Otherwise it saves as new. An `Editing: saved [mode] graphic` label shows while linked. Restore links the editor to the item; deleting it unlinks.
+- **Limit:** Saving a 13th item is blocked with "You've reached the limit of 12 gallery graphics. Please delete some before adding more." Updates never hit the limit.
+- **Race portraits:** Stored in the recipe as a 256px square JPEG data URL (quality 0.85), cover-cropped. Restored portraits render again on reopen.
 - **Export:** `Copy` uses async `ClipboardItem` with download fallback; `Share` uses the Web Share API with files, falling back to download; `Export` saves a PNG. The timestamp is generated fresh at export.
 
 ### Drawer 5: Field Dispatch (Structured Field Notes → WhatsApp)
