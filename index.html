@@ -4193,13 +4193,13 @@
           c.fillStyle = pal.accent;
           c.fillRect(M, topStart - 6, W - M * 2, ruleH);
           c.fillRect(M, safeBottom + 4, W - M * 2, ruleH);
-        } else if (L === 'wm-top-left') {
+        } else if (L === 'wm-top-left' && marker !== 'off') {
           const wmH = W * 0.34;
           c.globalAlpha = pal.dark ? 0.14 : 0.10;
           c.fillStyle = pal.accent;
           drawMark(c, th.mark, M, safeTop, wmH);
           c.globalAlpha = 1;
-        } else if (L === 'wm-bot-right') {
+        } else if (L === 'wm-bot-right' && marker !== 'off') {
           const wmH = W * 0.34;
           const mw = markWidth(th.mark, wmH);
           c.globalAlpha = pal.dark ? 0.14 : 0.10;
