@@ -5374,12 +5374,14 @@
               state.statusCustom = rec.statusCustom || '';
               state.stamp = rec.stamp;
               state.footer = rec.footer;
-              state.quote = Object.assign({}, rec.quote);
-              state.race = Object.assign({}, rec.race, {
-                items: rec.race.items.map(itemFromRecord)
-              });
-              state.stat = Object.assign({}, rec.stat);
-              state.waffle = Object.assign({}, rec.waffle);
+              // Restore only the tapped graphic's own content; other tabs keep their live state
+              if (rec.mode === 'race') {
+                state.race = Object.assign({}, rec.race, {
+                  items: rec.race.items.map(itemFromRecord)
+                });
+              } else {
+                state[rec.mode] = Object.assign({}, rec[rec.mode]);
+              }
               editingGalleryId = rec.id;
               syncAllControls();
               syncEditingLabel();
