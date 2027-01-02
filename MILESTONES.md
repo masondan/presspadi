@@ -95,3 +95,9 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
 - [x] Manifest icons (192, 512, maskable 512), favicons (16, 32, ICO), Apple touch icon (180), Open Graph / Twitter card (1200x630) and optional iOS splash screens all live in [`logos/`](logos/).
 - [x] [`manifest.json`](manifest.json), [`index.html`](index.html) meta/link tags and [`sw.js`](sw.js) precache list point to `logos/`.
 - [x] Description aligned to: "A helping hand for journalists covering the 2027 Nigeria election".
+
+### Milestone 6: Quick Start Video Guide (COMPLETED)
+- [x] **Quick Start drawer** (`drawer-quickstart`) opened from a footer link beside About PressPadi.
+  - Stacked video cards grouped under Graphic Studio, Verify and More tools; 58px 9:16 WebP thumbnails precached in [`sw.js`](sw.js) (`THUMB_FILES`).
+  - Switched from YouTube Shorts embeds to native HTML5 `<video>` playback of Cloudflare-hosted MP4s in `videos/` (`vid-*.mp4`, not precached). In-app dark 9:16 player with Previous/Next, poster from thumbnail, error/offline message, and source cleared on close.
+  - Data in `VK_DATA.quickStartGroups` ([`data.js`](data.js)); Feedback email link in the drawer footer.

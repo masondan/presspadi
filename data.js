@@ -455,7 +455,37 @@ const VK_DATA = {
       { id: "delta",    label: "Eco",    bg: "#0B3D2E", grad: "#06241B", ink: "#FAF6EE", accent: "#E2AC55", dark: true },
       { id: "natural",  label: "Ruby",   bg: "#F7F5F0", grad: "#EAE5DB", ink: "#1C1C1C", accent: "#7F1D1D", dark: false, gradMix: 0.6 }
     ]
-  }
+  },
+
+  // ---------------------------------------------------------------------
+  // QUICK START — video guide drawer (native HTML5 <video>, MP4 files in videos/)
+  // Thumbnails are precached in sw.js (THUMB_FILES). Videos are streamed, never cached.
+  // ---------------------------------------------------------------------
+  quickStartGroups: [
+    {
+      label: "Graphic Studio",
+      videos: [
+        { id: "gs-quotes", title: "Quotes", desc: "Create and share quick quotes or smart news alerts with 'breaking' flag and timestamp", thumb: "thumbs/thumb-graphic-studio-quote.webp", video: "videos/vid-graphic-studio-quote.mp4" },
+        { id: "gs-race", title: "Race Chart", desc: "Display the progress of candidates or parties with flexible bars, images and targets", thumb: "thumbs/thumb-graphic-studio-race.webp", video: "videos/vid-graphic-studio-race.mp4" },
+        { id: "gs-stat-waffle", title: "Stat & Waffle", desc: "Make an impact with one big number or visualise percentages with a waffle chart", thumb: "thumbs/thumb-graphic-studio-stat.webp", video: "videos/vid-graphic-studio-stat.mp4" }
+      ]
+    },
+    {
+      label: "Verify",
+      videos: [
+        { id: "verify-prompts", title: "AI prompts", desc: "Check the authenticity of stories, create fact-checks and search social media", thumb: "thumbs/thumb-verify-prompts.webp", video: "videos/vid-verify-prompts.mp4" },
+        { id: "verify-tools", title: "AI Tools", desc: "Online tools and extensions to help check if an image or video is AI-generated", thumb: "thumbs/thumb-verify-tools.webp", video: "videos/vid-verify-tools.mp4" }
+      ]
+    },
+    {
+      label: "More tools",
+      videos: [
+        { id: "pocket-law", title: "Pocket Law", desc: "A quick reference tool for the Electoral Act 2026, plus INEC Media Guidelines", thumb: "thumbs/thumb-pocket-law.webp", video: "videos/vid-pocket-law.mp4" },
+        { id: "voting-check", title: "Voting Check", desc: "Spot check the election form maths for turnout, over-voting and margin of lead", thumb: "thumbs/thumb-voting-check.webp", video: "videos/vid-voting-check.mp4" },
+        { id: "notepad-contacts", title: "Notepad & Contacts", desc: "Quick and easy notepad plus quick contacts and field safety checklist", thumb: "thumbs/thumb-notebook-contacts.webp", video: "videos/vid-notepad-contacts.mp4" }
+      ]
+    }
+  ]
 };
 
 // Expose globally so index.html tool scripts can read window.VK_DATA

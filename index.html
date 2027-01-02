@@ -385,6 +385,146 @@
   }
   .vk-close-btn:active { background: rgba(255,255,255,0.22); }
 
+  /* Quick Start: video cards (58px 9:16 thumbs) and in-app Shorts player */
+  .qs-group-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--vk-slate);
+    margin-bottom: 8px;
+  }
+  .qs-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    text-align: left;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid var(--vk-border);
+    color: var(--vk-slate);
+    transition: transform 0.14s ease;
+  }
+  .qs-card:active { transform: scale(0.98); }
+  .qs-card:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+  .qs-thumb {
+    position: relative;
+    flex: 0 0 58px;
+    width: 58px;
+    aspect-ratio: 9 / 16;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0F172A;
+  }
+  .qs-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .qs-thumb-play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15,23,42,0.18);
+  }
+  .qs-thumb-play svg {
+    width: 20px;
+    height: 20px;
+    padding: 5px;
+    box-sizing: content-box;
+    border-radius: 9999px;
+    background: rgba(15,23,42,0.55);
+  }
+  .qs-card-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .qs-card-title { font-size: 16px; font-weight: 700; color: var(--vk-emerald); line-height: 1.25; }
+  .qs-card-desc { font-size: 13px; line-height: 1.4; color: #475569; }
+  .qs-footer { text-align: center; margin-top: 20px; }
+  .qs-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    color: var(--vk-emerald);
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .qs-player {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .qs-player[hidden] { display: none; }
+  .qs-player-backdrop { position: absolute; inset: 0; background: rgba(2,6,23,0.85); }
+  .qs-player-panel {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+    background: #0F172A;
+    border-radius: 16px 16px 0 0;
+    color: #fff;
+  }
+  .qs-player-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .qs-player-head h3 { font-size: 16px; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .qs-player-head .vk-close-btn { background: rgba(255,255,255,0.12); flex: 0 0 44px; }
+  .qs-player-stage {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 9 / 16;
+    max-height: 62vh;
+    margin: 0 auto;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .qs-player-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  .qs-player-offline {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #E2E8F0;
+  }
+  .qs-player-nav { display: flex; gap: 10px; }
+  .qs-player-nav button {
+    flex: 1;
+    min-height: 44px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .qs-player-nav button:disabled { opacity: 0.4; }
+  .qs-player-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    color: #BBF7D0;
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
   .vk-tap {
     min-height: 44px;
   }
@@ -1387,7 +1527,12 @@
       <svg class="w-5 h-5 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
     </button>
 
-    <footer class="pt-4 text-center">
+    <footer class="pt-4 text-center flex flex-wrap items-center justify-center">
+      <button type="button" class="vk-tap inline-flex items-center gap-1.5 text-[13px] text-white/80 underline underline-offset-4 px-2 align-middle" data-drawer="drawer-quickstart" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+        Quick Start
+      </button>
+      <span class="text-white/50 text-[13px]" aria-hidden="true">•</span>
       <button type="button" class="vk-tap text-[13px] text-white/80 underline underline-offset-4 px-2 align-middle" data-drawer="drawer-about" aria-haspopup="dialog">About PressPadi</button>
     </footer>
   </main>
@@ -2084,6 +2229,41 @@
     </div>
   </div>
 
+  <!-- Quick Start video guide (bottom sheet). Data: VK_DATA.quickStartGroups in data.js -->
+  <div id="drawer-quickstart" class="vk-drawer" role="dialog" aria-modal="true" aria-label="Quick Start">
+    <div class="vk-drawer-topbar vk-safe-top">
+      <h2 class="font-semibold text-[18px]">Quick Start</h2>
+      <button type="button" class="vk-close-btn drawer-close" aria-label="Close">
+        <img src="icons/icon-close.svg" alt="" class="w-5 h-5 invert" />
+      </button>
+    </div>
+    <div class="vk-drawer-body vk-safe-bottom px-4 py-4" data-drawer-content="quickstart">
+      <div id="qs-groups" class="space-y-5"></div>
+      <p class="qs-footer"><a href="mailto:dan@danmason.co.uk?subject=PressPadi%20Quick%20Start%20Feedback">Feedback</a></p>
+    </div>
+  </div>
+
+  <!-- Quick Start player (dark 9:16 overlay; video src cleared on close) -->
+  <div id="qs-player" class="qs-player" role="dialog" aria-modal="true" aria-labelledby="qs-player-title" hidden>
+    <div class="qs-player-backdrop" data-qs-close></div>
+    <div class="qs-player-panel">
+      <div class="qs-player-head">
+        <h3 id="qs-player-title"></h3>
+        <button type="button" class="vk-close-btn" data-qs-close aria-label="Close video">
+          <img src="icons/icon-close.svg" alt="" class="w-5 h-5 invert" />
+        </button>
+      </div>
+      <div class="qs-player-stage">
+        <video id="qs-video" class="w-full h-full object-contain rounded-xl bg-black" controls playsinline preload="metadata" aria-label="Quick Start video"></video>
+        <div id="qs-player-offline" class="qs-player-offline" role="status" hidden>Video unavailable. Check your connection and try again.</div>
+      </div>
+      <div class="qs-player-nav">
+        <button type="button" id="qs-prev">&larr; Previous</button>
+        <button type="button" id="qs-next">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Section viewer (Electoral Act text, opened from Pocket Law chips & search) -->
   <div id="act-viewer" class="vk-sheet" role="dialog" aria-modal="true" aria-labelledby="act-viewer-title" aria-hidden="true">
     <div class="vk-sheet-backdrop" data-close></div>
@@ -2117,6 +2297,152 @@
   <script src="./data.js"></script>
   <script src="./electoral-act.js"></script>
   <script src="./act-search.js"></script>
+  <script>
+    // -----------------------------------------------------------------
+    // QUICK START — video cards + in-app native HTML5 <video> player (videos/*.mp4).
+    // Back/Escape close the player via VK_nav (defined in DRAWER MANAGEMENT below;
+    // only referenced at click time).
+    // -----------------------------------------------------------------
+    (function () {
+      const groups = (window.VK_DATA && window.VK_DATA.quickStartGroups) || [];
+      const list = document.getElementById('qs-groups');
+      const player = document.getElementById('qs-player');
+      const video = document.getElementById('qs-video');
+      const offlineMsg = document.getElementById('qs-player-offline');
+      const titleEl = document.getElementById('qs-player-title');
+      const prevBtn = document.getElementById('qs-prev');
+      const nextBtn = document.getElementById('qs-next');
+      if (!list || !player || !video) return;
+
+      const videos = [];
+      groups.forEach((g) => g.videos.forEach((v) => videos.push(v)));
+      let current = -1;
+      let playerOpen = false;
+
+      function buildCard(v, index) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'qs-card vk-tap';
+        btn.setAttribute('aria-label', 'Play video: ' + v.title);
+        btn.setAttribute('aria-haspopup', 'dialog');
+        btn.addEventListener('click', () => openPlayer(index));
+
+        const thumb = document.createElement('span');
+        thumb.className = 'qs-thumb';
+        const img = document.createElement('img');
+        img.src = v.thumb;
+        img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        thumb.appendChild(img);
+        const play = document.createElement('span');
+        play.className = 'qs-thumb-play';
+        play.setAttribute('aria-hidden', 'true');
+        play.innerHTML = '<svg viewBox="0 0 12 12" fill="#fff"><path d="M2 1l9 5-9 5z"/></svg>';
+        thumb.appendChild(play);
+
+        const text = document.createElement('span');
+        text.className = 'qs-card-text';
+        const t = document.createElement('span');
+        t.className = 'qs-card-title';
+        t.textContent = v.title;
+        const d = document.createElement('span');
+        d.className = 'qs-card-desc';
+        d.textContent = v.desc;
+        text.append(t, d);
+
+        btn.append(thumb, text);
+        return btn;
+      }
+
+      let index = 0;
+      groups.forEach((group) => {
+        const section = document.createElement('section');
+        const label = document.createElement('h3');
+        label.className = 'qs-group-label';
+        label.textContent = group.label;
+        const stack = document.createElement('div');
+        stack.className = 'vk-contacts-panel space-y-3';
+        group.videos.forEach((v) => {
+          stack.appendChild(buildCard(v, index));
+          index += 1;
+        });
+        section.append(label, stack);
+        list.appendChild(section);
+      });
+
+      // Pauses and detaches the source so audio stops and no data is fetched
+      function resetVideo() {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      }
+
+      function showVideo(i) {
+        current = i;
+        const v = videos[i];
+        titleEl.textContent = v.title;
+        prevBtn.disabled = i <= 0;
+        nextBtn.disabled = i >= videos.length - 1;
+        video.pause();
+        video.poster = v.thumb;
+        offlineMsg.hidden = true;
+        if (!navigator.onLine) {
+          resetVideo();
+          offlineMsg.hidden = false;
+          return;
+        }
+        video.src = v.video;
+        video.load();
+        video.play().catch(() => {});
+      }
+
+      // Show a calm message if the file fails to load (e.g. offline mid-stream)
+      video.addEventListener('error', () => {
+        if (!video.getAttribute('src')) return;
+        offlineMsg.hidden = false;
+      });
+
+      function closePlayerDom() {
+        if (!playerOpen) return;
+        playerOpen = false;
+        resetVideo();
+        player.hidden = true;
+        current = -1;
+      }
+
+      function openPlayer(i) {
+        if (i < 0 || i >= videos.length) return;
+        if (!playerOpen) {
+          playerOpen = true;
+          window.VK_nav.pushLayer('player', closePlayerDom);
+        }
+        player.hidden = false;
+        showVideo(i);
+        const closeBtn = player.querySelector('.vk-close-btn');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function requestClosePlayer() {
+        if (!playerOpen) return;
+        window.VK_nav.requestClose('player', closePlayerDom);
+      }
+
+      player.querySelectorAll('[data-qs-close]').forEach((el) => {
+        el.addEventListener('click', requestClosePlayer);
+      });
+      prevBtn.addEventListener('click', () => { if (current > 0) showVideo(current - 1); });
+      nextBtn.addEventListener('click', () => { if (current < videos.length - 1) showVideo(current + 1); });
+
+      // Capture phase: Escape closes the player only, not the drawer beneath
+      window.addEventListener('keydown', (e) => {
+        if (!playerOpen || e.key !== 'Escape') return;
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        requestClosePlayer();
+      }, true);
+    })();
+  </script>
   <script>
     // -----------------------------------------------------------------
     // READ-FIRST DROPDOWN — mutually exclusive with the Q&A accordions

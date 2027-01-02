@@ -27,7 +27,8 @@ PressPadi is a lean, mobile-first, offline-ready Progressive Web App (PWA) built
 - **Home Screen Layout:**
   - Compact header (PressPadi logotype + "Nigeria elections 2027") on `#0B3D2E`.
   - 2-column x 3-row grid of square, white-bordered tiles (transparent, white icon and label) in order: Graphic Studio, Notepad, Pocket Law, Verify, Voting Check, Contacts.
-  - Full-width single-line `Links` bar below the grid, followed by a centered `About PressPadi` footer link.
+  - Full-width single-line `Links` bar below the grid, followed by a centered footer row: `Quick Start` (play icon) • `About PressPadi`.
+  - Quick Start drawer: stacked video cards under Graphic Studio, Verify and More tools. Tapping a card opens a dark 9:16 native HTML5 `<video>` player streaming `videos/vid-*.mp4` (Previous/Next, poster from thumbnail, error/offline message, source cleared on close). Thumbnails are precached; videos are streamed, never cached. Feedback email link in the drawer footer.
 - **Drawer Navigation:**
   - Tapping any home card slides open a full-height bottom-sheet drawer.
   - Sticky top bar with tool title and a prominent Close (`X`) button with at least a 44px tap target.

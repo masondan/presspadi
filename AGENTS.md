@@ -23,7 +23,7 @@ PressPadi is a lean, mobile-first, offline-ready Progressive Web App (PWA) desig
   - Off-White (`#F8FAFC`) background
   - Semantic status indicators (Green `#16A34A`, Amber `#D97706`, Red `#DC2626`).
 - **Typography:** Local `Inter` font for the application shell and standard controls.
-- **Home Navigation:** Compact header (PressPadi logotype + "Nigeria elections 2027") on Deep Emerald with live offline status badge, followed by a 2-column x 3-row grid of touch-friendly square tiles with icons and short labels, in order: Graphic Studio, Notepad, Pocket Law, Verify, Voting Check, Contacts. Then a full-width single-line Links bar and a centered "About PressPadi" footer link.
+- **Home Navigation:** Compact header (PressPadi logotype + "Nigeria elections 2027") on Deep Emerald with live offline status badge, followed by a 2-column x 3-row grid of touch-friendly square tiles with icons and short labels, in order: Graphic Studio, Notepad, Pocket Law, Verify, Voting Check, Contacts. Then a full-width single-line Links bar and a centered footer row: "Quick Start" • "About PressPadi".
 - **Drawer Interaction:** Tapping any card opens a full-height bottom-sheet drawer with a sticky top bar, tool title, and a minimum 44px close button. Lock background scroll (`body.vk-drawer-open`) while drawers are active. No cramped bottom tab bars.
 - **Touch & Accessibility:** Generous tap targets (>= 44px height), smooth transitions, clear ARIA dialog attributes (`role="dialog"`, `aria-modal="true"`), and zero console errors.
 

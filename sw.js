@@ -1,7 +1,7 @@
 // PressPadi — Service Worker
 // Cache-first strategy for full offline operation (zero signal required).
 
-const CACHE_VERSION = 'presspadi-v229';
+const CACHE_VERSION = 'presspadi-v233';
 const CACHE_NAME = CACHE_VERSION;
 
 const APP_SHELL = [
@@ -93,7 +93,19 @@ const LOGO_FILES = [
   './logos/apple-splash-1179x2556.png',
 ];
 
-const PRECACHE_URLS = [...APP_SHELL, ...FONT_FILES, ...ICON_FILES, ...LOGO_FILES];
+// Quick Start drawer thumbnails (videos in ./videos/ are streamed, never cached)
+const THUMB_FILES = [
+  './thumbs/thumb-graphic-studio-quote.webp',
+  './thumbs/thumb-graphic-studio-race.webp',
+  './thumbs/thumb-graphic-studio-stat.webp',
+  './thumbs/thumb-verify-prompts.webp',
+  './thumbs/thumb-verify-tools.webp',
+  './thumbs/thumb-pocket-law.webp',
+  './thumbs/thumb-voting-check.webp',
+  './thumbs/thumb-notebook-contacts.webp',
+];
+
+const PRECACHE_URLS = [...APP_SHELL, ...FONT_FILES, ...ICON_FILES, ...LOGO_FILES, ...THUMB_FILES];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -125,6 +137,9 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
 
   if (request.method !== 'GET') return;
+
+  // Quick Start MP4s are streamed natively (Range requests), never cached
+  if (new URL(request.url).pathname.includes('/videos/')) return;
 
   event.respondWith(
     caches.match(request).then((cached) => {
