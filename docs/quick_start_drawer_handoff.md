@@ -16,7 +16,7 @@ This document specifies the implementation of the **Quick Start** video guide dr
 
 ## 2. Playback Approach (YouTube Shorts)
 Each video is hosted as a **YouTube Short**. Two safe ways to handle playback when a card is tapped (pick **Option A** as the cleanest default for a PWA):
-- **Option A (Recommended — In-app Modal Embed):** Open a dark 9:16 player overlay inside the app containing a lazy-loaded `<iframe>` pointing to `https://www.youtube-nocookie.com/embed/{VIDEO_ID}?rel=0&playsinline=1`, with **Previous / Next** buttons and a small *"Open in YouTube"* fallback link (`target="_blank" rel="noopener"`). Destroy/clear the iframe `src` when the modal closes so audio stops immediately. If `navigator.onLine === false`, show a calm offline message instead of a broken iframe.
+- **Option A (Superseded — current build uses native `<video>`):** The player is a full-height `.vk-drawer` with the standard dark green top bar and X close. The 9:16 video sits on a white rounded card (no dark overlay, no 320px/62vh caps) and scales to the available height within the 480px column. Previous/Next are 44px emerald outline icon buttons constrained to video width, with the title and "n of 8" position between them. Clear the `<video>` `src` on close so playback stops. If `navigator.onLine === false`, show a calm offline message on the stage.
 - **Option B (Direct Link):** Open the YouTube Shorts URL directly in a new tab/YouTube app (`target="_blank" rel="noopener"`).
 
 ---
@@ -117,7 +117,7 @@ const QUICK_START_GROUPS = [
 2. **`index.html`**
    - Update the home screen footer to include the **Quick Start** button beside **About PressPadi**.
    - Add the `#drawer-quickstart` bottom-sheet drawer matching existing drawer styling and ARIA attributes.
-   - Add the JS to render `QUICK_START_GROUPS` into the drawer, handle open/close with `body.vk-drawer-open`, and open the 9:16 YouTube modal player (clearing the iframe `src` on close) with Previous/Next navigation and an offline fallback message.
+   - Add the JS to render `QUICK_START_GROUPS` into the drawer, handle open/close with `body.vk-drawer-open`, and open the full-height 9:16 player (`#qs-player`, native `<video>`, clearing `src` on close) with icon Previous/Next navigation, title and position caption, and an offline fallback message.
    - Include the centered **Feedback** (`mailto:dan@danmason.co.uk`) footer link inside the drawer.
 3. **`sw.js`**
    - Add all 8 `thumbs/*.webp` paths to the precache asset list.

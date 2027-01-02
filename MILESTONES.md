@@ -99,5 +99,5 @@ All core application files ([`index.html`](index.html), [`data.js`](data.js), [`
 ### Milestone 6: Quick Start Video Guide (COMPLETED)
 - [x] **Quick Start drawer** (`drawer-quickstart`) opened from a footer link beside About PressPadi.
   - Stacked video cards grouped under Graphic Studio, Verify and More tools; 58px 9:16 WebP thumbnails precached in [`sw.js`](sw.js) (`THUMB_FILES`).
-  - Switched from YouTube Shorts embeds to native HTML5 `<video>` playback of Cloudflare-hosted MP4s in `videos/` (`vid-*.mp4`, not precached). In-app dark 9:16 player with Previous/Next, poster from thumbnail, error/offline message, and source cleared on close.
+  - Switched from YouTube Shorts embeds to native HTML5 `<video>` playback of Cloudflare-hosted MP4s in `videos/` (`vid-*.mp4`, not precached). Player is a full-height drawer (same dark green top bar and X close as other drawers) with the 9:16 video on a white card; the video scales to the available height and stays inside the 480px column. Previous/Next are 44px emerald outline icon buttons constrained to video width, with the video title and "n of 8" position between them. Error/offline message and source cleared on close.
   - Data in `VK_DATA.quickStartGroups` ([`data.js`](data.js)); Feedback email link in the drawer footer.
