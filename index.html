@@ -443,6 +443,8 @@
   .qs-card-title { font-size: 16px; font-weight: 700; color: var(--vk-emerald); line-height: 1.25; }
   .qs-card-desc { font-size: 13px; line-height: 1.4; color: #475569; }
   .qs-footer { text-align: center; margin-top: 20px; }
+  .qs-footer-text { font-size: 14px; line-height: 1.6; color: #334155; }
+  .qs-footer .qs-email { display: inline; min-height: 0; padding: 0; font-size: inherit; font-weight: 700; color: var(--vk-emerald); text-decoration: underline; text-underline-offset: 4px; word-break: break-all; }
   .qs-footer a {
     display: inline-flex;
     align-items: center;
@@ -2251,7 +2253,9 @@
     </div>
     <div class="vk-drawer-body vk-safe-bottom px-4 py-4" data-drawer-content="quickstart">
       <div id="qs-groups" class="space-y-5"></div>
-      <p class="qs-footer"><a href="mailto:dan@danmason.co.uk?subject=PressPadi%20Quick%20Start%20Feedback">Feedback</a></p>
+      <div class="qs-footer">
+        <p class="qs-footer-text">Thanks for using PressPadi — made for the journalism community in Nigeria. Get in touch: <a class="qs-email" href="mailto:dan@danmason.co.uk?subject=PressPadi%20Feedback">dan@danmason.co.uk</a></p>
+      </div>
     </div>
   </div>
 
